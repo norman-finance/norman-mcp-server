@@ -29,7 +29,7 @@ This page is generated from the server's tool list at each release.
 | `delete_client` | Delete a client. |  |
 | `get_client` | Get detailed information about a specific client. | reads |
 | `list_client_duplicates` | Find clients that look like the same company. | reads |
-| `list_clients` | Get a list of all clients for the company. | reads |
+| `list_clients` | Get the company's clients, or only those whose name, contact person or email contains `search`. | reads |
 | `mark_clients_not_duplicates` | Take a group out of list_client_duplicates when the user says the clients are different companies. The clients, their bookings and their documents do not change. |  |
 | `merge_clients` | Merge duplicate clients into the one to keep. This cannot be undone: ask the user which client to keep before you call it. |  |
 | `update_client` | Update an existing client. |  |
