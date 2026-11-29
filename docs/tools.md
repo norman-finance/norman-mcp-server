@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 373 tools. Your AI client
+The hosted Norman MCP server offers 374 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -258,6 +258,7 @@ This page is generated from the server's tool list at each release.
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
+| `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address (Germany only). | reads |
 | `update_tax_setting` | Update a tax setting for the selected company. Read its country and supported settings first. Review the report through its country-specific tools before any submission. |  |
