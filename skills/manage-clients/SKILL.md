@@ -33,6 +33,7 @@ When creating a client with `create_client`, gather:
 ## Best practices
 - Always verify client details before creating invoices
 - For EU business clients, their EU VAT ID is needed for reverse charge invoices, the German ZM and the Polish VAT-UE
+- For a German public body, save its Leitweg-ID as `buyer_reference`: the e-invoice XML of that client's invoices is then an XRechnung. A buyer reference that a business client asks for goes into the same field.
 - Suggest cleaning up duplicate clients if detected
 
 ## Duplicates and merging

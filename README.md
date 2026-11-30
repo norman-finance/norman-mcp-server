@@ -117,7 +117,7 @@ For year-end, create a **Draft annual-close workspace**, review the workbook and
 post closing adjustments. Preparing that workspace does not lock the year or
 submit a return. Tax submission is a separate, explicitly confirmed action.
 
-German invoice workflows also support **ZUGFeRD**, cancellations
+German invoice workflows also support **ZUGFeRD**, **XRechnung**, cancellations
 (**Stornorechnung**), corrections (**Rechnungskorrektur**) and delivery notes
 (**Lieferschein**).
 

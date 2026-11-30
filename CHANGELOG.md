@@ -5,6 +5,19 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Accounting offices get a view of their own: `open_office_portal` shows the
+  clients the person handles with where each stands last month (the ones that
+  need the office first), and "Work on this client" picks one for the chat
+  (the active company, and the client's id in the view's context for every
+  later call). `get_office_portal_data` returns the same as data.
+- An office's own bots (mcp-dev first, `NORMAN_MCP_OFFICE_BOTS`; in production
+  once the API switches them on): `list_office_bots` with one queue of what
+  waits for the office, `decide_office_bot_step`, `run_office_bot`,
+  `switch_office_bot`, `create_office_bot`, `update_office_bot`,
+  `delete_office_bot`, `get_office_bot`, `get_office_bot_run` and
+  `set_office_bot_client_note`, plus the skill `office-bots`. In the office
+  view, the Bots part switches a bot, runs it now and decides waiting steps;
+  an OK before a step that sends, pays or files takes a second click.
 - Invoice to payment is told who to invoice and what to bill before it starts:
   `start_workflow` and `schedule_workflow` take `client_id` (from
   `list_clients`) and `lines`, the user's own words. Without them the run is

@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 374 tools. Your AI client
+The hosted Norman MCP server offers 377 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -257,6 +257,7 @@ This page is generated from the server's tool list at each release.
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and report type. | reads |
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
+| `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, or a tax advisor, an accounting office, anothe… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
@@ -479,6 +480,7 @@ This page is generated from the server's tool list at each release.
 | `get_client_jpk_filing_file` | A new 10-minute link to one file of a client's JPK filing attempt: the metadata to sign with the qualified signature, or MF's UPO once the return is accepted. | reads |
 | `get_client_jpk_runs` | A client's latest JPK_V7 preparations and filings, newest first: status, period, due date, the preview summary (VAT to pay or carry forward), open blockers, whether it can be approved and the next ste… | reads |
 | `get_firm_team` | The accounting office: its people (id, name, e-mail, role owner/manager/staff, whether they see every client, their access per part of a client's books, the clients they handle with the lead marked),… | reads |
+| `get_office_portal_data` | The accounting office's view as data. clients: each client the person handles with legal form, who at the office handles it, transactions missing documents, whether the owner has taken it over (claim)… | reads |
 | `import_clients` | Add several clients at once, each as add_client adds one; a refused row leaves the others added. Rows with an owner_email invite their owner. |  |
 | `invite_client_owner` | Invite the real owner of a client the office added to take the company over (send, or send again): they get an e-mail with a one-click link, sign in and find the company set up; the office keeps worki… |  |
 | `invite_client_person` | Invite someone to work in a client's Norman as a member (an employee, a co-founder), with what they may open. |  |
@@ -487,6 +489,7 @@ This page is generated from the server's tool list at each release.
 | `list_client_people` | A client's own people: its owner and members with what each may open, the invitations not accepted yet, how many seats the client's plan has and whether the caller may manage them (canManage: the owne… | reads |
 | `list_polish_clients_jpk` | Where each Polish client's JPK_V7 stands, across the office: the finished period nobody filed yet (report id, type JPK_V7M or JPK_V7K, dates, due date), the operations of the period still to review, t… | reads |
 | `look_up_polish_clients` | Look a list of Polish NIPs up on the White list (Biała lista VAT) before importing them as clients: per NIP the name, address, REGON, KRS, VAT status and the legal form it suggests (a KRS number: sp. | reads |
+| `open_office_portal` | Open the accounting office's view: the clients with where each stands and a button to work on one in this chat, and (where the office has them) its bots: switch one on or off, run it now, decide the s… | reads |
 | `prepare_client_jpk` | Prepare a Polish client's JPK_V7 for its owner's approval, as the accountant: Norman builds the file from the books in the background and lists what blocks it. |  |
 | `prepare_client_jpk_signing` | File a Polish client's JPK_V7 as their attorney, step 1 of 3: Norman prepares the file for the Ministry of Finance and its metadata (InitUpload), which the accountant signs with their own qualified si… |  |
 | `remove_client_person` | Take a member's access to a client away. The owner cannot be removed (a partnership's partner who has left can). The person keeps their own Norman account. |  |
