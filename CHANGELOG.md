@@ -5,6 +5,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- The bookkeeping bot in chat: `start_bookkeeping_run` checks a month, a
+  quarter or a year against the documents, fixes what they prove, confirms what
+  is right and asks about the rest; the person answers, undoes a row or the
+  whole run. An office runs it for its clients. Skill `bookkeeping-bot-run`.
 - An accounting office's chat knows where it is. `get_office_context` (offices
   only) says which office the person works for, whether a Polish biuro
   rachunkowe or a German Steuerberatung, their role and the client last worked
@@ -21,8 +25,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   need the office first), and "Work on this client" picks one for the chat
   (the active company, and the client's id in the view's context for every
   later call). `get_office_portal_data` returns the same as data.
-- An office's own bots (mcp-dev first, `NORMAN_MCP_OFFICE_BOTS`; in production
-  once the API switches them on): `list_office_bots` with one queue of what
+- An office's own bots (on in production since 2026-12-01; `NORMAN_MCP_OFFICE_BOTS=0`
+  takes them away): `list_office_bots` with one queue of what
   waits for the office, `decide_office_bot_step`, `run_office_bot`,
   `switch_office_bot`, `create_office_bot`, `update_office_bot`,
   `delete_office_bot`, `get_office_bot`, `get_office_bot_run` and

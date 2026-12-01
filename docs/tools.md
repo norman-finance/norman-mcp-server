@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 378 tools. Your AI client
+The hosted Norman MCP server offers 435 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -270,6 +270,7 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `create_polish_ledger_account` | Add an analytic account (konto analityczne) to a PL_FULL chart: a sub-account of an account the chart has, e.g. one shareholder loan per lender on 245-1 and 245-2, or costs split on 402-01. |  |
 | `create_polish_manual_posting` | Post a manual entry (wpis ręczny, like a PK note) in a PL_FULL journal, in PLN. |  |
 | `get_ksef_status` | Poland only. A Polish company's KSeF connection: connected or not, token or delegated access, what KSeF said about the token, the last pull and whether it stalled. Never the token itself. | reads |
 | `get_polish_financial_statement` | Read the workbook, statutory lines, XML issues and notes for a Polish financial statement. | reads |
@@ -283,7 +284,7 @@ This page is generated from the server's tool list at each release.
 | `get_polish_tax_estimates` | Read API-calculated PIT/ZUS or CIT estimates. May synchronize derived books; estimates are not filed returns and missing amounts must not be presented as zero. |  |
 | `get_polish_trial_balance` | Read the API's complete PL_FULL trial balance in PLN, including opening and closing balances. | reads |
 | `list_polish_financial_statements` | Read all prepared PL_FULL financial statements. A draft or closed year does not prove KRS filing. | reads |
-| `list_polish_ledger_accounts` | Read the complete active PL_FULL chart; use these codes rather than German SKR codes. | reads |
+| `list_polish_ledger_accounts` | Read the complete active PL_FULL chart; use these codes rather than German SKR codes. An analytic account the chart lacks (245-1 under 245) is added with create_polish_ledger_account. | reads |
 | `list_polish_ledger_journal` | Read PL_FULL postings. Follow pagination until all pages are read before reporting totals. | reads |
 | `lookup_polish_company` | Poland only. Look the selected sp. z o.o. up in the KRS and on the Ministry of Finance White list (Biała lista) by its NIP or KRS number, and propose each detail Norman lacks; the owner applies them i… |  |
 | `prepare_polish_jpk_filing` | Prepare a sole proprietor's (JDG) JPK_V7M or JPK_V7K for filing, signed with their authorization data. Sends nothing. |  |
@@ -298,38 +299,73 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `add_polish_payout` | Poland only (sp. z o.o.). Add a contract's payout to a draft month, e.g. a dzieło or a zlecenie paid this month that the list did not open with. One payout per contract and month. |  |
 | `approve_payroll_correction` | Germany only. Approve a prepared correction: the corrected version is booked as reversal plus new postings. |  |
 | `approve_payroll_month` | Germany only. Approve a calculated payroll month: its version is frozen and booked to the ledger. |  |
+| `approve_polish_payroll_month` | Poland only (sp. z o.o.). Approve a draft payout list: it is frozen as reviewed and, from the setup's booksFrom, posted to the ledger on the last day of the work month. |  |
 | `calculate_payroll_month` | Germany only. Calculate (or recalculate) the draft payroll of one month. |  |
 | `cancel_payroll_correction` | Germany only. Discard a prepared, not yet approved correction. The approved month stays as it was. |  |
 | `create_payroll_person` | Germany only. Add a managing director or an employee to the payroll. |  |
+| `create_polish_payroll_contract` | Poland only (sp. z o.o.). Add a contract to a person: employment, zlecenie, dzieło or a board member's appointment. Each month's payout starts from its amounts. |  |
+| `create_polish_payroll_person` | Poland only (sp. z o.o.). Add a person to the payroll; their contract follows with create_polish_payroll_contract. |  |
+| `end_wage_element` | Germany only. Set or clear the last month of a company car, benefit in kind or travel allowance. Only months no approval or filing covers may change. |  |
 | `get_aag_claim` | Germany only. Prepared AAG reimbursement (U1 sick pay, U2 maternity) of an approved month. | reads |
 | `get_contribution_plan` | Germany only. The Beitragsnachweis estimate of one month, per Krankenkasse or Minijob-Zentrale. | reads |
 | `get_employer_payroll_setup` | Germany only. The employer data payroll needs, and what is still missing. | reads |
+| `get_lohnbuchungsliste` | Germany only. The month's payroll postings (Lohnbuchungsliste) and their sums per account. | reads |
 | `get_lohnkonto` | Germany only. A one-hour download link to the Lohnkonto PDF of one year (§ 41 EStG). | reads |
+| `get_payroll_ledger_check` | Germany only. Brutto- and Nettoverprobung: whether the year's payroll landed right in the ledger. | reads |
 | `get_payroll_month` | Germany only. The payroll of one month: status, people, totals and what blocks it. | reads |
 | `get_payroll_overview` | Germany only. Where the company stands with payroll (Lohnabrechnung). | reads |
 | `get_payroll_payments` | Germany only. What the approved month still has to pay, and to whom. | reads |
 | `get_payroll_person` | Germany only. One person on the payroll with salary and tax history and social insurance. | reads |
 | `get_payslip` | Germany only. A one-hour download link to the payslip (Gehaltsabrechnung) PDF of one month. | reads |
+| `get_polish_annual_payroll_file` | Poland only (sp. z o.o.). A one-hour link to a year's PIT-11, PIT-4R or PIT-8AR as e-Deklaracje XML, from the approved lists paid in that year. | reads |
+| `get_polish_payroll_month` | Poland only (sp. z o.o.). One work month's payout list: what each person is paid and what it costs. | reads |
+| `get_polish_payroll_payments` | Poland only (sp. z o.o.). The transfers of a payment month, from the approved lists paid in it. | reads |
+| `get_polish_payroll_settlements` | Poland only (sp. z o.o.). What the posted lists left on 230 (wages), 221 (ZUS) and 249 (PPK) per month, and what the bank paid of it. Only lists from the setup's `booksFrom` are posted. | reads |
+| `get_polish_payroll_setup` | Poland only (sp. z o.o.). The payer's payroll settings: start here. | reads |
+| `get_polish_payroll_year` | Poland only (sp. z o.o.). A tax year as PIT-11, PIT-4R and PIT-8AR report it, from the approved lists paid in it: per person the revenue, costs, contributions, income and advances by source (employmen… | reads |
+| `get_polish_payslip` | Poland only (sp. z o.o.). A one-hour link to a payout's payslip PDF (pasek), or the rachunek of a zlecenie or dzieło, for a work month. Present `downloadUrl`; the PDF holds the person's personal data. | reads |
+| `get_polish_rud_file` | Poland only (sp. z o.o.). A one-hour link to the import file of ZUS's RUD wizard for umowy o dzieło (list_polish_rud_contracts). | reads |
+| `get_polish_zus_file` | Poland only (sp. z o.o.). A one-hour link to the KEDU file of a payment month: the DRA with an RCA (and RSA for sick leave and absences) for everyone paid in it, for Płatnik or ePłatnik. | reads |
+| `get_polish_zus_file_status` | Poland only (sp. z o.o.). The ZUS files of a payment month the owner marked as sent, and the next one: its number (01 first, 02-39 a correction), whose reports a correction resubmits, or `reason` why… | reads |
+| `get_polish_zus_registration_file` | Poland only (sp. z o.o.). A one-hour link to the KEDU file registering a person for a contract (ZUA for full insurance, ZZA for health only, both chosen from the contract) or, with deregister, ending… | reads |
 | `get_social_insurance_contributions` | Germany only. Social insurance contributions of one month, per person and per collecting body. | reads |
 | `get_wage_tax_return` | Germany only. One Lohnsteuer-Anmeldung with its per-person lines. | reads |
 | `list_payroll_people` | Germany only. List the managing directors and employees on the payroll. | reads |
+| `list_polish_payroll_months` | Poland only (sp. z o.o.). The payout lists: each work month's `period`, `paidOn`, `status` (draft or approved) and `approvedAt`. Lists are approved in the order they are paid within a year. | reads |
+| `list_polish_payroll_people` | Poland only (sp. z o.o.). The people on the payroll, each with their contracts. | reads |
+| `list_polish_rud_contracts` | Poland only (sp. z o.o.). Each umowa o dzieło to report to ZUS on RUD within 7 days of signing, the unreported first: `due`, `reportedOn`, `overdue`. | reads |
+| `list_polish_zus_registrations` | Poland only (sp. z o.o.). The ZUS registrations (ZUA, ZZA) and deregistrations (ZWUA) of Norman's time not marked done, each due within 7 days, the earliest first, with `overdue`. | reads |
 | `list_wage_tax_returns` | Germany only. List the Lohnsteuer-Anmeldungen (wage tax returns) with their status. | reads |
+| `mark_polish_zus_file_sent` | Poland only (sp. z o.o.). Record that the owner sent the payment month's ZUS file themselves. Norman keeps what it reported, so the next file of that month is a correction of what changed. |  |
 | `mark_wage_tax_return_filed` | Germany only. Record that this Lohnsteuer-Anmeldung was filed outside Norman, e.g. in Mein ELSTER. |  |
+| `open_polish_payroll_month` | Poland only (sp. z o.o.). Open (calculate) a work month's payout list as a draft, or change a draft's payday. |  |
 | `prepare_payroll_correction` | Germany only. Prepare a correction of an approved month's gross salaries, as a draft. |  |
 | `prepare_wage_tax_return` | Germany only. Compute (or recompute) the draft Lohnsteuer-Anmeldung of a filing period. |  |
 | `preview_wage_tax_return` | Germany only. Send the Lohnsteuer-Anmeldung to ELSTER as a test transmission; nothing is filed. |  |
 | `record_absence` | Germany only. Record paid vacation or an ordinary sickness of a person, full days only. |  |
 | `record_minijob_details` | Germany only. Record the minijob details of a commercial minijob (up to €603 a month in 2026). |  |
+| `record_month_wage` | Germany only. Set (or replace) a month's own wage in place of the agreed monthly pay, e.g. hourly pay. |  |
+| `record_one_time_payment` | Germany only. Record a bonus or another one-off payment (sonstiger Bezug) in the open month it is paid in. |  |
 | `record_salary_change` | Germany only. Record a new monthly gross salary from a date (raise, reduction, new agreement). |  |
 | `record_statutory_insurance` | Germany only. Record the social insurance data of an employee with statutory insurance. |  |
 | `record_tax_profile_change` | Germany only. Record changed wage tax data (ELStAM) of a person from a date. |  |
+| `record_wage_element` | Germany only. Record a recurring part of the pay beside the salary: company car, benefit in kind or travel allowance. |  |
 | `record_work_schedule` | Germany only. Record the agreed weekly working hours of a person from a date. |  |
+| `remove_payroll_entry` | Germany only. Remove a one-off payment, a month's own wage or a wage element recorded by mistake. |  |
+| `remove_polish_payout` | Poland only (sp. z o.o.). Take a payout off a draft month (nothing is paid on that contract this month). An approved list is changed only by reopening it. |  |
+| `reopen_polish_payroll_month` | Poland only (sp. z o.o.). Turn an approved list back into a draft to correct it, with the reason kept in its history. Only the list paid last in its year can be reopened (`reopenable`). |  |
 | `save_contribution_plan` | Germany only. Save the Beitragsnachweis estimate of a month as shown by get_contribution_plan. |  |
 | `set_employment_end` | Germany only. Record the last day of a person's employment, or remove it. |  |
+| `set_polish_year_opening` | Poland only (sp. z o.o.). What a person's year held with this payer before Norman, for a switch mid-year: the counters the calculation continues from. |  |
 | `submit_wage_tax_return` | Germany only. File the Lohnsteuer-Anmeldung with the tax office through ELSTER. Binding. |  |
 | `update_employer_payroll_setup` | Germany only. Update the employer data payroll needs; omitted fields keep their value. |  |
+| `update_polish_payout` | Poland only (sp. z o.o.). Record what a draft month changed for one payout; omitted fields keep their value, a list given replaces the recorded one. |  |
+| `update_polish_payroll_contract` | Poland only (sp. z o.o.). Change a contract from now on; omitted fields keep their value. |  |
+| `update_polish_payroll_person` | Poland only (sp. z o.o.). Change a person's data; omitted fields keep their value. An approved list keeps what it was approved with. The bank account is changed in the Norman app. |  |
+| `update_polish_payroll_setup` | Poland only (sp. z o.o.). Change the payer's payroll settings; omitted ones keep their value. |  |
 
 ## Workflows
 
@@ -349,6 +385,19 @@ This page is generated from the server's tool list at each release.
 | `start_workflow` | Start a workflow when the user asks for it; an active run of the same workflow is resumed instead of starting a second one. Norman then works through the steps on its servers. |  |
 | `stop_workflow` | Stop an active run when the user no longer wants it. Steps not yet started will not run; a step in progress may finish first. Completed work stays, and the workflow can be run again later. |  |
 | `unschedule_workflow` | Stop starting a workflow by itself when the user asks. A run already started is not affected, and the workflow can still be run by hand. |  |
+
+## Bookkeeping bot
+
+| Tool | What it does | |
+| :-- | :-- | :-- |
+| `answer_bookkeeping_question` | Book the owner's answer to one question of the bot, only after the owner chose it: never answer on your own. asset/expense and the payment to the owner are booked and the operation is confirmed. |  |
+| `get_bookkeeping_run` | The bookkeeping bot's run: how far it is and what it found. active is true while it goes (checked of total, current: the operation it is on). | reads |
+| `list_bookkeeping_run_rows` | The operations of a run, in the order the bot went through them: outcome (confirmed, fixed, needs_you, skipped), reason for a needs_you row (category, document, document_unread, document_differs, amou… | reads |
+| `mark_bookkeeping_no_document` | Record the owner's word that one operation needs no document (a bank fee, a transfer between own accounts, a payment the law needs no receipt for). |  |
+| `start_bookkeeping_run` | Run the bookkeeping bot over a period's open operations, like the "Run the bookkeeping bot" button on Accounting → Operations. |  |
+| `stop_bookkeeping_run` | Stop a run that is still going, when the owner asks. What it did so far stays (undo_bookkeeping_run puts it back); the operations it did not reach stay as they are. |  |
+| `undo_bookkeeping_row` | Put one operation back as it was before the bot: its fix and any answer booked on it are undone and a confirmation the bot gave is taken back, so the operation is open again. |  |
+| `undo_bookkeeping_run` | Put back everything one run changed: it stops if it still goes, every operation it confirmed is open again and every fix and booked answer is undone. The run stays, marked undone. |  |
 
 ## Interactive apps
 
@@ -471,15 +520,21 @@ This page is generated from the server's tool list at each release.
 | `add_client` | Add a client the accounting office keeps the books of: Norman makes its company, set up with the tax answers given here (VAT status and period, a Polish JDG's tax form and ZUS, an sp. |  |
 | `answer_client_power_of_attorney` | Confirm or decline the power of attorney (UPL-1) a Polish client's owner recorded for this accountant (filing.powerOfAttorney in list_polish_clients_jpk). |  |
 | `approve_client_jpk_for_owner` | Approve a prepared JPK_V7 in the owner's place, as their attorney: allowed only when the owner recorded a UPL-1 naming this accountant, the accountant confirmed it (answer_client_power_of_attorney) an… |  |
+| `ask_client_for_bookkeeping_documents` | Send the client ONE document request (Norman's messages and an e-mail) listing the operations of the run still without a document, instead of one message per operation. |  |
 | `ask_client_for_plan` | Ask a client's people to choose a Norman plan: Norman posts the request in a new conversation with the client and sends them a notification and an e-mail with a button to the plans. |  |
 | `assign_clients_to_member` | Give several clients to one person at once, as their lead by default; the others who handle a client keep it. Only the owner or a manager may. Use it for "give all unassigned clients to Anna". |  |
 | `cancel_client_owner_invitation` | Cancel an owner's invitation that was not accepted: its link stops working. A client with no open invitation is not removed after 7 days, so the office may keep it and invite later. |  |
 | `cancel_client_person_invitation` | Cancel an invitation to a client's Norman that was not accepted: its link stops working. Name the address and wait for a yes. |  |
 | `cancel_firm_invitation` | Cancel an invitation to the office that was not accepted yet: its link stops working. Only the owner or a manager may. Name the address and wait for a yes. |  |
 | `connect_client_ksef` | Connect a Polish client's KSeF with a token the office generated in the KSeF taxpayer app in the client's context (with the access the client granted the office there: przeglądanie and wystawianie fak… |  |
+| `create_office_bot` | Make a new bot for the accounting office from its checklist (owners and managers). It is created OFF: nothing runs until someone switches it on (switch_office_bot) or starts it (run_office_bot). |  |
+| `decide_office_bot_step` | Decide where an office bot's run waits for the office. An OK before a step that sends, pays or files (step.beforeSending) lets Norman do it right after: say to the person what that step does for which… |  |
+| `delete_office_bot` | Delete one of the office's bots (owners and managers). Its runs that are still going stop. It cannot be brought back: name the bot to the person and delete it only on their word (confirmed true); swit… |  |
 | `get_client_jpk_filing_file` | A new 10-minute link to one file of a client's JPK filing attempt: the metadata to sign with the qualified signature, or MF's UPO once the return is accepted. | reads |
 | `get_client_jpk_runs` | A client's latest JPK_V7 preparations and filings, newest first: status, period, due date, the preview summary (VAT to pay or carry forward), open blockers, whether it can be approved and the next ste… | reads |
 | `get_firm_team` | The accounting office: its people (id, name, e-mail, role owner/manager/staff, whether they see every client, their access per part of a client's books, the clients they handle with the lead marked),… | reads |
+| `get_office_bot` | One of the office's bots: its steps (addedByNorman: the OK Norman asks before a step that sends, pays or files), whether it is on and on what schedule, whom Norman works as (runsAs), whether the calle… | reads |
+| `get_office_bot_run` | One run of an office bot on one client: its steps and their status, where it stopped and why (waiting), and who at the office decided what so far. | reads |
 | `get_office_context` | Call once at the start of an accounting office's conversation, before anything else: which office the person works for (a Polish biuro rachunkowe or a German Steuerberatung), their role in it, how man… | reads |
 | `get_office_portal_data` | The accounting office's view as data. clients: each client the person handles with legal form, who at the office handles it, transactions missing documents, whether the owner has taken it over (claim)… | reads |
 | `import_clients` | Add several clients at once, each as add_client adds one; a refused row leaves the others added. Rows with an owner_email invite their owner. |  |
@@ -488,6 +543,8 @@ This page is generated from the server's tool list at each release.
 | `invite_firm_member` | Invite a person to the accounting office by e-mail: they join with the role, access and clients given here once they accept. |  |
 | `list_client_ksef` | Each Polish client's KSeF connection, across the office: connected (Norman reaches the client's KSeF now), mode, the token's status (valid, unverified, invalid, missing_permissions) and when it was ch… | reads |
 | `list_client_people` | A client's own people: its owner and members with what each may open, the invitations not accepted yet, how many seats the client's plan has and whether the caller may manage them (canManage: the owne… | reads |
+| `list_clients_bookkeeping_runs` | Where the bookkeeping bot stands with each client the person reaches with bookkeeping open (staff: their own clients), for one period: state ready (nothing waits), client (waits for the client's docum… | reads |
+| `list_office_bots` | The accounting office's own bots for one period: per bot whether it is on, its schedule, how many clients it runs for and where they stand (done, waiting for the office, in progress, stopped, not star… | reads |
 | `list_polish_clients_jpk` | Where each Polish client's JPK_V7 stands, across the office: the finished period nobody filed yet (report id, type JPK_V7M or JPK_V7K, dates, due date), the operations of the period still to review, t… | reads |
 | `look_up_polish_clients` | Look a list of Polish NIPs up on the White list (Biała lista VAT) before importing them as clients: per NIP the name, address, REGON, KRS, VAT status and the legal form it suggests (a KRS number: sp. | reads |
 | `open_office_portal` | Open the accounting office's view: the clients with where each stands and a button to work on one in this chat, and (where the office has them) its bots: switch one on or off, run it now, decide the s… | reads |
@@ -496,12 +553,17 @@ This page is generated from the server's tool list at each release.
 | `remove_client_person` | Take a member's access to a client away. The owner cannot be removed (a partnership's partner who has left can). The person keeps their own Norman account. |  |
 | `remove_firm_member` | Let a person go from the accounting office: they lose access to every client at once. With hand_over_to their clients pass to that colleague first. |  |
 | `request_signed_jpk_upload` | Step 2 of filing a client's JPK_V7 as their attorney: open an in-chat uploader for the one metadata file the accountant signed with their qualified signature (XML, up to 100 KB). |  |
+| `run_office_bot` | Start one of the office's bots now, one run per client, in the background. Norman's steps work in each client's books; anything that sends, pays or files waits for the office's OK in the queue (list_o… |  |
 | `set_client_handlers` | Set who in the office handles one client and who leads it: a hand-over of one client. People left out stop handling it (those who see every client still reach it). Only the owner or a manager may. |  |
 | `set_member_clients` | Set exactly which clients one person handles, as the Team page does from the person. A client they newly get makes them its lead when it has none; a client they leave keeps its other people. |  |
+| `set_office_bot_client_note` | The office's note on one client for one bot: Norman reads it before each run on that client. Anyone at the office who reaches the client writes it. |  |
 | `start_client_company` | A Polish office starts a new sp. z o.o. or JDG for its client: Norman adds the client with a stand-in owner and an empty registration draft of its legal form, which the office fills in Norman (the cli… |  |
+| `start_clients_bookkeeping_runs` | Run the bookkeeping bot in the named clients' books for one period, one client after another in the background. |  |
 | `submit_client_jpk_signed` | Step 3 of filing a client's JPK_V7 as their attorney: send the file to the Ministry of Finance with the metadata the accountant signed. This files the client's return. |  |
+| `switch_office_bot` | Switch one of the office's bots on or off (owners and managers). On a monthly schedule an ON bot starts by itself on its day, for the month before, working as the person who switched it on, for the cl… |  |
 | `update_client_person_access` | Set what one member of a client may open; the owner's own access never changes. A closed part answers the person with member_block_closed from then on. |  |
 | `update_firm_member` | Change one person's role, access per part of a client's books, or whether they see every client. Only the office's owner or a manager may; only an owner changes another owner; the office keeps at leas… |  |
+| `update_office_bot` | Change one of the office's bots (owners and managers): its name, description, steps, clients or schedule. Only what is passed changes. |  |
 
 ## Feedback
 

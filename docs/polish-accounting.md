@@ -204,6 +204,33 @@ Advisor tax-compliance reads bind the explicitly requested client company to the
 request header, without changing the shared client's selected company. Parallel
 advisor reads therefore do not switch each other's company context.
 
+## Analytic accounts (PL_FULL)
+
+`create_polish_ledger_account` adds a sub-account under an account of the chart: `245-1`
+under `245` for one shareholder loan per lender, `402-01` under `402`. The parent is the
+code before the last hyphen and must be a template account of the chart or an own
+sub-account of one, so the new account always counts as that template account in the
+financial statements, JPK_KR_PD and the year-end close (`countsAs` in the answer). It takes
+the parent's type and VAT; `available_in_operations` decides whether operations may be
+categorized on it. Use the code in `create_polish_manual_posting` afterwards.
+
+## Payroll (sp. z o.o.)
+
+The `*_polish_payroll_*` tools run the lista płac of a sp. z o.o. (skill `pl-payroll-month`):
+
+| Step | Tools |
+| :-- | :-- |
+| Setup, people, contracts | `get_polish_payroll_setup`, `list_polish_payroll_people`, `create_polish_payroll_person`, `create_polish_payroll_contract`, `update_polish_payroll_contract`, `set_polish_year_opening` |
+| The month | `open_polish_payroll_month`, `update_polish_payout`, `add_polish_payout`, `get_polish_payroll_month`, `approve_polish_payroll_month`, `reopen_polish_payroll_month` |
+| Payslips and payments | `get_polish_payslip`, `get_polish_payroll_payments`, `get_polish_payroll_settlements` |
+| ZUS | `get_polish_zus_file`, `get_polish_zus_file_status`, `mark_polish_zus_file_sent`, `list_polish_zus_registrations`, `get_polish_zus_registration_file`, `list_polish_rud_contracts`, `get_polish_rud_file` |
+| The year | `get_polish_payroll_year`, `get_polish_annual_payroll_file` (PIT-11, PIT-4R, PIT-8AR) |
+
+Files come as one-hour links. ZUS has no API: the owner imports the KEDU file in Płatnik or
+ePłatnik, the RUD file in PUE ZUS and the PIT XML in e-Deklaracje, and sends them there.
+Approving, reopening and recording a sent ZUS file need the user's explicit yes
+(`confirmed=true`). A PESEL, address or bank account is never read back into the chat.
+
 ## Troubleshooting
 
 | Response | What to check |

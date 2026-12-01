@@ -122,9 +122,10 @@ German invoice workflows also support **ZUGFeRD**, **XRechnung**, cancellations
 (**Lieferschein**).
 
 Additional workflows include German GmbH/UG payroll and company-formation
-preparation. Payroll tools cover adding people, calculation, approval, payslips and
-supported Lohnsteuer-Anmeldung filing; sensitive employee identifiers are never read
-back into the chat.
+preparation. Payroll tools cover adding people, bonuses, hourly pay, company cars and
+benefits in kind, calculation, approval, payslips, the Brutto- and Nettoverprobung of
+the ledger and supported Lohnsteuer-Anmeldung filing; sensitive employee identifiers
+are never read back into the chat.
 Formation tools prepare draft documents and a notary handoff, not a legal incorporation
 by chat. [Detailed workflows](docs/tool-workflows.md).
 
@@ -169,7 +170,14 @@ in each language.
 - **JDG / KPiR:** review monthly or annual tax books and explain why an operation
   is included or excluded.
 - **Sp. z o.o. / full books:** inspect the journal, chart of accounts, account
-  sheets and trial balance; review prepared financial statements and their notes.
+  sheets and trial balance; add an analytic account (245-1 under 245) that the
+  statements place under its template account; review prepared financial
+  statements and their notes.
+- **Payroll (sp. z o.o.):** people and contracts (umowa o pracę, zlecenie, dzieło,
+  powołanie), the month's payout list with approval and correction, payslips and
+  payments, and the ZUS KEDU file (DRA, RCA, RSA), ZUS registrations, the RUD import
+  and PIT-11, PIT-4R and PIT-8AR as files the owner sends in Płatnik, PUE ZUS or
+  e-Deklaracje.
 - **VAT / JPK_V7:** compare sales, purchases, totals and exclusions with source operations.
 - **Tax estimates and status:** review PIT/ZUS or CIT estimates, existing JPK/PIT
   filing status and UPO availability.
@@ -189,10 +197,12 @@ Try asking:
 - "Pokaż zestawienie obrotów i sald mojej spółki za trzeci kwartał."
 - "Sprawdź rejestr JPK_V7: sprzedaż, zakupy i pominięte operacje."
 - "Sprawdź status wysyłki JPK i dostępność UPO. Niczego nie wysyłaj."
+- "Otwórz listę płac za grudzień, pokaż netto i koszt pracodawcy, a po akceptacji przygotuj plik ZUS."
 
-The Polish MCP tools do **not** sign or submit returns to MF/KRS, create manual
-Polish journal postings, or generate or close annual statements. They inspect
-existing filing state; an XML download is not an acceptance receipt or UPO.
+The Polish MCP tools send nothing to ZUS or e-Deklaracje (payroll files are downloaded
+and sent by the owner), sign or submit nothing to KRS, and do not generate or close
+annual statements; a JDG's JPK_V7 is the one return they can send, after explicit
+confirmation. An XML download is not an acceptance receipt or UPO.
 
 [Polish tool guide, arguments and examples](docs/polish-accounting.md) ·
 [Start with a Polish company](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server)
@@ -226,6 +236,7 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `manage-products` | List, create, update, and archive catalog products; fill invoice lines from them |
 | `tax-report` | German reports: review, preview, and file with the Finanzamt |
 | `run-payroll-month` | German payroll : changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
+| `pl-payroll-month` | Polish payroll (sp. z o.o.): contracts, the payout list, approval, payslips, the ZUS KEDU file, ZUS registrations, RUD and PIT-11/PIT-4R/PIT-8AR files |
 | `categorize-transactions` | Categorize and verify bank transactions |
 | `find-receipts` | Find missing receipts from Gmail or email and attach them |
 | `overdue-reminders` | Identify overdue invoices and send payment reminders |

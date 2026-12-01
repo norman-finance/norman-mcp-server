@@ -1,7 +1,7 @@
 ---
 name: run-payroll-month
-description: Run the monthly payroll (Lohnabrechnung) of a German GmbH, UG, partnership or self-employed company on an SKR ledger with Norman — check people and changes, calculate, approve, pay, Beitragsnachweis and Lohnsteuer-Anmeldung. Use when the user asks about payroll, Lohnabrechnung, Gehaltsabrechnung, salaries, payslips, Minijob, Midijob, Sozialversicherung, Beitragsnachweis or Lohnsteuer-Anmeldung. Germany only; Norman has no payroll for Polish companies.
-version: 1.2.0
+description: Run the monthly payroll (Lohnabrechnung) of a German GmbH, UG, partnership or self-employed company on an SKR ledger with Norman — check people and changes, calculate, approve, pay, Beitragsnachweis and Lohnsteuer-Anmeldung. Use when the user asks about payroll, Lohnabrechnung, Gehaltsabrechnung, salaries, payslips, Minijob, Midijob, Sozialversicherung, Beitragsnachweis or Lohnsteuer-Anmeldung. Germany only; a Polish sp. z o.o.'s payroll is pl-payroll-month.
+version: 1.3.0
 disable-model-invocation: true
 argument-hint: "[month, e.g. 2026-12]"
 metadata:
@@ -15,7 +15,7 @@ metadata:
 
 Run one month of payroll with the user. Payroll runs for a GmbH, UG, partnership, or self-employed company that books on an SKR ledger; single-entry self-employed get none. Company Max includes one managing director (a GmbH/UG's); the payroll add-on covers the other people. Payroll is open to the company's owner and its tax advisor; a 403 says what is missing for this account.
 
-1. **Where things stand**: Call `get_payroll_overview`, then `list_payroll_people`. Ask whether anything changed this month: a raise (`record_salary_change`), new tax data from ELStAM (`record_tax_profile_change`), a leaver (`set_employment_end`), vacation or sickness (`record_absence`). A new person: `create_payroll_person`, then `record_minijob_details` for a minijob or `record_statutory_insurance` for a statutory employee. An employee needs their Steuer-ID, date of birth and home address; if the user would rather not share these in chat, they add the person in the Norman app. Bank details and the insurance number are entered in the app.
+1. **Where things stand**: Call `get_payroll_overview`, then `list_payroll_people`. Ask whether anything changed this month: a raise (`record_salary_change`), new tax data from ELStAM (`record_tax_profile_change`), a leaver (`set_employment_end`), vacation or sickness (`record_absence`), a bonus (`record_one_time_payment`), hourly pay or a minijob's wage of the month (`record_month_wage`), a company car, a benefit in kind or a travel allowance (`record_wage_element`, `end_wage_element`). An entry recorded by mistake: `remove_payroll_entry`. A new person: `create_payroll_person`, then `record_minijob_details` for a minijob or `record_statutory_insurance` for a statutory employee. An employee needs their Steuer-ID, date of birth and home address; if the user would rather not share these in chat, they add the person in the Norman app. Bank details and the insurance number are entered in the app.
 
 2. **Calculate**: Call `calculate_payroll_month`. If it returns `issues`, explain them in plain words and say what to complete in the app (employer data, social insurance data, work schedule). Show each person's gross, taxes, social insurance and payout, and the employer cost.
 
@@ -28,6 +28,8 @@ Run one month of payroll with the user. Payroll runs for a GmbH, UG, partnership
 6. **Lohnsteuer-Anmeldung**: When every month of the filing period is approved, call `prepare_wage_tax_return`, show it with `get_wage_tax_return`, test it with `preview_wage_tax_return`, and only on the user's explicit request file it with `submit_wage_tax_return`. Due on the 10th of the following month. If it was filed elsewhere, use `mark_wage_tax_return_filed`.
 
 7. **Documents**: `get_payslip` and `get_lohnkonto` return one-hour download links. `get_aag_claim` prepares the U1/U2 reimbursement after sickness or an employment ban.
+
+8. **Books**: `get_lohnbuchungsliste` shows the month's payroll postings per account; `get_payroll_ledger_check` (Brutto- and Nettoverprobung) says whether the year's payroll landed right in the ledger and names wages paid onto an expense account.
 
 Important:
 - Approving, correcting and filing are binding: always show the numbers first and wait for an explicit yes.
