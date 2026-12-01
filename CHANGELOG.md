@@ -5,6 +5,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Skills: the German Founder Edition costs 299 € plus VAT for its first 12
+  months (`company-incorporation`).
 - The bookkeeping bot in chat: `start_bookkeeping_run` checks a month, a
   quarter or a year against the documents, fixes what they prove, confirms what
   is right and asks about the rest; the person answers, undoes a row or the
