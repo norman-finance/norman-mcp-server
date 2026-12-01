@@ -14,7 +14,7 @@ metadata:
 Help the tax advisor prepare and execute a DATEV export:
 
 ## Before you start: the client
-- Find the client in `list_tax_advisor_clients`: the clients your office has you handle (the lead first), or all of them if you see every client. Pass its `publicId` as `company_id` on every call: `switch_company` only sets the default for reads, and every write without `company_id` is refused (`client_required`)
+- Find the client in `list_tax_advisor_clients`: the clients your office has you handle (the lead first), or all of them if you see every client. Pass its `publicId` as `company_id` on every call, reads and writes alike: a call without it is refused (`client_required`) and lists the clients to ask about. If the advisor has not said which client, ask them
 - Each result names its client in `activeClient`: name it in your answer, and stop if it is not the client the advisor means
 - A 403 `advisor_block_closed` means the office or the client keeps that part of the books closed for you: say which part, and that the office's owner or a manager (or the client, for what it granted) opens it
 

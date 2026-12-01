@@ -14,6 +14,7 @@ metadata:
 Help the Polish accounting office through the month of all its clients:
 
 ## Step 1: The month across clients
+- At the start of the conversation call `get_office_context` once: the office's name, that it is a biuro rachunkowe, the person's role and the client last worked on
 - Call `list_polish_clients_jpk`. Per client: the open JPK period (`jpk`: JPK_V7M or JPK_V7K, dates, due date), the operations still to review (`unreviewedOperations`), the latest preparation (`jpk.run`: status, whether you prepared it, the owner's request for changes), whether you may prepare it (`canPrepareJpk`) and whether the client's plan includes it (`planIncludesJpk`)
 - Call `list_client_deadlines` with `days` up to the month's end for the PIT and CIT advances, ZUS DRA and payroll lists due
 - Order the clients: due soonest first, then those the owner sent back (`changesRequested`), then those not prepared yet

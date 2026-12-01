@@ -14,6 +14,7 @@ metadata:
 Help the tax advisor see all clients for one period:
 
 ## Before you start: your clients
+- At the start of the conversation call `get_office_context` once: the office's name and kind (a German Steuerberatung or a Polish biuro rachunkowe), the person's role and the client last worked on
 - The list holds the clients your office has you handle, or all of them if you see every client; `get_firm_team` says who in the office handles which
 - For any call about one client pass its `publicId` as `company_id`, and name the client in your answer (`activeClient`)
 - A part of a client's books closed for you comes back as `closedBlocks` or a 403 `advisor_block_closed`: say which part, never read it as zero

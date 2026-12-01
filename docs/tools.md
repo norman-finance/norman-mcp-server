@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 377 tools. Your AI client
+The hosted Norman MCP server offers 378 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -480,6 +480,7 @@ This page is generated from the server's tool list at each release.
 | `get_client_jpk_filing_file` | A new 10-minute link to one file of a client's JPK filing attempt: the metadata to sign with the qualified signature, or MF's UPO once the return is accepted. | reads |
 | `get_client_jpk_runs` | A client's latest JPK_V7 preparations and filings, newest first: status, period, due date, the preview summary (VAT to pay or carry forward), open blockers, whether it can be approved and the next ste… | reads |
 | `get_firm_team` | The accounting office: its people (id, name, e-mail, role owner/manager/staff, whether they see every client, their access per part of a client's books, the clients they handle with the lead marked),… | reads |
+| `get_office_context` | Call once at the start of an accounting office's conversation, before anything else: which office the person works for (a Polish biuro rachunkowe or a German Steuerberatung), their role in it, how man… | reads |
 | `get_office_portal_data` | The accounting office's view as data. clients: each client the person handles with legal form, who at the office handles it, transactions missing documents, whether the owner has taken it over (claim)… | reads |
 | `import_clients` | Add several clients at once, each as add_client adds one; a refused row leaves the others added. Rows with an owner_email invite their owner. |  |
 | `invite_client_owner` | Invite the real owner of a client the office added to take the company over (send, or send again): they get an e-mail with a one-click link, sign in and find the company set up; the office keeps worki… |  |

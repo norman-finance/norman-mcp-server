@@ -235,6 +235,25 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `run-workflow` | Start a Norman workflow, answer its questions, and schedule it to run by itself |
 | `company-incorporation` | Found a German GmbH/UG : data, documents, name check, and notary hand-off |
 
+For accounting offices (a Polish biuro rachunkowe or a German Steuerberatung), each call names its client:
+
+| Skill | What it does |
+|:--|:--|
+| `office-week` | The week across all clients: what is due by day, who is not ready, who takes what |
+| `office-inbox` | Clients' messages and document requests: read, answer in the client's language, chase |
+| `office-client-care` | Invitations from clients, a client's contacts and plan, ending the work on a client |
+| `office-client-onboarding` | Add or import clients, start a new company for one, invite its owner |
+| `office-team` | The office's people, their access per part of the books, who handles which client |
+| `pl-office-month` | A Polish office's month: JPK_V7 per client, documents, KSeF, filing as attorney |
+| `de-office-month` | A German office's month: who is ready for the UStVA and DATEV, closing each VAT period |
+| `ta-sign-declarations` | German clients' declarations signed with the advisor's ELSTER certificate |
+| `ta-client-period` | Which clients need work in a month, quarter or year |
+| `ta-month-close` | Close, reopen or check a German client's VAT period |
+| `ta-datev-preparation` | Check and export a German client's DATEV hand-off |
+| `ta-missing-receipts` | Find a client's missing receipts and ask for them |
+| `ta-tax-compliance` | Every tax period of a German or Polish client: due, overdue, unfiled |
+| `ta-company-review` | A full health report on one client |
+
 
 Browse the [skills directory](skills). Each skill guides an accounting task
 while the Norman API enforces access and action permissions.

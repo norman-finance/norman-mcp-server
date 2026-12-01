@@ -5,6 +5,17 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- An accounting office's chat knows where it is. `get_office_context` (offices
+  only) says which office the person works for, whether a Polish biuro
+  rachunkowe or a German Steuerberatung, their role and the client last worked
+  on, and how to begin in that office's terms. The instructions tell the model
+  to call it first.
+- An office names its client on every call, reads included. A call without
+  `company_id` returns `client_required` with the client last worked on and
+  the office's clients to ask about, instead of reading whichever client
+  another chat left active. For an office, `company_id` is required in the
+  tool list too. `list_companies` says when the account is an office's.
+  Owners are unchanged.
 - Accounting offices get a view of their own: `open_office_portal` shows the
   clients the person handles with where each stands last month (the ones that
   need the office first), and "Work on this client" picks one for the chat
