@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 438 tools. Your AI client
+The hosted Norman MCP server offers 441 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -199,6 +199,7 @@ This page is generated from the server's tool list at each release.
 | `create_annual_close_entry` | Germany only. Post a closing adjustment to a Draft annual close; locked years remain server-protected. |  |
 | `create_asset` | Create an active asset, optionally linked to a Norman Transaction or split item. |  |
 | `create_chart_of_accounts_account` | Create a custom Ledger account; a liability or a financial asset takes Transactions once switched on. |  |
+| `create_cost_center` | Create a cost center (Kostenstelle; MPK in a Polish journal). Call list_cost_centers first: reuse one that exists rather than creating a near-duplicate. |  |
 | `create_manual_ledger_entry` | Germany only. Create a balanced manual posting with explicit tax semantics. |  |
 | `deactivate_chart_of_accounts_account` | Soft-delete an account. Existing postings remain in the immutable Ledger. |  |
 | `delete_asset` | Delete an asset only after explicit confirmation; audit/reversal rules remain server-side. |  |
@@ -216,6 +217,7 @@ This page is generated from the server's tool list at each release.
 | `list_assets` | List fixed assets and their depreciation schedules. | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's complete account master. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
+| `list_cost_centers` | List the company's cost centers (Kostenstellen; MPK in a Polish journal): publicId, code, name, isActive. | reads |
 | `list_ledger_account_balances` | Germany only. Return the SuSa: debit, credit and saldo for every used account. | reads |
 | `list_ledger_journal` | Germany only. Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
 | `list_ledger_open_items` | Germany only. Return the derived debtor/creditor open-item list and ageing. | reads |
@@ -226,6 +228,7 @@ This page is generated from the server's tool list at each release.
 | `update_annual_close_entry` | Germany only. Set the tax treatment of a closing adjustment posted to a Draft annual close. |  |
 | `update_asset` | Edit an asset through the audited Asset service. |  |
 | `update_chart_of_accounts_account` | Edit a custom account, hide/unhide a built-in account, or switch a liability or a financial asset on for Transactions. |  |
+| `update_cost_center` | Rename, recode, archive or restore a cost center. |  |
 
 ## DATEV
 

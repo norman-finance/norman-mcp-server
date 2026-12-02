@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Cost centers (Kostenstellen; MPK in a Polish journal): `list_cost_centers`,
+  `create_cost_center` and `update_cost_center` (rename, archive). A booking
+  takes one by its `cost_center_1_id` (and `cost_center_2_id`, KOST2) on
+  `create_transaction`, `update_transaction`, a split line in `items` and
+  `create_manual_ledger_entry`.
 - Skills: the German Founder Edition costs 299 € plus VAT for its first 12
   months (`company-incorporation`).
 - The bookkeeping bot in chat: `start_bookkeeping_run` checks a month, a
