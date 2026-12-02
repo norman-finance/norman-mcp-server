@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 435 tools. Your AI client
+The hosted Norman MCP server offers 438 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -564,6 +564,14 @@ This page is generated from the server's tool list at each release.
 | `update_client_person_access` | Set what one member of a client may open; the owner's own access never changes. A closed part answers the person with member_block_closed from then on. |  |
 | `update_firm_member` | Change one person's role, access per part of a client's books, or whether they see every client. Only the office's owner or a manager may; only an owner changes another owner; the office keeps at leas… |  |
 | `update_office_bot` | Change one of the office's bots (owners and managers): its name, description, steps, clients or schedule. Only what is passed changes. |  |
+
+## Integrations
+
+| Tool | What it does | |
+| :-- | :-- | :-- |
+| `disconnect_integration` | Disconnect only the connection the user explicitly asked to remove. |  |
+| `list_integrations` | List connections for the selected company and their import status. | reads |
+| `sync_integration` | Import new records once when the user requests a sync. |  |
 
 ## Feedback
 
