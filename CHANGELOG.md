@@ -5,6 +5,12 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Polish bookings follow the document-first engine: `pay_booking` and
+  `record_booking_payment` describe a Polish booking that stays (a payment of
+  all of it merges in, part payments, a split payment and an overpayment settle
+  it), amounts are in the company's currency, and `unlink_payment` on a merged
+  Polish booking splits it again. The Reconciliation Cockpit no longer asks a
+  payment that settles open bookings for a document or a category.
 - Cost centers (Kostenstellen; MPK in a Polish journal): `list_cost_centers`,
   `create_cost_center` and `update_cost_center` (rename, archive). A booking
   takes one by its `cost_center_1_id` (and `cost_center_2_id`, KOST2) on

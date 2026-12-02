@@ -57,6 +57,17 @@ These reads may synchronize derived entries and exchange differences. They do
 not confirm operations or submit taxes. Keep the operation's `date` distinct
 from `payment_date` and the document's OCR data when explaining the period.
 
+### Documents and their payments
+
+A purchase document gets its own booking (payment type `NOT_PAID`) on its date.
+Find its payment with `find_booking_payments` and pay it with `pay_booking`: a
+payment of all of it merges into the booking, which stays one row
+(`unlink_payment` on the booking splits them again); part payments, a split
+payment (MPP) and an overpayment settle it, and `openAmount` and
+`paymentStatus` show what is left. Paid in cash or by card outside the bank:
+`record_booking_payment`. The tax book keeps the cost on the document date; the
+full books settle account 210 on each payment's day.
+
 ### Review a spółka's full books
 
 Start with `list_polish_ledger_accounts` and `get_polish_trial_balance`:
