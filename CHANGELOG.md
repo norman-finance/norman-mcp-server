@@ -5,6 +5,14 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Sign-in from Mistral Vibe, Perplexity and Microsoft Copilot Studio: Norman's
+  OAuth accepts their documented callbacks (Vibe's
+  `callback.mistral.ai/v1/integrations_auth/oauth2_callback`, Perplexity's
+  `www.` and `enterprise.perplexity.ai/rest/connections/oauth_callback`, and a
+  Copilot Studio connector's own `global.consent.azure-apim.net/redirect/…`).
+  Perplexity registers as a public client but needs a secret, so its
+  registrations get a `client_secret_post` client. Copilot Studio connects with
+  the Dynamic discovery OAuth type; its Manual type sends no PKCE.
 - Polish bookings follow the document-first engine: `pay_booking` and
   `record_booking_payment` describe a Polish booking that stays (a payment of
   all of it merges in, part payments, a split payment and an overpayment settle

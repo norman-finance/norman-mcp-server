@@ -66,24 +66,30 @@ Start Gemini CLI and authenticate the remote server when prompted, or run:
 /mcp auth norman-finance
 ```
 
-**Gemini Spark custom app**
+**Gemini app**
 
-Create a Spark, add a custom app, and use
-`https://mcp.norman.finance/mcp` as its MCP server URL. Availability depends on
-your Gemini account and region. See Google's [custom app
-guide](https://support.google.com/gemini/answer/17209137).
+The Gemini app can't connect to Norman yet. Google offers [custom
+apps](https://support.google.com/gemini/answer/17209137) only in the US, in
+English and with a personal Google Account, and Norman's sign-in does not
+accept the Gemini app yet. Use the Gemini CLI instead.
 </details>
 
 <details>
 <summary><strong>Perplexity</strong></summary>
 <br/>
 
-1. Open **Account settings → Connectors**
-2. Click **+ Custom Connector** and select **Remote**
-3. Enter **Norman Finance** and `https://mcp.norman.finance/mcp`
-4. Save the connector and complete Norman OAuth
+Custom connectors need a Perplexity Pro, Max or Enterprise plan.
 
-Organization administrators can share the remote connector with their team.
+1. Open **Plugins** in the sidebar, then **Add custom → Add MCP connector**
+2. Select **Remote**
+3. Enter **Norman Finance** and `https://mcp.norman.finance/mcp`
+4. Under **Advanced**, set **Authentication** to **OAuth** and leave the client
+   ID and secret empty
+5. Confirm the acknowledgement, select **Add**, then select the connector card
+   and log in with Norman
+
+Organization administrators add it under **Organization settings → Connectors →
+Custom connector** to share it with their team.
 </details>
 
 <details>
@@ -103,6 +109,36 @@ grok mcp add --transport http norman-finance https://mcp.norman.finance/mcp
 ```
 
 Grok CLI also discovers this repository's `.mcp.json` automatically.
+</details>
+
+<details>
+<summary><strong>Mistral Vibe</strong></summary>
+<br/>
+
+Adding a custom connector is an administrator task. On Free, Pro and Student
+plans you are the administrator of your own account.
+
+1. Open **Connectors** in [Vibe](https://chat.mistral.ai)
+2. Click **+ Add Connector** and switch to the **Custom MCP Connector** tab
+3. Enter `norman` as the name and `https://mcp.norman.finance/mcp` as the
+   server URL
+4. Click **Connect** and log in with Norman
+</details>
+
+<details>
+<summary><strong>Microsoft Copilot Studio</strong></summary>
+<br/>
+
+1. Open your agent's **Tools** page, select **Add a tool → New tool → Model
+   Context Protocol**
+2. Enter **Norman Finance**, a short description and
+   `https://mcp.norman.finance/mcp`
+3. Set **Authentication** to **OAuth 2.0** and the type to **Dynamic
+   discovery**, then select **Create**
+4. Create a new connection and log in with Norman
+
+The **Manual** OAuth type does not work: Norman's sign-in requires PKCE, and
+Copilot Studio does not send it with a manually entered client.
 </details>
 
 <details>

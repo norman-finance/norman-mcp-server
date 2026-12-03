@@ -25,9 +25,10 @@ Connect Norman Finance to your AI assistant to create invoices, organize receipt
 reconcile transactions, keep your books up to date and prepare tax returns.
 Work from the same company records you use in the Norman app.
 
-Use the remote MCP connection with Claude, ChatGPT, Gemini, Grok, Perplexity,
-Cursor and other compatible clients. [Client setup instructions](docs/connecting.md)
-distinguish directory installs, extensions and custom connections.
+Use the remote MCP connection with Claude, ChatGPT, Gemini CLI, Grok, Perplexity,
+Mistral Vibe, Microsoft Copilot Studio, Cursor and other compatible clients.
+[Client setup instructions](docs/connecting.md) distinguish directory installs,
+extensions and custom connections.
 
 ## See Norman in action
 
@@ -89,7 +90,8 @@ For clients that accept an MCP configuration file:
 ```
 
 [All setup guides](docs/connecting.md): Claude Connectors, Claude Code, ChatGPT,
-Gemini, Grok, Perplexity, Cursor, Replit, OpenClaw, n8n and other MCP clients.
+Gemini CLI, Perplexity, Grok, Mistral Vibe, Microsoft Copilot Studio, Cursor, Replit,
+OpenClaw, n8n and other MCP clients.
 
 Your company is the accounting context, not the language of the conversation.
 Use `list_companies` and `switch_company` to change it; `company://current`
