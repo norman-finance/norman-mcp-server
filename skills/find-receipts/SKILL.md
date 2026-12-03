@@ -1,7 +1,7 @@
 ---
 name: find-receipts
 description: Find and attach missing receipts for business transactions. Search Gmail, email, or other sources for invoices and receipts, then upload them to Norman. Use when the user asks about missing receipts, Belege, attaching documents, or finding invoices from emails.
-version: 1.0.5
+version: 1.0.6
 argument-hint: "[transaction description or vendor name]"
 metadata:
   openclaw:
@@ -46,6 +46,7 @@ Guide the user to find receipts from various sources:
 ## Step 3: Upload and attach
 Once the user has the receipt files:
 - Use `upload_bulk_attachments` to upload multiple receipts at once
+- Bringing past months or years into Norman: upload in bulk. One `upload_bulk_attachments` call counts 1 change against the AI allowance, whatever the number of files. A company's first paid plan and each earlier tax year it buys add a one-time migration pool of 2,000 for 30 days, used after the month's own allowance. The user sees what is left under Account → Account settings → AI.
 - Use `create_attachment` for individual receipts with metadata (vendor, date, amount)
 - Use `link_attachment_transaction` to connect each receipt to its matching transaction
 - A document with `notRead: receipt_reading_limit_reached` was stored unread: the month's readings are used. Say so, and that Norman keeps the file. On German Free, Pro reads every waiting document the moment it is bought (a Polish company on the new terms gets them read with a reading pack). Its details can still be entered by hand.
