@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 441 tools. Your AI client
+The hosted Norman MCP server offers 443 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -115,12 +115,14 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `cancel_bill_payment` | Germany only. End a bill payment whose bank page (the finAPI web form from ``pay_bill``) the user closed or aborted before the bank confirmed it, so the bill can be paid again. |  |
 | `create_bill` | Record an incoming invoice/payable when the user asks to add a bill. |  |
 | `delete_bill` | Delete a bill. |  |
 | `get_bill` | Get detailed information about a specific bill. | reads |
 | `list_bills` | Get a list of bills (incoming supplier invoices / Eingangsrechnungen). | reads |
 | `mark_bill_paid` | Mark a bill as paid (``status="PAID"``) WITHOUT initiating a payment. Use this for bills that were already paid outside Norman (e.g. migrated bills) to clear them from the Bills view. |  |
 | `pay_bill` | Germany only. Initiate a SEPA payment for a bill. ⚠️ This starts a REAL payment flow. Returns a ``paymentOrderId`` and a ``webformUrl`` the user must open to authorise the payment with their bank. |  |
+| `prepare_booking_transfer` | Germany only. The bill that pays an open German expense booking (made from its receipt, not paid yet) by SEPA transfer from Norman: made the first time from the booking's receipt (payee read off the d… |  |
 | `scan_bill_document` | Extract supplier, amount, currency, dates and bank details from a document. | reads |
 | `update_bill` | Update an existing bill. Currently supports changing the bill status — e.g. set ``status="PAID"`` to clear a migrated/already-paid bill from the Bills view. |  |
 

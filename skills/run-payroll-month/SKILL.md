@@ -1,7 +1,7 @@
 ---
 name: run-payroll-month
 description: Run the monthly payroll (Lohnabrechnung) of a German GmbH, UG, partnership or self-employed company on an SKR ledger with Norman — check people and changes, calculate, approve, pay, Beitragsnachweis and Lohnsteuer-Anmeldung. Use when the user asks about payroll, Lohnabrechnung, Gehaltsabrechnung, salaries, payslips, Minijob, Midijob, Sozialversicherung, Beitragsnachweis or Lohnsteuer-Anmeldung. Germany only; a Polish sp. z o.o.'s payroll is pl-payroll-month.
-version: 1.3.0
+version: 1.3.1
 disable-model-invocation: true
 argument-hint: "[month, e.g. 2026-12]"
 metadata:
@@ -13,7 +13,7 @@ metadata:
         - norman-finance
 ---
 
-Run one month of payroll with the user. Payroll runs for a GmbH, UG, partnership, or self-employed company that books on an SKR ledger; single-entry self-employed get none. Company Max includes one managing director (a GmbH/UG's); the payroll add-on covers the other people. Payroll is open to the company's owner and its tax advisor; a 403 says what is missing for this account.
+Run one month of payroll with the user. Payroll runs for a GmbH, UG, partnership, or self-employed company that books on an SKR ledger; single-entry self-employed get none. Company Max includes one managing director (a GmbH/UG's); the payroll add-on covers the other people, up to 50. For more than 50 people, the user talks to sales. Payroll is open to the company's owner and its tax advisor; a 403 says what is missing for this account.
 
 1. **Where things stand**: Call `get_payroll_overview`, then `list_payroll_people`. Ask whether anything changed this month: a raise (`record_salary_change`), new tax data from ELStAM (`record_tax_profile_change`), a leaver (`set_employment_end`), vacation or sickness (`record_absence`), a bonus (`record_one_time_payment`), hourly pay or a minijob's wage of the month (`record_month_wage`), a company car, a benefit in kind or a travel allowance (`record_wage_element`, `end_wage_element`). An entry recorded by mistake: `remove_payroll_entry`. A new person: `create_payroll_person`, then `record_minijob_details` for a minijob or `record_statutory_insurance` for a statutory employee. An employee needs their Steuer-ID, date of birth and home address; if the user would rather not share these in chat, they add the person in the Norman app. Bank details and the insurance number are entered in the app.
 

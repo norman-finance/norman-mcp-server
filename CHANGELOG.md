@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `pay_bill` takes an optional `payee_name`: the account holder's name when the
+  bank knows the payee by another name than the vendor (German banks check the
+  name against the account holder). The bill and the vendor keep their names.
+- The `run-payroll-month` skill says the payroll add-on covers up to 50 people;
+  for more, the user talks to sales.
 - Sign-in from Mistral Vibe, Perplexity and Microsoft Copilot Studio: Norman's
   OAuth accepts their documented callbacks (Vibe's
   `callback.mistral.ai/v1/integrations_auth/oauth2_callback`, Perplexity's
