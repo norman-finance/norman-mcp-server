@@ -18,11 +18,11 @@ Guide the user through a complete monthly reconciliation:
 ## Stripe import status
 
 - Use `list_integrations` to inspect the selected company's connections before reconciling imported Stripe data.
-- `stripe_bookkeeping` is the marketplace app for accounting imports. `stripe` is the separate Connect connection for customer payments. A Stripe MCP Source is a third connection with its own permissions.
-- If the user requests a new import, call `sync_integration` for the bookkeeping connection. A queued import is not a completed import: read its status and `lastSyncedAt` again.
-- Daily imports stay off until the user enables them at `/integrations/stripe/install`. Do not enable them during reconciliation.
+- `stripe` is the Connect connection for customer payments; it also imports the Stripe account's payments, fees, refunds and payouts once a day. `stripe_bookkeeping` is the read-only connection made when Norman is installed from the Stripe App Marketplace, with the same import. A company with an active `stripe` connection needs no second one. A Stripe MCP Source is a third connection with its own permissions.
+- If the user requests a new import, call `sync_integration` for the Stripe connection (`stripe_bookkeeping` or `stripe`). A queued import is not a completed import: read its status and `lastSyncedAt` again.
+- Stripe bookkeeping's daily imports stay off until the user enables them on its card under Integrations. Do not enable them during reconciliation.
 - Report `lastSyncSkipped` once. Never reopen finalized or locked records to attach imported invoices.
-- For a new connection, direct the user to `/integrations/stripe/install`, which requires Norman login and company selection. Never request Stripe passwords or API keys.
+- For a new connection, direct the user to Integrations (`/account?section=integrations`), which shows the Stripe cards the company is offered. Do not link `/integrations/stripe/install`: Stripe bookkeeping is not offered on every account. Never request Stripe passwords or API keys.
 - Use `disconnect_integration` only when the user asks to disconnect the named connection. Removing bookkeeping access must not remove the payment connection.
 
 ## Step 1: Transaction Review

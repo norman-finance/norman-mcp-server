@@ -5,6 +5,20 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- German payroll: `discard_payroll_month` deletes an unapproved month's draft calculation, its postings and a draft Lohnsteuer-Anmeldung that includes it, after the user confirms. The latest month goes first. `get_payroll_person` returns `historyLock`, which says why a person's inputs are locked: draft months (listed latest first, to discard), dated records, or approved history. The `run-payroll-month` skill offers the discard instead of sending the user to support. `record_tax_profile_change` takes `HEALTH_FUND_NOTICE` with `health_insurance_extra_rate`: a voluntarily GKV-insured director's new Zusatzbeitrag from a month on, keeping the tax data in force.
+- Polish cash report (raport kasowy) for a spółka's full books:
+  `get_polish_cash_report` reads account 100, or one cash desk under it such as
+  `100-1`, for a period: KP/KW rows numbered per year, the opening balance from
+  the BO, a running and closing balance, and the days a cash desk ended below
+  zero. Read only; PL_FULL companies only.
+- `list_payment_accounts` (German companies) lists the accounts a bill can be
+  paid from, with the `account_id` that `pay_bill` takes. When Qonto is
+  connected only through its read-only integration, the answer also holds
+  `qonto_payments` with a `connect_url` to the Qonto panel's "Connect for
+  payments" (Open Banking, payments only). The assistant offers it when the
+  user wants to pay from Qonto, instead of saying Qonto can't pay.
+  `create_bill` says a transfer to bank details from a screenshot or text is
+  paid as a bill.
 - `pay_bill` takes an optional `payee_name`: the account holder's name when the
   bank knows the payee by another name than the vendor (German banks check the
   name against the account holder). The bill and the vendor keep their names.

@@ -25,8 +25,9 @@ Access also depends on the company's setup and API permissions.
 | `list_polish_ledger_journal`, `get_polish_ledger_entry` | PL_FULL postings and source/reversal information. Journal results are paginated. |
 | `list_polish_ledger_accounts`, `get_polish_ledger_account` | PL_FULL chart and account sheets. Account-sheet entries are paginated. |
 | `get_polish_trial_balance` | Complete PL_FULL trial balance for a period. This is not a bank balance. |
+| `get_polish_cash_report` | PL_FULL raport kasowy: account 100 or one cash desk under it, KP/KW rows, running balance and days below zero. |
 | `list_polish_financial_statements`, `get_polish_financial_statement` | Existing PL_FULL statements, workbook, statutory lines, XML issues and notes. |
-| `preview_polish_accounting_export` | General, Optima or EPP compatibility preview, blockers and warnings. No export submission. |
+| `preview_polish_accounting_export` | General, Optima, EPP or WAPRO compatibility preview, blockers and warnings. No export submission. |
 | `get_polish_jpk_register` | JPK sales/purchases, totals and exclusions. |
 | `get_polish_jpk_filing_status`, `get_polish_pit_filing_status` | Existing filing state and UPO availability. No signing or submission. |
 | `prepare_polish_jpk_filing`, `submit_polish_jpk_filing`, `refresh_polish_jpk_filing` | A JDG's JPK_V7M/K filed with its authorization data; sending needs `confirmed=true`. See below. |
@@ -130,7 +131,7 @@ failed calculation must be reported as unavailable, not zero.
 ### Check an accountant handoff
 
 Call `preview_polish_accounting_export` with a period and one of `general`,
-`optima` or `epp`:
+`optima`, `epp` or `wapro` (WAPRO Fakir / Kaper):
 
 ```json
 {

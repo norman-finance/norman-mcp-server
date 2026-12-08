@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 444 tools. Your AI client
+The hosted Norman MCP server offers 448 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -120,6 +120,7 @@ This page is generated from the server's tool list at each release.
 | `delete_bill` | Delete a bill. |  |
 | `get_bill` | Get detailed information about a specific bill. | reads |
 | `list_bills` | Get a list of bills (incoming supplier invoices / Eingangsrechnungen). | reads |
+| `list_payment_accounts` | Germany only. Bank accounts a bill can be paid from by SEPA transfer: linked finAPI bank connections whose accounts have payments enabled. | reads |
 | `mark_bill_paid` | Mark a bill as paid (``status="PAID"``) WITHOUT initiating a payment. Use this for bills that were already paid outside Norman (e.g. migrated bills) to clear them from the Bills view. |  |
 | `pay_bill` | Germany only. Initiate a SEPA payment for a bill. ⚠️ This starts a REAL payment flow. Returns a ``paymentOrderId`` and a ``webformUrl`` the user must open to authorise the payment with their bank. |  |
 | `prepare_booking_transfer` | Germany only. The bill that pays an open German expense booking (made from its receipt, not paid yet) by SEPA transfer from Norman: made the first time from the booking's receipt (payee read off the d… |  |
@@ -279,6 +280,7 @@ This page is generated from the server's tool list at each release.
 | `create_polish_ledger_account` | Add an analytic account (konto analityczne) to a PL_FULL chart: a sub-account of an account the chart has, e.g. one shareholder loan per lender on 245-1 and 245-2, or costs split on 402-01. |  |
 | `create_polish_manual_posting` | Post a manual entry (wpis ręczny, like a PK note) in a PL_FULL journal, in PLN. |  |
 | `get_ksef_status` | Poland only. A Polish company's KSeF connection: connected or not, token or delegated access, what KSeF said about the token, the last pull and whether it stalled. Never the token itself. | reads |
+| `get_polish_cash_report` | Read the PL_FULL raport kasowy in PLN: account 100 (or one cash desk under it, e.g. 100-1), KP/KW rows, opening, running and closing balance, and the days the cash desk ended below zero. | reads |
 | `get_polish_financial_statement` | Read the workbook, statutory lines, XML issues and notes for a Polish financial statement. | reads |
 | `get_polish_jpk_filing_status` | Read available filing methods, sessions, MF status and UPO availability. Only confirmed acceptance and UPO prove success; XML preparation/download does not. | reads |
 | `get_polish_jpk_register` | Read sales/purchases, totals and exclusions from the JPK register; not proof of filing. | reads |
@@ -314,6 +316,7 @@ This page is generated from the server's tool list at each release.
 | `create_payroll_person` | Germany only. Add a managing director or an employee to the payroll. |  |
 | `create_polish_payroll_contract` | Poland only (sp. z o.o.). Add a contract to a person: employment, zlecenie, dzieło or a board member's appointment. Each month's payout starts from its amounts. |  |
 | `create_polish_payroll_person` | Poland only (sp. z o.o.). Add a person to the payroll; their contract follows with create_polish_payroll_contract. |  |
+| `discard_payroll_month` | Germany only. Discard the draft calculation of one month, to change the inputs it locked. |  |
 | `end_wage_element` | Germany only. Set or clear the last month of a company car, benefit in kind or travel allowance. Only months no approval or filing covers may change. |  |
 | `get_aag_claim` | Germany only. Prepared AAG reimbursement (U1 sick pay, U2 maternity) of an approved month. | reads |
 | `get_contribution_plan` | Germany only. The Beitragsnachweis estimate of one month, per Krankenkasse or Minijob-Zentrale. | reads |
@@ -357,7 +360,7 @@ This page is generated from the server's tool list at each release.
 | `record_one_time_payment` | Germany only. Record a bonus or another one-off payment (sonstiger Bezug) in the open month it is paid in. |  |
 | `record_salary_change` | Germany only. Record a new monthly gross salary from a date (raise, reduction, new agreement). |  |
 | `record_statutory_insurance` | Germany only. Record the social insurance data of an employee with statutory insurance. |  |
-| `record_tax_profile_change` | Germany only. Record changed wage tax data (ELStAM) of a person from a date. |  |
+| `record_tax_profile_change` | Germany only. Record changed wage tax data (ELStAM) of a person from a month. |  |
 | `record_wage_element` | Germany only. Record a recurring part of the pay beside the salary: company car, benefit in kind or travel allowance. |  |
 | `record_work_schedule` | Germany only. Record the agreed weekly working hours of a person from a date. |  |
 | `remove_payroll_entry` | Germany only. Remove a one-off payment, a month's own wage or a wage element recorded by mistake. |  |
@@ -365,6 +368,7 @@ This page is generated from the server's tool list at each release.
 | `reopen_polish_payroll_month` | Poland only (sp. z o.o.). Turn an approved list back into a draft to correct it, with the reason kept in its history. Only the list paid last in its year can be reopened (`reopenable`). |  |
 | `save_contribution_plan` | Germany only. Save the Beitragsnachweis estimate of a month as shown by get_contribution_plan. |  |
 | `set_employment_end` | Germany only. Record the last day of a person's employment, or remove it. |  |
+| `set_employment_start` | Germany only. Correct the first day of a person's employment. |  |
 | `set_polish_year_opening` | Poland only (sp. z o.o.). What a person's year held with this payer before Norman, for a switch mid-year: the counters the calculation continues from. |  |
 | `submit_wage_tax_return` | Germany only. File the Lohnsteuer-Anmeldung with the tax office through ELSTER. Binding. |  |
 | `update_employer_payroll_setup` | Germany only. Update the employer data payroll needs; omitted fields keep their value. |  |
