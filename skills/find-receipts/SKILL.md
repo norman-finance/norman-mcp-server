@@ -16,7 +16,7 @@ Help the user find and attach receipts to their transactions:
 
 ## Step 1: Identify transactions missing receipts
 - Call `search_transactions` with `no_receipt=true` to find recent bookings that still need a document
-- German and Polish companies: a payment without a document may pay an open booking that holds its document. Call `find_booking_payments` with the payment's id first; a fitting open booking is the first candidate.
+- German and Polish companies: a payment without a document may pay an open booking that holds its document. Call `find_booking_payments` with the payment's id first; a fitting open booking is the first candidate. It lists equal amounts only: for one transfer of several invoices, a part payment or a fee on top, search the supplier or the invoice number the payment names with `list_attachments` and `payable=true`.
 - A booking marked as needing no document is not missing one. Transfers between own accounts, private withdrawals and deposits, capital contributions and VAT payments to the tax office start that way in German companies. When the user says bookings need no document (payment-provider or bank fees), set `document_not_required=true` with `update_transaction`; for every future match, offer an automation rule with the `mark_document_not_required` action.
 - Present a list of transactions that are missing receipts, sorted by amount (largest first)
 
