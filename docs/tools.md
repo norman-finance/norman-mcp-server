@@ -70,7 +70,7 @@ This page is generated from the server's tool list at each release.
 | `duplicate_invoice` | Copy an invoice or a quote into a new draft of the same kind. |  |
 | `end_recurring_invoice` | End a recurring invoice for good, including ongoing contract billing. Invoices it already made stay as they are. |  |
 | `get_einvoice_xml` | Get the e-invoice XML for a specific invoice. | reads |
-| `get_invoice` | Get detailed information about a specific invoice. | reads |
+| `get_invoice` | Get detailed information about a specific invoice or quote. | reads |
 | `get_invoice_email_settings` | Read the company's reminder rule (steps, days, fees) and whether it gets a copy of client emails. | reads |
 | `get_invoice_preview` | Get a visual preview of an invoice. | reads |
 | `get_invoice_settings` | Read the active company's logo and defaults for future invoices and quotes. | reads |
@@ -79,7 +79,7 @@ This page is generated from the server's tool list at each release.
 | `list_invoice_email_templates` | List the email wording for each document type and reminder step in one language. | reads |
 | `list_invoice_emails` | List every email to the client about an invoice or quote, newest first. | reads |
 | `list_invoice_templates` | List templates, appearance choices, defaults and the active company's plan access. | reads |
-| `list_invoices` | List invoices with optional filtering. | reads |
+| `list_invoices` | List invoices with optional filtering. To open one document by its number, call get_invoice with the number. | reads |
 | `list_recurring_invoices` | List the company's recurring invoices with client, amount, rule, mode, status and nextRunOn. | reads |
 | `make_invoice_recurring` | Repeat an existing invoice. It becomes the first of a series; Norman makes the next invoices on the rule, each billing the period after the one before. An invoice of an ended series can repeat again. |  |
 | `pause_recurring_invoice` | Pause a recurring invoice: Norman makes no invoices until it is resumed. |  |
@@ -125,7 +125,7 @@ This page is generated from the server's tool list at each release.
 | `pay_bill` | Germany only. Initiate a SEPA payment for a bill. ⚠️ This starts a REAL payment flow. Returns a ``paymentOrderId`` and a ``webformUrl`` the user must open to authorise the payment with their bank. |  |
 | `prepare_booking_transfer` | Germany only. The bill that pays an open German expense booking (made from its receipt, not paid yet) by SEPA transfer from Norman: made the first time from the booking's receipt (payee read off the d… |  |
 | `scan_bill_document` | Extract supplier, amount, currency, dates and bank details from a document. | reads |
-| `update_bill` | Update an existing bill. Currently supports changing the bill status — e.g. set ``status="PAID"`` to clear a migrated/already-paid bill from the Bills view. |  |
+| `update_bill` | Update an existing bill: its status (e.g. ``status="PAID"`` to clear a migrated/already-paid bill from the Bills view) or its payment details. |  |
 
 ## Transactions
 
@@ -317,7 +317,7 @@ This page is generated from the server's tool list at each release.
 | `create_polish_payroll_contract` | Poland only (sp. z o.o.). Add a contract to a person: employment, zlecenie, dzieło or a board member's appointment. Each month's payout starts from its amounts. |  |
 | `create_polish_payroll_person` | Poland only (sp. z o.o.). Add a person to the payroll; their contract follows with create_polish_payroll_contract. |  |
 | `discard_payroll_month` | Germany only. Discard the draft calculation of one month, to change the inputs it locked. |  |
-| `end_wage_element` | Germany only. Set or clear the last month of a company car, benefit in kind or travel allowance. Only months no approval or filing covers may change. |  |
+| `end_wage_element` | Germany only. Set or clear the last month of a company car, benefit in kind, travel allowance or company pension. Only months no approval or filing covers may change. |  |
 | `get_aag_claim` | Germany only. Prepared AAG reimbursement (U1 sick pay, U2 maternity) of an approved month. | reads |
 | `get_contribution_plan` | Germany only. The Beitragsnachweis estimate of one month, per Krankenkasse or Minijob-Zentrale. | reads |
 | `get_employer_payroll_setup` | Germany only. The employer data payroll needs, and what is still missing. | reads |
@@ -361,7 +361,7 @@ This page is generated from the server's tool list at each release.
 | `record_salary_change` | Germany only. Record a new monthly gross salary from a date (raise, reduction, new agreement). |  |
 | `record_statutory_insurance` | Germany only. Record the social insurance data of an employee with statutory insurance. |  |
 | `record_tax_profile_change` | Germany only. Record changed wage tax data (ELStAM) of a person from a month. |  |
-| `record_wage_element` | Germany only. Record a recurring part of the pay beside the salary: company car, benefit in kind or travel allowance. |  |
+| `record_wage_element` | Germany only. Record a recurring part of the pay beside the salary: company car, benefit in kind, travel allowance or company pension. |  |
 | `record_work_schedule` | Germany only. Record the agreed weekly working hours of a person from a date. |  |
 | `remove_payroll_entry` | Germany only. Remove a one-off payment, a month's own wage or a wage element recorded by mistake. |  |
 | `remove_polish_payout` | Poland only (sp. z o.o.). Take a payout off a draft month (nothing is paid on that contract this month). An approved list is changed only by reopening it. |  |

@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Polish sole traders and limited companies: the PL_KPIR and PL_FULL charts have account 423 for the leasing and hire of
+  a vehicle, which deducts half the VAT like fuel (420). On PL_FULL an instalment counts in full for the CIT, not at the
+  75 % of the running costs on 420; the limit by the car's value is not applied. `list_company_categories` and
+  `create_company_category` say which share of VAT a Polish expense category deducts; a sub-account such as `423-1` takes
+  the share of the account above it.
 - German payroll: `discard_payroll_month` deletes an unapproved month's draft calculation, its postings and a draft Lohnsteuer-Anmeldung that includes it, after the user confirms. The latest month goes first. `get_payroll_person` returns `historyLock`, which says why a person's inputs are locked: draft months (listed latest first, to discard), dated records, or approved history. The `run-payroll-month` skill offers the discard instead of sending the user to support. `record_tax_profile_change` takes `HEALTH_FUND_NOTICE` with `health_insurance_extra_rate`: a voluntarily GKV-insured director's new Zusatzbeitrag from a month on, keeping the tax data in force.
 - Polish cash report (raport kasowy) for a spółka's full books:
   `get_polish_cash_report` reads account 100, or one cash desk under it such as

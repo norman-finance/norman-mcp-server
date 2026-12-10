@@ -33,6 +33,7 @@ Review each transaction and flag potential deductions that may be miscategorized
 
 **Travel & transportation (Reisekosten):**
 - Public transport, fuel, car maintenance (PL: for a car also used privately, 75% of its running costs count for PIT/CIT and 50% of the VAT is deductible; 100% only for a car used for business alone, with the VAT-26 filed and a mileage log: art. 23 ust. 1 pkt 46a PIT, art. 86a VAT)
+- Car leasing or hire (PL: 50% of the VAT as above. The instalments go on 423 and are no running costs: not 75% of them counts but the part up to the car's value limit, art. 23 ust. 1 pkt 47a PIT, art. 16 ust. 1 pkt 49a CIT, which Norman cannot work out: it counts the whole instalment)
 - Hotels for business trips (PL: the cost counts for PIT/CIT, but the VAT on accommodation and restaurant services is not deductible: art. 88 ust. 1 pkt 4 VAT)
 - Meals during business travel (DE: Verpflegungspauschale, see flat rates below / PL: dieta: 45 PLN per day for domestic travel)
 
