@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 448 tools. Your AI client
+The hosted Norman MCP server offers 449 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -67,6 +67,7 @@ This page is generated from the server's tool list at each release.
 | `create_delivery_note` | Make a delivery note (Lieferschein) from an issued invoice or an approved quote. |  |
 | `create_invoice` | Create a new invoice. Ask for additional information if needed, for example: - If the client is not found, ask for the client details and create a new client if necessary. |  |
 | `create_recurring_invoice` | Set up a recurring invoice: a template and a rule. Norman makes nothing in advance. On each run date it makes one ordinary invoice from the template, with the next number of the company's normal seque… |  |
+| `delete_invoice_draft` | Delete a draft of an invoice, quote, credit note or delivery note. This cannot be undone. |  |
 | `duplicate_invoice` | Copy an invoice or a quote into a new draft of the same kind. |  |
 | `end_recurring_invoice` | End a recurring invoice for good, including ongoing contract billing. Invoices it already made stay as they are. |  |
 | `get_einvoice_xml` | Get the e-invoice XML for a specific invoice. | reads |
@@ -580,7 +581,7 @@ This page is generated from the server's tool list at each release.
 | Tool | What it does | |
 | :-- | :-- | :-- |
 | `disconnect_integration` | Disconnect only the connection the user explicitly asked to remove. |  |
-| `list_integrations` | List connections for the selected company and their import status. | reads |
+| `list_integrations` | List the selected company's connections to services and shops, with their import status. | reads |
 | `sync_integration` | Import new records once when the user requests a sync. |  |
 
 ## Feedback

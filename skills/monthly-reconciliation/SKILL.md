@@ -15,6 +15,10 @@ metadata:
 
 Guide the user through a complete monthly reconciliation:
 
+## Bank sync
+
+- `list_integrations` does not hold bank connections, so an empty list there never means that no bank is connected. `bankAccounts` in `get_company_details` says whether the company has bank accounts; the user sees each bank and its last sync in Norman under `/account?section=bank-accounts`.
+
 ## Stripe import status
 
 - Use `list_integrations` to inspect the selected company's connections before reconciling imported Stripe data.
