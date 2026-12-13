@@ -256,7 +256,7 @@ This page is generated from the server's tool list at each release.
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
-| `get_kleinunternehmer_limit` | Germany only. German Kleinunternehmer (§ 19 UStG): where the company stands against the limits in a year. Revenue is the payments received in the year, without services to business clients abroad. | reads |
+| `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
 | `get_vat_entrepreneur` | Germany only. Whether the user's own German sole-trader businesses (Freiberufler, Gewerbetreibender, each its own company in Norman) file their VAT together, and which one files it. | reads |

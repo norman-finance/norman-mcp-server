@@ -5,6 +5,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `get_kleinunternehmer_limit` serves Austrian small businesses as well as German ones (§ 6 Abs 1 Z 27 UStG): turnover
+  by the day of supply against 55,000 € (`nextYearLimit`) and 60,500 € (`limit`, with the 10 % tolerance). A Polish
+  company is still refused. The `tax-report` skill reads the Austrian stages. `list_tax_reports` takes the Austrian
+  report types `U30` (UVA), `U13` (ZM) and `U1` (annual VAT return).
 - Polish sole traders and limited companies: the PL_KPIR and PL_FULL charts have account 423 for the leasing and hire of
   a vehicle, which deducts half the VAT like fuel (420). On PL_FULL an instalment counts in full for the CIT, not at the
   75 % of the running costs on 420; the limit by the car's value is not applied. `list_company_categories` and
