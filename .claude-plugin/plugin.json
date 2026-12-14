@@ -1,6 +1,6 @@
 {
   "name": "norman-finance",
-  "description": "AI-powered bookkeeping, accounting, invoicing, and tax workflows for European businesses through MCP.",
+  "description": "Find missing receipts, review invoices and check bookkeeping in Norman. Includes German VAT and DATEV checks and Polish KSeF and JPK review.",
   "version": "1.0.0",
   "author": {
     "name": "Norman Finance",

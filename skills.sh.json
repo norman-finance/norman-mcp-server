@@ -1,0 +1,44 @@
+{
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Read-only bookkeeping checks",
+      "description": "Find missing documents and review the year before changing records.",
+      "skills": [
+        "find-missing-invoices",
+        "year-end-accounting-check",
+        "financial-overview"
+      ]
+    },
+    {
+      "title": "Germany",
+      "description": "Check VAT and prepare for the accountant’s DATEV handoff.",
+      "skills": [
+        "german-vat-readiness",
+        "datev-export-check",
+        "ta-datev-preparation",
+        "de-office-month"
+      ]
+    },
+    {
+      "title": "Poland",
+      "description": "Review KSeF, JPK, opening balances and payroll.",
+      "skills": [
+        "polish-jpk-readiness",
+        "ksef-invoice-review",
+        "pl-opening-balance",
+        "pl-payroll-month",
+        "pl-office-month"
+      ]
+    },
+    {
+      "title": "Everyday accounting",
+      "skills": [
+        "create-invoice",
+        "monthly-reconciliation",
+        "overdue-reminders",
+        "calculators-and-forms"
+      ]
+    }
+  ]
+}

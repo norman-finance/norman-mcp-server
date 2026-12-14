@@ -65,6 +65,10 @@ https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159
 
 ## Get started
 
+[Connect in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6981ec32565481919b1c5a1627b1e330) · [Connect in Claude](https://claude.ai/directory/connectors/norman-finance) · [Anleitung auf Deutsch](https://norman.finance/de/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask) · [Instrukcja po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask)
+
+**Try an estimate without an account.** [Norman Tax Calculators](docs/calculators-and-forms.md) is a separate public MCP endpoint for hypothetical examples. [Import five n8n workflows](docs/n8n/README.md) or [try a month-end review with synthetic data](docs/month-end-demo/README.md).
+
 1. [Create a Norman account](https://app.norman.finance/sign-up?utm_source=mcp_server), or use your existing one.
 2. Add Norman in your AI client's directory or as a remote HTTP MCP server:
    `https://mcp.norman.finance/mcp`.
@@ -231,6 +235,12 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 
 | Skill | What it does |
 |:--|:--|
+| [`find-missing-invoices`](skills/find-missing-invoices/SKILL.md) | Separate missing receipts from documents already in Norman |
+| [`german-vat-readiness`](skills/german-vat-readiness/SKILL.md) | Review German VAT evidence before ELSTER |
+| [`datev-export-check`](skills/datev-export-check/SKILL.md) | Validate a DATEV handoff without creating a file |
+| [`polish-jpk-readiness`](skills/polish-jpk-readiness/SKILL.md) | Review JPK exclusions and existing UPO evidence |
+| [`ksef-invoice-review`](skills/ksef-invoice-review/SKILL.md) | Check the last KSeF pull and incoming invoices |
+| [`year-end-accounting-check`](skills/year-end-accounting-check/SKILL.md) | Identify gaps before the German year-end close |
 | `financial-overview` | Full dashboard : balance, transactions, invoices, and tax status |
 | `create-invoice` | Step-by-step invoice creation and sending |
 | `manage-clients` | List, create and update clients, find duplicates and merge them |

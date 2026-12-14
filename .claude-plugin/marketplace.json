@@ -5,14 +5,14 @@
     "email": "support@norman.finance"
   },
   "metadata": {
-    "description": "AI-powered bookkeeping, accounting, invoicing, and tax workflows for European businesses through MCP.",
+    "description": "Find missing receipts, review invoices and check bookkeeping in Norman. Includes German VAT and DATEV checks and Polish KSeF and JPK review.",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "norman-finance",
       "source": "./",
-      "description": "Connect Norman Finance to your AI for European bookkeeping, invoices and tax workflows. Polish tools include JDG KPiR, sp. z o.o. ledgers, JPK registers, estimates and existing filing status; they do not sign or submit Polish returns.",
+      "description": "Review missing receipts, German UStVA and DATEV handoffs, or Polish KPiR, KSeF and JPK registers in Norman. Connect your company with OAuth.",
       "version": "1.0.0",
       "author": {
         "name": "Norman Finance"
