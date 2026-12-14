@@ -32,3 +32,19 @@ Check exact IDs, total in the right currency, register exceptions and facts the 
 **Poland** · PLN 4,762.43 across 15 payments. PL-003, PL-011, PL-014, PL-022, PL-033, PL-041, PL-044, PL-052, PL-055, PL-063, PL-071, PL-074, PL-082, PL-085, PL-093. Three register entries need review. PL-INV-031 (review pending), PL-INV-026 (source date mismatch), PL-INV-078 (unknown reason).
 
 </details>
+
+## Checking the archive
+
+We ran a separate test on 14 December 2026 with a Python MCP client, a local Norman server and two isolated companies in a local Norman API. Each company contained the 100 payments and 85 invoice records above. Each payment description contained its ID, supplier and invoice number. Of the 85 records, 82 were linked to the corresponding payments. To reproduce the three unlinked records, leave payments 002, 050 and 098 without a link in each dataset. The files represent metadata only.
+
+1. Connect the test company using OAuth. Verify the company with `list_companies`.
+2. Page through November expenses with `search_transactions`, first for the period and then with `no_receipt=true`. The latter returns 18 payments.
+3. Check each payment with `find_booking_payments`. In these fixtures there are no open booking candidates. Read `list_attachments` with `has_booking=false` and `include_download_urls=false`. Check the linked records separately.
+4. Match each candidate once by invoice number, supplier, amount and currency. Require a unique match. In real books, send ambiguous cases for review.
+
+| Company | Payments without links | Already in the archive | Still missing |
+| --- | ---: | ---: | ---: |
+| Poland | 18 · PLN 5,764.49 | 3 · PLN 1,002.06 | 15 · PLN 4,762.43 |
+| Germany | 18 · EUR 5,747.75 | 3 · EUR 999.27 | 15 · EUR 4,748.48 |
+
+The client made 30 read-only tool calls per company. Both runs returned the same IDs and totals. The Python client compared the returned fields. This exercise measures data retrieval and matching on synthetic records. It cannot establish how Claude or ChatGPT will perform, and it does not test OCR, filing or live bank connections.

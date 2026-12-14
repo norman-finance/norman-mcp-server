@@ -1,6 +1,6 @@
 <div align="center">
    <a href="https://norman.finance/?utm_source=mcp_server">
-      <img width="140" src="https://github.com/user-attachments/assets/d2cb1df3-69f1-460e-b675-beb677577b06" alt="Norman" />
+      <img width="112" height="112" src="assets/norman.png" alt="Norman" />
    </a>
    <h1>Norman MCP Server</h1>
    <p>Invoicing, full accounting, year-end preparation and taxes for freelancers<br/>and small businesses in the EU, including Germany and Poland.</p>
@@ -16,6 +16,7 @@
 <p align="center">
    <a href="#what-you-can-do">Capabilities</a> ·
    <a href="#get-started">Connect</a> ·
+   <a href="#tools">Tools</a> ·
    <a href="#germany-accounting-vat-and-year-end">Germany</a> ·
    <a href="#poland-kpir-full-books-and-jpk">Poland</a> ·
    <a href="#documentation">Documentation</a>
@@ -74,12 +75,13 @@ https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159
    `https://mcp.norman.finance/mcp`.
 3. Complete Norman OAuth, then confirm the company you want to work with.
 
-For clients that accept an MCP configuration file:
+For clients that use the [Claude Code configuration format](.mcp.json), add Norman as a remote HTTP server.
 
 ```json
 {
   "mcpServers": {
     "norman-finance": {
+      "type": "http",
       "url": "https://mcp.norman.finance/mcp"
     }
   }
@@ -100,6 +102,23 @@ OpenClaw, n8n and other MCP clients.
 Your company is the accounting context, not the language of the conversation.
 Use `list_companies` and `switch_company` to change it; `company://current`
 identifies its country, currency, legal form and chart of accounts.
+
+## Tools
+
+Start with a read-only check after connecting your Norman account. For example, a payment
+without a linked receipt may already have a matching invoice in the document archive.
+
+- `get_company_details` — Confirm which company and country you are reviewing.
+- `search_transactions` — Find payments without a linked receipt using `no_receipt=true`.
+- `list_attachments` — Search saved purchase invoices and receipts for a match.
+- `list_invoices` — Review sales invoices issued to customers.
+- `validate_ledger_datev_export` — Check a German GmbH or UG ledger before a DATEV export.
+- `get_ksef_status` — Check a Polish company’s KSeF connection and last invoice retrieval.
+- `list_tax_reports` — Find an existing report for the period you want to review.
+- `get_polish_jpk_register` — Inspect sales, purchases and exclusions in a Polish JPK register.
+
+[Browse all tools and their access levels](docs/tools.md) ·
+[Try the missing invoice example with fictional data](docs/month-end-demo/README.md)
 
 ## Market-specific capabilities
 
@@ -230,6 +249,15 @@ Polish accounting uses the [dedicated structured tools](docs/polish-accounting.m
 the German workspaces do not imply equivalent Polish filing functionality.
 
 ## Skills
+
+To check a month of expenses, install just the [missing invoice skill](skills/find-missing-invoices/SKILL.md) in a Codex project.
+
+```sh
+npx skills add norman-finance/norman-mcp-server --skill find-missing-invoices --agent codex --project
+```
+
+Connect Norman separately to read company data. [See the local MCP test](docs/month-end-demo/README.md#checking-the-archive) where three invoices were already on file.
+
 
 Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agent Skills](https://agentskills.io) standard.
 
