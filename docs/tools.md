@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 449 tools. Your AI client
+The hosted Norman MCP server offers 450 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -214,18 +214,18 @@ This page is generated from the server's tool list at each release.
 | `get_asset` | Get an asset including source transaction, useful life and annual depreciation. | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and the Kasse account. | reads |
 | `get_ebilanz_positions` | Germany only. List the E-Bilanz positions an account of this type may be assigned (GmbH/UG, SKR03/04). | reads |
-| `get_ledger_account` | Germany only. Return a Kontenblatt with postings and a running balance for one account. | reads |
-| `get_ledger_balance_sheet` | Germany only. Get the balance sheet using the same mappings as Annual Close and E-Bilanz. | reads |
-| `get_ledger_profit_and_loss` | Germany only. Get GuV/P&L calculated exclusively from materialized Ledger postings. | reads |
+| `get_ledger_account` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return a Kontenblatt with postings and a running balance for one account. | reads |
+| `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Get the balance sheet: a German company's with the mappings of Annual Close and E-Bilanz, an Austrian company's… | reads |
+| `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB layout o… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
 | `list_annual_closes` | Germany only. List fiscal-year close workspaces and their current status. | reads |
 | `list_assets` | List fixed assets and their depreciation schedules. | reads |
-| `list_chart_of_accounts` | Search and page through the selected company's complete account master. | reads |
+| `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or hidden. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
 | `list_cost_centers` | List the company's cost centers (Kostenstellen; MPK in a Polish journal): publicId, code, name, isActive. | reads |
-| `list_ledger_account_balances` | Germany only. Return the SuSa: debit, credit and saldo for every used account. | reads |
-| `list_ledger_journal` | Germany only. Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
-| `list_ledger_open_items` | Germany only. Return the derived debtor/creditor open-item list and ageing. | reads |
+| `list_ledger_account_balances` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return the SuSa: debit, credit and saldo for every used account. | reads |
+| `list_ledger_journal` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
+| `list_ledger_open_items` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return the derived debtor/creditor open-item list and ageing. | reads |
 | `prepare_accounting_cutover_accounts` | Germany only. Create or map the source accounts a cutover preview listed for review. |  |
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Preview findings and reconciliation without changing the books. | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or edited. |  |
@@ -256,6 +256,7 @@ This page is generated from the server's tool list at each release.
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
+| `get_finanzonline_file` | Austrian companies only: a one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung) or the U1 (annual VAT return). | reads |
 | `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -265,7 +266,7 @@ This page is generated from the server's tool list at each release.
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and report type. | reads |
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
-| `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, or a tax advisor, an accounting office, anothe… |  |
+| `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, an Austrian one in FinanzOnline, or a tax advi… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
@@ -415,7 +416,7 @@ This page is generated from the server's tool list at each release.
 | Tool | What it does | |
 | :-- | :-- | :-- |
 | `get_document_review_data` | Use this when reviewing extracted documents or finding unmatched receipts. | reads |
-| `get_ledger_explorer_data` | Use this when exploring a German GmbH/UG's SKR account balances and drilling into Ledger postings (Germany only; a Polish sp. z o.o. uses get_polish_trial_balance). | reads |
+| `get_ledger_explorer_data` | Use this when exploring the account balances of a company on a ledger and drilling into its postings: a German GmbH/UG on SKR03/SKR04, or an Austrian company on the EKR chart (a Polish sp. z o.o. | reads |
 | `get_norman_approval_data` | Read one execution and its current transaction before the user decides. Show every planned action, including external effects. No inferred changes or automatic approval. | reads |
 | `get_norman_inbox_data` | Read current bank balances, bookkeeping counts, workflow questions and approvals. Bookkeeping tasks include overdue invoices, unattached invoice/receipt documents, operations with status UNVERIFIED aw… | reads |
 | `get_reconciliation_cockpit_data` | Use this when checking transactions that need documents, categories or review. | reads |

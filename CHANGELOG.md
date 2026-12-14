@@ -5,6 +5,14 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Austrian companies: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
+  balance sheet) and the Ledger Explorer serve an Austrian company on the EKR chart, with the statements in
+  the UGB layout. `get_finanzonline_file` gives a one-hour link to the XML file of a U30, U13 or U1 for the upload in
+  FinanzOnline, and `mark_tax_report_filed_elsewhere` records that upload. Norman does not send an Austrian return.
+  The company context and the `tax-report` skill describe this, and a refusal names the company's own country
+  instead of pointing to the Polish tools. `list_public_calculators` takes `AT` and serves the seven Austrian
+  calculators of the website: self-employed net income, SVS contributions, profit allowance, flat-rate expenses,
+  depreciation, per diem and Kilometergeld, and the tax calendar.
 - `get_kleinunternehmer_limit` serves Austrian small businesses as well as German ones (§ 6 Abs 1 Z 27 UStG): turnover
   by the day of supply against 55,000 € (`nextYearLimit`) and 60,500 € (`limit`, with the 10 % tolerance). A Polish
   company is still refused. The `tax-report` skill reads the Austrian stages. `list_tax_reports` takes the Austrian

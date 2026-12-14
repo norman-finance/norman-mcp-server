@@ -4,7 +4,7 @@ The default MCP initialization instructions describe when to calculate a hypothe
 
 ## Calculator contract
 
-- `list_public_calculators(country)` lists the available PL/DE calculators.
+- `list_public_calculators(country)` lists the available PL/DE/AT calculators.
 - `get_public_calculator(calculator)` returns the live input schema and scope.
 - `calculate_public_estimate(calculator, inputs)` validates the inputs and calls the existing public engine at `https://norman.finance/api/calculators`.
 
