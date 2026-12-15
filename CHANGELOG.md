@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Austrian sole traders: `list_tax_reports` takes the report type `E1`, the income tax return with the Beilage E 1a.
+  The new `set_e1_answers` stores what the books cannot say about the year (kind of income, Branchenkennzahl, number
+  of employers and pension offices, how the profit is worked out, a claimed investment-based Gewinnfreibetrag).
+  `get_finanzonline_file` gives the E1's file for the upload in FinanzOnline and `mark_tax_report_filed_elsewhere`
+  records the upload. Norman does not send it and does not choose between the ways to work out the profit.
+  The Kleinunternehmerpauschalierung needs the owner's `small_business_confirmed`; the API refuses answers the
+  year's books do not allow and any change to a return marked as filed.
 - Austrian companies: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
   balance sheet) and the Ledger Explorer serve an Austrian company on the EKR chart, with the statements in
   the UGB layout. `get_finanzonline_file` gives a one-hour link to the XML file of a U30, U13 or U1 for the upload in

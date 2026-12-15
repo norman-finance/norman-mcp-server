@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 450 tools. Your AI client
+The hosted Norman MCP server offers 452 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -12,6 +12,7 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `get_company_balance` | Get the current balance of the company. | reads |
 | `get_company_details` | Get detailed information about the user's company. | reads |
+| `get_counterparty_totals` | Totals per client (INCOME) or per vendor (EXPENSE) over a period, largest first, with the number of bookings each: the figures behind the Insights chart "who pays you" / "whom you pay". | reads |
 | `get_financial_overview` | Get a financial overview in one call: company, current balances, period revenue/costs/profit, current tax estimates and next VAT period. Independent reads run concurrently. | reads |
 | `get_partnership_profit_key` | Germany only. Whether a German partnership's partners can be declared for a year: at least two partners, and shares that add up to exactly 1 on every day of the year. | reads |
 | `list_coa_templates` | List available Chart of Accounts templates (e.g. SKR03, SKR04, PL_KPIR, PL_FULL) supported for the selected company. | reads |
@@ -256,7 +257,7 @@ This page is generated from the server's tool list at each release.
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
-| `get_finanzonline_file` | Austrian companies only: a one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung) or the U1 (annual VAT return). | reads |
+| `get_finanzonline_file` | Austrian companies only: a one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a so… | reads |
 | `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -268,6 +269,7 @@ This page is generated from the server's tool list at each release.
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
 | `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, an Austrian one in FinanzOnline, or a tax advi… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
+| `set_e1_answers` | Austrian sole traders only: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address (Germany only). | reads |
