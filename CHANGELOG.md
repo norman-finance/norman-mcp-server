@@ -5,6 +5,22 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Czech companies: the new `get_epo_file` gives a one-hour link to the XML file of a DPH (přiznání k DPH), KH
+  (kontrolní hlášení), SH (souhrnné hlášení) or a sole trader's DPFO (přiznání k dani z příjmů fyzických osob, 2025
+  and 2026) for the EPO of the Finanční správa, and `mark_tax_report_filed_elsewhere` records the filing. Norman does
+  not send a Czech return. The new `set_dpfo_answers` stores what the books cannot say about the DPFO (how the
+  expenses are counted, the CZ-NACE code, deductions and credits); the children, the spouse and a rodné číslo are
+  entered in the app, and `list_tax_reports`, `get_tax_report` and `mark_tax_report_filed_elsewhere` withhold a
+  DPFO's rodné čísla and birth dates. `list_tax_reports` takes the report types `DPH`, `KH`, `SH` and `DPFO`. The
+  Ledger tools that read serve an s.r.o. on the CZ_UCET chart, with the rozvaha and the výkaz zisku a ztráty. The
+  company context and the `tax-report` skill describe this. Needs the API's Czech returns and ledger.
+- The Austrian `get_finanzonline_file`, `set_e1_answers` and `get_income_estimate` open with "Austria only." and
+  refuse a company of another country before calling the API, as the German tools do, and the Czech tools with
+  "Czechia only.". No German or Polish tool changes.
+- Austrian sole traders: the new `get_income_estimate` reads this year's income tax and SVS contributions as the app's
+  Home shows them, worked out by the API from the books so far: the tariff on the income the E1 states, with the SVS
+  paid this year as an expense, and the SVS after the Nachbemessung for the months insured. It is an estimate, not a
+  tax assessment; a part the rules cannot settle comes with its reason. Needs the API's `income-estimate` endpoint.
 - Austrian sole traders: `list_tax_reports` takes the report type `E1`, the income tax return with the Beilage E 1a.
   The new `set_e1_answers` stores what the books cannot say about the year (kind of income, Branchenkennzahl, number
   of employers and pension offices, how the profit is worked out, a claimed investment-based Gewinnfreibetrag).

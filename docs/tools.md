@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 452 tools. Your AI client
+The hosted Norman MCP server offers 455 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -215,18 +215,18 @@ This page is generated from the server's tool list at each release.
 | `get_asset` | Get an asset including source transaction, useful life and annual depreciation. | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and the Kasse account. | reads |
 | `get_ebilanz_positions` | Germany only. List the E-Bilanz positions an account of this type may be assigned (GmbH/UG, SKR03/04). | reads |
-| `get_ledger_account` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return a Kontenblatt with postings and a running balance for one account. | reads |
-| `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Get the balance sheet: a German company's with the mappings of Annual Close and E-Bilanz, an Austrian company's… | reads |
-| `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB layout o… | reads |
+| `get_ledger_account` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return a Kontenblatt with postings and a running balance for one account. | reads |
+| `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get the balance sheet: a German company's with the mappings of Annual Close and E-Bilanz, an Austrian c… | reads |
+| `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
 | `list_annual_closes` | Germany only. List fiscal-year close workspaces and their current status. | reads |
 | `list_assets` | List fixed assets and their depreciation schedules. | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or hidden. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
 | `list_cost_centers` | List the company's cost centers (Kostenstellen; MPK in a Polish journal): publicId, code, name, isActive. | reads |
-| `list_ledger_account_balances` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return the SuSa: debit, credit and saldo for every used account. | reads |
-| `list_ledger_journal` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
-| `list_ledger_open_items` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: the EKR chart). Return the derived debtor/creditor open-item list and ageing. | reads |
+| `list_ledger_account_balances` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return the SuSa: debit, credit and saldo for every used account. | reads |
+| `list_ledger_journal` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
+| `list_ledger_open_items` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return the derived debtor/creditor open-item list and ageing. | reads |
 | `prepare_accounting_cutover_accounts` | Germany only. Create or map the source accounts a cutover preview listed for review. |  |
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Preview findings and reconciliation without changing the books. | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or edited. |  |
@@ -256,8 +256,10 @@ This page is generated from the server's tool list at each release.
 | `explain_tax_report` | Polish companies only: what a Polish tax report's figure is made of. Use it to answer "why this amount" or "where does it come from"; a German company's report is refused (read it with get_tax_report)… | reads |
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
+| `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… | reads |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
-| `get_finanzonline_file` | Austrian companies only: a one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a so… | reads |
+| `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… | reads |
+| `get_income_estimate` | Austria only. Sole traders only: this year's income tax and SVS contributions, worked out from the books so far, as the app's Home shows them. An estimate, not a tax assessment or an SVS bill. | reads |
 | `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -267,9 +269,10 @@ This page is generated from the server's tool list at each release.
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and report type. | reads |
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
-| `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, an Austrian one in FinanzOnline, or a tax advi… |  |
+| `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, an Austrian one in FinanzOnline, a Czech one i… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
-| `set_e1_answers` | Austrian sole traders only: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
+| `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (přiznání k dani z příjmů fyzických osob). |  |
+| `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address (Germany only). | reads |
