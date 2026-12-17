@@ -291,7 +291,7 @@ For accounting offices (a Polish biuro rachunkowe or a German Steuerberatung), e
 | Skill | What it does |
 |:--|:--|
 | `office-week` | The week across all clients: what is due by day, who is not ready, who takes what |
-| `office-inbox` | Clients' messages and document requests: read, answer in the client's language, chase |
+| `office-inbox` | Clients' messages, document requests and tax office letters: read, answer in the client's language, chase |
 | `office-client-care` | Invitations from clients, a client's contacts and plan, ending the work on a client |
 | `office-client-onboarding` | Add or import clients, start a new company for one, invite its owner |
 | `office-team` | The office's people, their access per part of the books, who handles which client |

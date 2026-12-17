@@ -5,6 +5,22 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Letters from the tax office, for German and Polish companies: `list_tax_office_letters` lists a company's
+  letters (a German company's Finanzamt letters that arrive through ELSTER by themselves, and the letters it
+  uploaded), with the sender, the kind of letter, the deadline, the amount due and a one-line summary, open or done.
+  `get_tax_office_letter` reads one with Norman's explanation in plain words: the reference numbers, the amounts,
+  each deadline and how it was counted, the payment details, the next steps and the options the letter itself
+  names. Norman describes a letter and gives no tax advice; opening a letter in e-Doręczenia or ELSTER stays the
+  person's step. `request_tax_office_letter_upload` opens the upload panel for letters (PDF or photo, one file per
+  letter, with the day it was received if the person says so); Norman explains each within a minute or two. The
+  panel moves to `ui://norman/document-upload-v3.html` (v1 and v2 still serve it).
+- Accounting offices: `list_tax_office_letters` lists the letters of all clients in one list, or of one client with
+  `company_id`, filtered by the office's own state, unread, deadline, source or words. The new
+  `mark_tax_office_letter_handled` sets the office's state on a letter (new, in progress, done) without touching the
+  client's marks. An office reads one letter and opens the letter upload with the client's `company_id`, and
+  `get_file_upload_status` now reads a panel opened for a named client, as for a signed JPK file. The `office-inbox`
+  and `office-week` skills and the office's start (`get_office_context`) cover the letters. Needs the API's
+  `tax-office-letters` routes.
 - Czech companies: the new `get_epo_file` gives a one-hour link to the XML file of a DPH (přiznání k DPH), KH
   (kontrolní hlášení), SH (souhrnné hlášení) or a sole trader's DPFO (přiznání k dani z příjmů fyzických osob, 2025
   and 2026) for the EPO of the Finanční správa, and `mark_tax_report_filed_elsewhere` records the filing. Norman does

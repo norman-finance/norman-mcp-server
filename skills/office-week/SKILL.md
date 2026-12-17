@@ -26,6 +26,7 @@ Help the accounting office plan its week. This skill only reads: nothing is sent
 - `get_advisor_inbox`: clients waiting for an answer
 - `list_document_requests` with `status: open`: requests past their due date
 - `list_signature_requests` with `status: pending`: German clients' declarations waiting for the advisor's signature
+- `list_tax_office_letters` with `office_status: new`: letters from the tax office nobody at the office has taken yet, with their deadlines
 - `list_advisor_invitations`: clients who invited the office to their books
 - Where the office has bots of its own, `list_office_bots`: steps waiting for the office's decision. Skip this when the tool is not there
 

@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 455 tools. Your AI client
+The hosted Norman MCP server offers 459 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -261,15 +261,19 @@ This page is generated from the server's tool list at each release.
 | `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… | reads |
 | `get_income_estimate` | Austria only. Sole traders only: this year's income tax and SVS contributions, worked out from the books so far, as the app's Home shows them. An estimate, not a tax assessment or an SVS bill. | reads |
 | `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
+| `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain words: what the letter is, the reference numbers, the amounts (to pay, refund, assessed, interest, late fees), the… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
 | `get_vat_entrepreneur` | Germany only. Whether the user's own German sole-trader businesses (Freiberufler, Gewerbetreibender, each its own company in Norman) file their VAT together, and which one files it. | reads |
 | `get_vat_next_report` | The next VAT return: its period, VAT amount and deadline. A German company's UStVA (for a Kleinunternehmer or a company with VAT-exempt sales under § 4 UStG, only a month or quarter with reverse-charg… | reads |
 | `get_vat_proportion` | Polish VAT payers with both taxed and VAT-exempt (art. 43) sales: the VAT deduction proportion of art. 90 by tax year. | reads |
+| `list_tax_office_letters` | Germany and Poland. Letters from the tax office: a German company's letters from its Finanzamt, which arrive through ELSTER by themselves, and the letters a German or Polish company uploaded (from the… | reads |
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and report type. | reads |
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
+| `mark_tax_office_letter_handled` | For accounting offices: set the office's own state on a client's letter from the tax office. Only the office's view changes: the client's own read and done marks stay as they are, and the client is no… |  |
 | `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER, a Polish one through e-Deklaracje, e-Urząd Skarbowy or PUE ZUS, an Austrian one in FinanzOnline, a Czech one i… |  |
+| `request_tax_office_letter_upload` | Germany and Poland. Open an in-chat uploader for letters from the tax office, as PDF or photo (PNG, JPG, WEBP; 10 MB each, up to 10 letters): one file per letter, a letter of several pages as one PDF.… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
 | `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (přiznání k dani z příjmů fyzických osob). |  |
 | `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
