@@ -186,8 +186,11 @@ openclaw gateway restart
 2. Enable **Dynamic Client Registration**
 3. Set Server URL: `https://mcp.norman.finance/`
 4. Click **Connect my account** and log in with Norman
-5. Add an **MCP Client Tool** node to your AI Agent workflow
-6. Set the URL to `https://mcp.norman.finance/mcp` and select the credential
+5. Norman shows your n8n address and asks whether to allow it. Check that it is your own n8n and click **Allow**
+6. Add an **MCP Client Tool** node to your AI Agent workflow
+7. Set the URL to `https://mcp.norman.finance/mcp` and select the credential
+
+This works for n8n Cloud and self-hosted n8n. A self-hosted n8n must be reachable over HTTPS, or run on `localhost`.
 </details>
 
 <details>

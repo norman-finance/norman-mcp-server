@@ -5,6 +5,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Sign-in from n8n Cloud, self-hosted n8n and other apps whose HTTPS callback Norman does not list: after
+  signing in, Norman names the app's address and asks whether to allow it. Only **Allow** sends the sign-in back;
+  **Cancel** sends nothing. Before, these apps got `redirect_uri not allowed`. Claude, ChatGPT and the other listed
+  connectors connect as before, without the question.
 - Letters from the tax office, for German and Polish companies: `list_tax_office_letters` lists a company's
   letters (a German company's Finanzamt letters that arrive through ELSTER by themselves, and the letters it
   uploaded), with the sender, the kind of letter, the deadline, the amount due and a one-line summary, open or done.
