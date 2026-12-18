@@ -20,7 +20,7 @@ Help the user manage the catalog of what they sell:
 ## Creating a product
 When creating a product with `create_product`, gather:
 - **Required**: name, unit price in cents, and whether the price includes VAT
-- **Recommended**: VAT rate (the country default applies if omitted), type (SERVICES or GOODS), unit (items, hours, days, kilograms, liters, meters, square_meters)
+- **Recommended**: VAT rate (the country default applies if omitted), type (SERVICES or GOODS), unit (items, hours or days, or any other unit as it should print, e.g. kg, m², Pauschale or ryczałt; max 32 characters). EN 16931 e-invoices send a UN/ECE code per unit, read from its name (C62 when unknown); `list_units` shows them and `set_unit_code` changes one. Polish invoices (KSeF) print the unit as text, so Polish companies set no codes
 - **Optional**: description printed under the name on invoices (max 500 characters), SKU / article number, bookkeeping category
 - Names and SKUs are unique among the company's active products
 

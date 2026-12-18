@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 459 tools. Your AI client
+The hosted Norman MCP server offers 461 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -57,6 +57,8 @@ This page is generated from the server's tool list at each release.
 | `create_product` | Create a catalog product or service. |  |
 | `get_product` | Get one product with its usage (how many invoices and recurring invoices use it). | reads |
 | `list_products` | List the company's catalog products and services. | reads |
+| `list_units` | List the company's own units of measure (besides the built-in items, hours and days) with the UN/ECE code its EN 16931 e-invoices send for each. | reads |
+| `set_unit_code` | Choose the UN/ECE code EN 16931 e-invoices send for one of the company's own units, when the code Norman reads from the name is wrong (it falls back to C62, "one", for names it does not know). |  |
 | `update_product` | Update a product. Only the given fields change; existing invoices are never touched. |  |
 
 ## Invoices
@@ -308,7 +310,7 @@ This page is generated from the server's tool list at each release.
 | `lookup_polish_company` | Poland only. Look the selected sp. z o.o. up in the KRS and on the Ministry of Finance White list (Biała lista) by its NIP or KRS number, and propose each detail Norman lacks; the owner applies them i… |  |
 | `prepare_polish_jpk_filing` | Prepare a sole proprietor's (JDG) JPK_V7M or JPK_V7K for filing, signed with their authorization data. Sends nothing. |  |
 | `preview_polish_accounting_export` | Preview export compatibility, blockers, warnings and snapshot. Does not download, post or file. | reads |
-| `propose_tax_setting_change` | Poland only. Propose a change to a Polish company's tax settings; the owner applies it in Norman. |  |
+| `propose_tax_setting_change` | Poland only. Propose a change to a Polish company's tax settings, among them the ryczałt (lump-sum) rate of a revenue category; the owner applies it in Norman. |  |
 | `refresh_polish_jpk_filing` | Ask the Ministry of Finance how a sent JPK_V7 stands. Only "accepted" with a reference number (UPO) proves the return is filed; "processing" means ask again later, "rejected" carries MF's code and rea… |  |
 | `reverse_polish_manual_posting` | Correct a PL_FULL posting by Storno: a new entry with debit and credit swapped, dated on or after the original in an open period. |  |
 | `search_polish_tax_offices` | Poland only. Search the Polish tax offices (urzędy skarbowe) by name, town or code. Each has its 4-digit code (KodUrzedu), which propose_tax_setting_change takes for tax_office. | reads |
