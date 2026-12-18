@@ -285,6 +285,15 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `monthly-reconciliation` | Full monthly close : transactions, invoices, receipts, and taxes |
 | `run-workflow` | Start a Norman workflow, answer its questions, and schedule it to run by itself |
 | `company-incorporation` | Found a German GmbH/UG : data, documents, name check, and notary hand-off |
+| `pay-bills` | Record supplier invoices as bills, check the IBAN, pay a German bill by SEPA with the bank's approval |
+| `manage-offers` | Write and send quotes, mark one accepted, turn it into an invoice and a delivery note |
+| `bookkeeping-rules` | Turn repeated bookings into rules: preview, create, apply to the past, undo a run |
+| `tax-office-letters` | Letters from the Finanzamt, urząd skarbowy or ZUS explained: amounts, deadline, next steps |
+| `fixed-assets` | The asset register: add an asset from its purchase, AfA or amortyzacja, sale or loss |
+| `cost-centers` | Kostenstellen (KOST1/KOST2) and Polish MPK: create, assign to bookings, archive |
+| `de-annual-close` | A German GmbH/UG's year: workbook, closing entries, E-Bilanz positions |
+| `pl-year-end` | A Polish sp. z o.o.'s year: trial balance, cash report, sprawozdanie finansowe, CIT-8 |
+| `automation-setup` | What Norman does by itself: switch bots on or off, schedule workflows, confirm routines, plan an own bot |
 
 For accounting offices (a Polish biuro rachunkowe or a German Steuerberatung), each call names its client:
 

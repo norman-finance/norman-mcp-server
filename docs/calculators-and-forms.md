@@ -12,20 +12,20 @@ The default MCP initialization instructions describe when to calculate a hypothe
 
 ## Calculator contract
 
-- `list_public_calculators(country)` lists the available PL/DE/AT calculators.
-- `get_public_calculator(calculator)` returns the live input schema and scope.
-- `calculate_public_estimate(calculator, inputs)` validates the inputs and calls the existing public engine at `https://norman.finance/api/calculators`.
+Each of the 20 PL/DE/AT calculators is its own tool, such as `calculate_polish_vat`, `calculate_german_income_tax` or `calculate_austrian_svs_contributions`. A tool's input schema is that calculator's schema without `country`, which the tool adds itself. It validates the inputs and calls the existing public engine at `https://norman.finance/api/calculators`.
+
+The server ships a copy of the website catalog in `norman_mcp/tools/calculator_catalog.json`, so the tool list does not depend on the website being up. When the website's calculators change, for example with a new tax year, run `python scripts/refresh_calculator_catalog.py`; `--check` only compares.
 
 The adapter uses its own unauthenticated HTTP client, with no company token/header or environment proxy/netrc credentials. It does not copy formulas. Unknown fields, personal identifiers, unsupported years/countries, non-finite numbers and invalid decimal amounts are rejected before the calculation POST. Monetary inputs/outputs use major units. Returned source, assumptions, country, year, currency and estimate status are retained. Service errors remain tool errors.
 
-Read the live schema before choosing a year. Support varies by tool. A hypothetical calculation does not access the selected company’s books or create a report, filing or payment.
+A tool supports only the years its schema lists. Support varies by tool. A hypothetical calculation does not access the selected company’s books or create a report, filing or payment.
 
 ## Natural-language examples
 
 | Request | Expected flow |
 | --- | --- |
-| Oblicz VAT z 361 zł brutto w Polsce w 2026, stawka 23% | `pl_vat` schema, then estimate with supplied values |
-| Calculate Polish JDG tax on hypothetical annual revenue | `pl_jdg_annual` schema, ask for missing regime/eligibility/amounts |
+| Oblicz VAT z 361 zł brutto w Polsce w 2026, stawka 23% | `calculate_polish_vat` with the supplied values |
+| Calculate Polish JDG tax on hypothetical annual revenue | `calculate_polish_jdg_annual_tax`, ask for missing regime/eligibility/amounts |
 | Przygotuj wezwanie do zapłaty w PDF | Current `payment-request` schema, then document generation |
 | Generate a Polish handover protocol in DOCX | Current `handover-protocol` schema, then DOCX generation |
 | Przygotuj wniosek o urlop wypoczynkowy | Current `annual-leave-request` schema; collect dates and parties; no approval of leave |

@@ -5,6 +5,27 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- New skill `automation-setup` for a German or Polish company's owner: see what Norman does by itself, switch
+  its built-in bots on or off, start or schedule a built-in workflow, answer a run that waits, confirm or dismiss the
+  routines Norman found, and plan an own bot (paid plans, made on the Bots page in the app; no tool makes one).
+  It links to `bookkeeping-rules` and `run-workflow` instead of repeating them. Also served as a prompt.
+
+- Each of the 20 public calculators is now its own tool with that calculator's own input fields, such as
+  `calculate_polish_vat`, `calculate_german_income_tax` or `calculate_austrian_svs_contributions`. They replace
+  `list_public_calculators`, `get_public_calculator` and `calculate_public_estimate`, which ran every calculator
+  behind one tool (the Claude directory scan holds tools like that). The tool knows its country; inputs are
+  checked against its schema before anything is sent, and the answers are as before. The server ships a copy of
+  the website catalog (`norman_mcp/tools/calculator_catalog.json`); `scripts/refresh_calculator_catalog.py`
+  renews it when the website's calculators change, such as a new tax year.
+
+- Eight new skills for a company's own people: `pay-bills` (supplier invoices as bills, the IBAN check, a German
+  bill paid by SEPA with the bank's approval), `manage-offers` (quotes from draft to invoice and delivery note),
+  `bookkeeping-rules` (rules previewed on the history, applied to the past, runs approved or undone),
+  `tax-office-letters` (a letter from the Finanzamt, urząd skarbowy or ZUS explained, without tax advice),
+  `fixed-assets` (the asset register, German AfA and Polish amortyzacja), `cost-centers` (Kostenstellen and MPK),
+  `de-annual-close` (a GmbH or UG's closing entries and E-Bilanz positions) and `pl-year-end` (an sp. z o.o.'s
+  trial balance, cash report and sprawozdanie finansowe). Each is also served as a prompt.
+
 - Tool hints and texts for the Claude directory scan. Tools that replace or remove stored data now say so with
   `destructiveHint: true`: `link_attachment_transaction` and `pay_booking` (a payment can merge into its booking),
   `update_company_details` (`filing_start` removes open German returns), `update_employer_payroll_setup`,

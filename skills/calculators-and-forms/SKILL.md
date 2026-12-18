@@ -12,7 +12,7 @@ Use the existing Norman tools to complete the request. Respond in the user's lan
 
 | User intent | Flow |
 | --- | --- |
-| Hypothetical amount, VAT conversion, B2B/JDG PIT/ZUS, depreciation, employment cost, CIT/dividend | `list_public_calculators` → `get_public_calculator` → `calculate_public_estimate` |
+| Hypothetical amount, VAT conversion, B2B/JDG PIT/ZUS, depreciation, employment cost, CIT/dividend | The `calculate_*` tool of that country and topic, such as `calculate_polish_vat` |
 | Actual tax due or an existing declaration for the selected company | `list_tax_reports` → `get_tax_report`, or `get_polish_tax_estimates` where applicable |
 | Create an invoice in the account | Existing `create_invoice` flow, not a letter template |
 | Find an official Polish form or blank document | `list_polish_forms` → `get_polish_form` |
@@ -21,11 +21,11 @@ Use the existing Norman tools to complete the request. Respond in the user's lan
 ## Public calculations
 
 1. Resolve requested country, year and legal form. Use existing company context only when the request concerns that company; a hypothetical Polish scenario must not be replaced with the selected German company's jurisdiction. Never change company selection for public arithmetic.
-2. Read `get_public_calculator` for the chosen ID. Follow its live `inputSchema` and description; ask one concise question for missing required or conditional inputs, including user-confirmed tax regime, VAT rate or relief eligibility. The current catalog supports 2026 only. Never substitute it for an unsupported year.
-3. Send only schema-declared numbers, booleans and enums, with nested numeric details when required. Amounts are major currency units. Do not send names, email, NIP/PESEL, tax identifiers, account IDs, documents or the whole conversation. Do not classify a ryczałt rate or determine relief eligibility for the user.
-4. Execute `calculate_public_estimate`. Present the returned result with country/year/currency, material assumptions and the returned source link. Do not perform a second calculation using invented formulas. The result is an estimate, not a tax report, filing, eligibility decision or payment.
+2. Pick the calculator tool for that country and topic. Follow its input schema and description; ask one concise question for missing required or conditional inputs, including user-confirmed tax regime, VAT rate or relief eligibility. A tool supports only the years its schema lists. Never substitute one for an unsupported year.
+3. Send only the tool's own fields: numbers, booleans and enums, with nested numeric details when required. The tool knows its country. Amounts are major currency units. Do not send names, email, NIP/PESEL, tax identifiers, account IDs, documents or the whole conversation. Do not classify a ryczałt rate or determine relief eligibility for the user.
+4. Present the returned result with country/year/currency, material assumptions and the returned source link. Do not perform a second calculation using invented formulas. The result is an estimate, not a tax report, filing, eligibility decision or payment.
 
-Known IDs: PL `pl_vat`, `pl_jdg_annual`, `pl_zus_monthly`, `pl_depreciation`, `pl_spolka_dividend`, `pl_sole_shareholder_zus`, `pl_employer_cost`; DE `de_vat`, `de_income_tax`, `de_self_employed`, `de_company_tax`, `de_trade_tax`, `de_depreciation`; AT `at_self_employed_net_income`, `at_svs_contributions`, `at_profit_allowance`, `at_flat_rate_comparison`, `at_depreciation`, `at_travel_allowance`, `at_tax_calendar`. Fetch the catalog to confirm availability and current inputs. An sp. z o.o. is not a JDG; shareholder ZUS is not company employer DRA. Annualized JDG illustrations are not monthly filing schedules.
+The calculators: PL `calculate_polish_vat`, `calculate_polish_jdg_annual_tax`, `calculate_polish_zus_monthly`, `calculate_polish_depreciation`, `calculate_polish_company_dividend`, `calculate_polish_sole_shareholder_zus`, `calculate_polish_employment_cost`; DE `calculate_german_vat`, `calculate_german_income_tax`, `calculate_german_self_employed_tax`, `calculate_german_company_tax`, `calculate_german_trade_tax`, `calculate_german_depreciation`; AT `calculate_austrian_self_employed_net_income`, `calculate_austrian_svs_contributions`, `calculate_austrian_profit_allowance`, `calculate_austrian_flat_rate_comparison`, `calculate_austrian_depreciation`, `calculate_austrian_travel_allowance`, `calculate_austrian_tax_calendar`. An sp. z o.o. is not a JDG; shareholder ZUS is not company employer DRA. Annualized JDG illustrations are not monthly filing schedules.
 
 ## Forms and documents
 

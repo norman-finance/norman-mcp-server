@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 461 tools. Your AI client
+The hosted Norman MCP server offers 478 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -444,12 +444,29 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
-| `calculate_public_estimate` | Calculate a what-if estimate with Norman's existing website engine, without reading an account. | reads |
+| `calculate_austrian_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian depreciation (AfA): linear, declining-balance and low-value asset. | reads |
+| `calculate_austrian_flat_rate_comparison` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian flat-rate expenses compared with actual expenses. Income without VAT. | reads |
+| `calculate_austrian_profit_allowance` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian profit allowance (Gewinnfreibetrag) and its tax saving. | reads |
+| `calculate_austrian_self_employed_net_income` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian self-employed net income: SVS, income tax and net. | reads |
+| `calculate_austrian_svs_contributions` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian SVS contributions: current bill, back payment and set-aside. | reads |
+| `calculate_austrian_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian tax and contribution deadlines of the year. A financial year equal to the calendar year. | reads |
+| `calculate_austrian_travel_allowance` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian per diem and Kilometergeld for one trip. | reads |
+| `calculate_german_company_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German GmbH or UG corporate taxes. Company-level Körperschaftsteuer, Soli and Gewerbesteuer on profit. | reads |
+| `calculate_german_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German straight-line AfA, GWG or pool. One independently usable movable business asset, 2026 acquisition. | reads |
+| `calculate_german_income_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German income tax on taxable income (zvE). Annual taxable income after deductions, not turnover or gross salary. | reads |
+| `calculate_german_self_employed_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German sole trader tax and insurance estimate. | reads |
+| `calculate_german_trade_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German Gewerbesteuer illustration. For Gewerbetreibende or corporations, not Freiberufler. No additions/reductions. | reads |
+| `calculate_german_vat` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German VAT: net, VAT and gross. VAT arithmetic only. | reads |
+| `calculate_polish_company_dividend` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish sp. z o.o. CIT and dividend illustration. | reads |
+| `calculate_polish_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish asset depreciation for JDG or standard CIT. One asset entered in 2026, calendar tax year and unchanged rates. | reads |
+| `calculate_polish_employment_cost` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish employment cost and net salary by month. | reads |
+| `calculate_polish_jdg_annual_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish JDG annual PIT, health and social contributions. | reads |
+| `calculate_polish_sole_shareholder_zus` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Personal ZUS of a Polish sole shareholder. | reads |
+| `calculate_polish_vat` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish VAT: net, VAT and gross. | reads |
+| `calculate_polish_zus_monthly` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Polish JDG monthly ZUS illustration. | reads |
 | `generate_polish_document` | Prepare a Polish document at the user's request. Never send, sign, file or pay anything. |  |
 | `get_polish_form` | Get a form's current version, required fields, limits, instructions and official source. | reads |
-| `get_public_calculator` | Read the live inputSchema and applicability before calculating; ask only for missing facts. | reads |
 | `list_polish_forms` | Find Polish forms, PIT/VAT/ZUS guides and generators for business documents. | reads |
-| `list_public_calculators` | Find calculators for VAT/net/gross, JDG PIT/ZUS, depreciation, salary cost and company taxes. | reads |
 
 ## Company formation
 
