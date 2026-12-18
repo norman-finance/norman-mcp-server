@@ -108,13 +108,13 @@ after the notary hand-off, and never press it.
 3. Always add: these are drafts to prepare the notary appointment — not legal advice.
 4. If the user changes data afterwards (`documentsStale=true`), offer to regenerate.
 
-## Section 5 — Notary (update_incorporation_notary_preferences → match → request)
+## Section 5 — Notary (update_incorporation_notary_preferences → match → record the contact)
 
 1. Collect: preferred city and online (DiRUG video notarization) vs in person.
 2. `match_incorporation_notaries` — show the notaries in that city with their website, email and phone.
    Partner notaries may be told the founder comes from Norman.
 3. Contact a notary directly, then mark this step complete: once the user has contacted one, call
-   `request_incorporation_notary`. Norman sends nothing to a notary and does not book the appointment.
+   `record_notary_contact`. Norman sends nothing to a notary and does not book the appointment.
 
 ## Formation roadmap (complete_incorporation_step)
 

@@ -5,6 +5,16 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Tool hints and texts for the Claude directory scan. Tools that replace or remove stored data now say so with
+  `destructiveHint: true`: `link_attachment_transaction` and `pay_booking` (a payment can merge into its booking),
+  `update_company_details` (`filing_start` removes open German returns), `update_employer_payroll_setup`,
+  `record_month_wage` and `set_employment_start`, `update_polish_payout` and `remove_polish_payout`,
+  `set_e1_answers` and `stop_bookkeeping_run`. `lookup_polish_company` reads the KRS and the White list and says so
+  with `openWorldHint: true`. Every German payroll tool states `idempotentHint`. `record_booking_payment` opens with
+  what it does. `request_incorporation_notary` is now `record_notary_contact`, with a title: it records that the
+  founder contacted a notary and tells Norman's incorporation team; nothing goes to the notary. Arguments and
+  answers are unchanged.
+
 - Sign-in from n8n Cloud, self-hosted n8n and other apps whose HTTPS callback Norman does not list: after
   signing in, Norman names the app's address and asks whether to allow it. Only **Allow** sends the sign-in back;
   **Cancel** sends nothing. Before, these apps got `redirect_uri not allowed`. Claude, ChatGPT and the other listed

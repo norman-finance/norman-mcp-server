@@ -148,7 +148,7 @@ This page is generated from the server's tool list at each release.
 | `import_bank_statement_pdf` | Start importing a bank's PDF statement (Kontoauszug, wyciąg) into the active company. |  |
 | `list_csv_import_jobs` | List recent CSV transaction imports for the active company. | reads |
 | `pay_booking` | A payment pays an open booking made from a document or by hand. |  |
-| `record_booking_payment` | Germany only. An open booking paid another way, with cash, a card, PayPal or a bank Norman does not see. |  |
+| `record_booking_payment` | Germany only. Record a payment made outside the banks Norman sees (cash, card, PayPal, another bank) and pay an open booking with it. |  |
 | `rollback_csv_import_transactions` | Preview or roll back transactions from one exact CSV import. |  |
 | `search_transactions` | Search for transactions matching specified criteria. | reads |
 | `unlink_payment` | Undo what a payment pays and take its document off it. |  |
@@ -465,8 +465,8 @@ This page is generated from the server's tool list at each release.
 | `get_incorporation_document_preview` | Germany only. Show the user a first-page image of a generated founding document for review. | reads |
 | `invite_incorporation_shareholder` | Germany only. Send (or resend) a secure fill-your-details link to a co-founder. |  |
 | `match_incorporation_notaries` | Germany only. Get up to 3 notaries in the founder's notary city, partner notaries first. |  |
+| `record_notary_contact` | Germany only. Germany only. Record that the founder has contacted a notary for the GmbH or UG. |  |
 | `remove_incorporation_shareholder` | Germany only. Remove a shareholder. Remaining shareholders are renumbered automatically. |  |
-| `request_incorporation_notary` | Germany only. Final step — record that the founder contacts a notary directly. REQUIRES generated documents. |  |
 | `set_incorporation_agreement` | Germany only. Section 4/5 — founding agreement type. |  |
 | `suggest_incorporation_purpose` | Germany only. Reformulate a rough business purpose (Unternehmensgegenstand) into registry-ready wording. | reads |
 | `update_incorporation_capital` | Germany only. Section 3/5 — share capital. Validated against the legal form. |  |
