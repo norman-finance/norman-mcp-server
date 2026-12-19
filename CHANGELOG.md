@@ -5,6 +5,15 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Fixes from a check on production (2026-12-20):
+  - The invoice view asks for the buyer's NIP before a Polish company's invoice to a Polish business can be
+    issued, the way the API refuses to issue it without one. It offered the button for issuing, which then failed.
+  - The confirmation form for `delete_transaction` names the currency by its code and the day without a time
+    (it showed `2026-12-20T00:00:00 … {'fullName': 'Polish złoty', 'isoCode': 'PLN'}`).
+  - `tax_report.deadline_approaching` counts days on the companies' own calendar (Europe/Berlin, the same clock
+    in Germany, Poland, Austria and Czechia), not by UTC, so a deadline of yesterday is no longer "today" for
+    the first hour or two after midnight.
+
 - Four more events can be subscribed to where MCP Events are switched on, besides a workflow run that needs
   attention: `tax_office.letter_received` (a new letter from the tax office, German and Polish companies),
   `invoice.overdue` (an invoice passed its due date unpaid), `invoice.paid` (an invoice was paid in full) and
