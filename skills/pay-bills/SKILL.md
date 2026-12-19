@@ -20,7 +20,7 @@ Call `get_company_details`. German and Polish companies record bills. Paying fro
 
 ## 2. What is open
 - `list_bills` (filter by `status`) lists the bills; `get_bill` reads one. When `$ARGUMENTS` names a supplier or an invoice, look for it first: never record the same invoice twice.
-- An expense whose receipt is already in Norman (a German booking made from the receipt, payment type NOT_PAID) is no new bill. Pay it with `prepare_booking_transfer`, which makes or finds the bill of that receipt, then `pay_bill` with the returned bill's `publicId`. A second bill from the same receipt books the invoice twice.
+- An expense whose receipt is already in Norman (a German booking made from the receipt, payment type NOT_PAID) is no new bill. Pay it with `prepare_booking_transfer`, which makes or finds the bill of that receipt, then `pay_bill` with the returned bill's `publicId`. Offer it only when the booking's `payableByTransfer` is true: a direct debit, a supplier's credit note or a receipt without a valid IBAN is paid another way. In the web app it is "Jetzt bezahlen" next to "Zahlung erfassen" on the booking and next to "Als bezahlt markieren" on its document, and the bold "Jetzt bezahlen" link in the Ausgaben and Belege tables. A second bill from the same receipt books the invoice twice.
 
 ## 3. A new bill
 - From a document: the user uploads it with `request_file_upload`, or it is already in `list_attachments`. `scan_bill_document` with its `attachment_id` reads the supplier, amount, currency, dates and bank details. It creates nothing.

@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Four more events can be subscribed to where MCP Events are switched on, besides a workflow run that needs
+  attention: `tax_office.letter_received` (a new letter from the tax office, German and Polish companies),
+  `invoice.overdue` (an invoice passed its due date unpaid), `invoice.paid` (an invoice was paid in full) and
+  `tax_report.deadline_approaching` (a tax return not filed yet is due within `days_before` days). Each takes `company_id`, is delivered by webhook like the
+  first, starts from the moment of subscribing and tells of each occurrence once. Payloads carry ids, a number
+  and dates, never amounts. An unknown event name now answers `-32023` with `{"kind": "event"}`.
+
 - Three new views (MCP Apps), each opened by its own read-only render tool and reloaded by its own read:
   - **Invoice** (`render_invoice`, `get_invoice_review_data`, `ui://norman/invoice-v1.html`): one invoice or quote
     on a line of states (draft, issued or in KSeF, sent, paid; a quote: sent, accepted, invoiced), with net, VAT
