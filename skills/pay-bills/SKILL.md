@@ -1,6 +1,6 @@
 ---
 name: pay-bills
-description: Record supplier invoices (Eingangsrechnungen, faktury kosztowe) as bills in Norman and pay them. German and Polish companies: read a bill from its document, check the IBAN, end an aborted payment, or mark a bill paid elsewhere; for a German company, pay a bill by SEPA transfer with the bank's approval. Use for "pay this invoice", "add a bill", "Rechnung bezahlen", "Überweisung", "zapłać fakturę".
+description: 'Record supplier invoices (Eingangsrechnungen, faktury kosztowe) as bills in Norman and pay them. German and Polish companies: read a bill from its document, check the IBAN, end an aborted payment, or mark a bill paid elsewhere; for a German company, pay a bill by SEPA transfer with the bank''s approval. Use for "pay this invoice", "add a bill", "Rechnung bezahlen", "Überweisung", "zapłać fakturę".'
 version: 1.0.0
 disable-model-invocation: true
 argument-hint: "[supplier, invoice number or 'open bills']"

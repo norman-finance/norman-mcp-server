@@ -5,6 +5,59 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Three new views (MCP Apps), each opened by its own read-only render tool and reloaded by its own read:
+  - **Invoice** (`render_invoice`, `get_invoice_review_data`, `ui://norman/invoice-v1.html`): one invoice or quote
+    on a line of states (draft, issued or in KSeF, sent, paid; a quote: sent, accepted, invoiced), with net, VAT
+    and total added up from the lines, and one question at a time for what is still missing before it can go out
+    (issue date, service period or delivery date, due date or validity, the client and its email), each with the
+    values Norman would propose. A held press (or two taps) issues and sends it through `update_invoice` and
+    `send_invoice`; a Polish invoice goes to KSeF first and its email follows once KSeF accepts it. A quote turns
+    into a draft invoice with `convert_offer_to_invoice`. Reminders and payments are asked for in chat.
+  - **Payroll month** (`render_payroll_month`, `get_payroll_month_review_data`, `ui://norman/payroll-month-v1.html`):
+    one month of a German or a Polish company in one shape: where it stands, each person's gross, tax, own
+    contributions and payout as a table, what blocks approval, and what is to pay and to file. A held press
+    approves it (`approve_payroll_month` with the reviewed fingerprint, `approve_polish_payroll_month`) and files a
+    German Lohnsteuer-Anmeldung after its ELSTER test (`preview_wage_tax_return`, then `submit_wage_tax_return`).
+    Paying is a link into the Norman app; a Polish ZUS file is fetched in the view and marked sent by a held press.
+    Names and amounts only: identifiers, addresses, bank accounts and the dates of sick leave are left out.
+  - **Financial overview** (`render_financial_overview`, `get_financial_overview_view_data`,
+    `ui://norman/financial-overview-v1.html`): income, expenses and tax due for this year, quarter or month as three
+    figures, then the period line by line from the Insights BWA down to the profit before tax (and, for a Polish
+    company, after the year's CIT or PIT estimate), the open returns due within 90 days or overdue, and the next VAT
+    return. A part the API does not give is named, never shown as zero.
+  Amounts and dates follow the company's country (8.673,91 € for a German company, 13 530,00 zł for a Polish one).
+  Each view lists a read tool of its own for the model (`norman_invoice_read`, `norman_payroll_read`,
+  `norman_overview_read`, `norman_overview_show`), and keeps what the person left open with the host. They share
+  one kit (`apps/view_kit.css`, `apps/view_kit.js`) that is inlined with the fonts and the Orb when a page is served.
+
+- The accounting workbench offers two tools of its own to the host (MCP Apps app-provided tools), so the model
+  can work with the view the person has open instead of drawing its own copy: `norman_books_read` returns what
+  the view shows (tab, filter, search, the rows on screen), and `norman_books_show` switches the tab, opens a
+  ledger account's postings, filters or searches. They change what is on screen, never the books; the host asks
+  the person before it runs one. The view also answers the host's teardown request now. Its resource is
+  `ui://norman/accounting-workbench-v6.html`; earlier URIs keep serving the current page.
+
+- A confirmation form that the app does not show no longer reads as a refusal. An app can declare forms and answer
+  them by itself without a yes (the desktop app's Code tab does this with a connector). A refusal that comes back
+  within three seconds is now taken as the app's own: the answer carries `formShown: false`, the tool's usual
+  "ask the user first" warning, and a note not to tell the user that they declined, so the model asks in chat and
+  calls again with `confirmed=true`. A person's own refusal still stops the call. `pay_bill` gets an optional
+  `confirmed` for that case, and its `formShown: false` answer names the amount, the payee, the IBAN ending and
+  the day to ask about; before this fix it could not be paid at all from such an app. Nothing is ever done without
+  a yes: the timing only chooses which of the two answers the model gets.
+
+- The accounting workbench (documents, transactions, Ledger) can take the host's full screen: a "Full screen"
+  button shows where the host offers the mode (MCP Apps `ui/request-display-mode`; ChatGPT's own call as the
+  alias) and the resource declares `availableDisplayModes`. The view also keeps what you left open (tab, filter,
+  search, the Ledger account) with the host (`ui/set-view-state`, ChatGPT widget state as the alias) and puts it
+  back after a reload; that state goes neither to the model nor to Norman. The view's resource is now
+  `ui://norman/accounting-workbench-v5.html`; earlier URIs keep serving the current page.
+  Norman Inbox and the Office view declare their entrypoints under the MCP Apps key `_meta.ui.entrypoints` as
+  well as under `openai/ui`.
+
+- `get_finanzonline_file` and `get_epo_file` are no longer marked read-only: the first file of an annual return takes the
+  one tax year a yearly plan includes. A refusal now names a plan without the file instead of no paid plan.
+
 - New skill `automation-setup` for a German or Polish company's owner: see what Norman does by itself, switch
   its built-in bots on or off, start or schedule a built-in workflow, answer a run that waits, confirm or dismiss the
   routines Norman found, and plan an own bot (paid plans, made on the Bots page in the app; no tool makes one).

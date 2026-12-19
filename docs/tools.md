@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 478 tools. Your AI client
+The hosted Norman MCP server offers 484 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -258,9 +258,9 @@ This page is generated from the server's tool list at each release.
 | `explain_tax_report` | Polish companies only: what a Polish tax report's figure is made of. Use it to answer "why this amount" or "where does it come from"; a German company's report is refused (read it with get_tax_report)… | reads |
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
-| `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… | reads |
+| `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… |  |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
-| `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… | reads |
+| `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… |  |
 | `get_income_estimate` | Austria only. Sole traders only: this year's income tax and SVS contributions, worked out from the books so far, as the app's Home shows them. An estimate, not a tax assessment or an SVS bill. | reads |
 | `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain words: what the letter is, the reference numbers, the amounts (to pay, refund, assessed, interest, late fees), the… | reads |
@@ -427,15 +427,21 @@ This page is generated from the server's tool list at each release.
 | Tool | What it does | |
 | :-- | :-- | :-- |
 | `get_document_review_data` | Use this when reviewing extracted documents or finding unmatched receipts. | reads |
+| `get_financial_overview_view_data` | Income, expenses by group and the profit before tax for this year, this quarter or this month (up to today), with the open tax returns that are due within 90 days or overdue, the next VAT return and,… | reads |
+| `get_invoice_review_data` | One invoice or quote as a review before it goes out: the client, the lines with net, VAT and total, where it stands, and for a draft what is still missing (service period, due date, the client's email… | reads |
 | `get_ledger_explorer_data` | Use this when exploring the account balances of a company on a ledger and drilling into its postings: a German GmbH/UG on SKR03/SKR04, or an Austrian company on the EKR chart (a Polish sp. z o.o. | reads |
 | `get_norman_approval_data` | Read one execution and its current transaction before the user decides. Show every planned action, including external effects. No inferred changes or automatic approval. | reads |
 | `get_norman_inbox_data` | Read current bank balances, bookkeeping counts, workflow questions and approvals. Bookkeeping tasks include overdue invoices, unattached invoice/receipt documents, operations with status UNVERIFIED aw… | reads |
+| `get_payroll_month_review_data` | One payroll month of a German or a Polish company in one shape: where it stands (calculated or opened, approved, paid, filed), each person's gross, tax, own contributions and payout, the month's cost,… | reads |
 | `get_reconciliation_cockpit_data` | Use this when checking transactions that need documents, categories or review. | reads |
 | `get_tax_filing_data` | German companies only: generate and store a temporary Finanzamt test preview and return its readiness view. A Polish JPK_V7 is read with get_polish_jpk_register instead. |  |
 | `get_tax_submission_status_data` | German companies only: refresh an ELSTER filing's status after a submission attempt, without creating a new preview. A Polish JPK_V7's status: get_polish_jpk_filing_status. | reads |
 | `open_norman_inbox` | Open Norman's Inbox beside the conversation or from the sidebar. Load the selected company's current state. Rendering never approves anything. | reads |
 | `render_document_review` | Render the interactive Document Review. Always call get_document_review_data first and pass its complete result as payload. | reads |
+| `render_financial_overview` | Open the financial overview view: income, expenses and tax due as three figures, then the period line by line down to the profit before tax. | reads |
+| `render_invoice` | Open the invoice view for one invoice or quote, usually a draft before it goes out: where it stands, its lines and total, and one question at a time for what is still missing. Rendering only reads. | reads |
 | `render_ledger_explorer` | Render the interactive Ledger Explorer. Always call get_ledger_explorer_data first and pass its complete result as payload. | reads |
+| `render_payroll_month` | Open the payroll month view for a German or a Polish company: the people with gross and net, where the month stands, and what is to pay and to file. Rendering only reads. | reads |
 | `render_reconciliation_cockpit` | Render the interactive Reconciliation Cockpit. Always call get_reconciliation_cockpit_data first and pass its complete result as payload. | reads |
 | `render_tax_preview` | German companies only: open a test Finanzamt preview for a tax report (a Polish JPK_V7 is read with get_polish_jpk_register). This never submits the report. |  |
 | `render_tax_submission` | German companies only: open the ELSTER confirmation step for a tax report (Norman files a Polish JPK_V7 only from its app, once the owner approves it). Rendering never submits anything. |  |
