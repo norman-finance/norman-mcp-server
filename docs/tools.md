@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 510 tools. Your AI client
+The hosted Norman MCP server offers 511 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -10,6 +10,7 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `get_cash_forecast` | The company's cash forecast: its bank balance on each of the next 60 days, the lowest day and what causes it, and every payment behind the line. | reads |
 | `get_company_balance` | Get the current balance of the company. | reads |
 | `get_company_details` | Get detailed information about the user's company. | reads |
 | `get_counterparty_totals` | Totals per client (INCOME) or per vendor (EXPENSE) over a period, largest first, with the number of bookings each: the figures behind the Insights chart "who pays you" / "whom you pay". | reads |
