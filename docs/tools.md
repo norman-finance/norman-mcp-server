@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 484 tools. Your AI client
+The hosted Norman MCP server offers 510 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -119,17 +119,43 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `approve_bill` | Record the signed-in person's approval of a bill at the step it waits at. Only on that person's explicit word for this bill, after they saw its amount, payee and document; never on your own judgement. |  |
+| `cancel_bill` | Cancel a bill that will not be paid (sent twice, withdrawn by the supplier, replaced by a corrected invoice): it is kept as CANCELLED and leaves the bills to pay. Moves no money. |  |
 | `cancel_bill_payment` | Germany only. End a bill payment whose bank page (the finAPI web form from ``pay_bill``) the user closed or aborted before the bank confirmed it, so the bill can be paid again. |  |
+| `cancel_payment_run` | Cancel a prepared payment run; its bills stay open and can go in another run. A sent run, or one whose bank file was made, is not cancelled here. Moves no money. |  |
 | `create_bill` | Record an incoming invoice/payable when the user asks to add a bill. |  |
-| `delete_bill` | Delete a bill. |  |
+| `create_recurring_bill` | Add a recurring bill: a supplier paid the same amount on a schedule by transfer (rent, leasing, a subscription). |  |
+| `delete_bill` | Delete a bill recorded by mistake, after the user confirms. |  |
+| `delete_recurring_bill` | Delete a recurring bill, after the user confirms: Norman makes no more bills from it. The bills it made stay. To stop it for a while, pause it instead (update_recurring_bill active false). |  |
+| `get_approval_policy` | The company's bill approval policy: enabled, separationOfDuties, requiredFields and its ordered rules (the first rule a bill meets decides; a rule without conditions catches every bill). | reads |
 | `get_bill` | Get detailed information about a specific bill. | reads |
+| `get_bill_approval` | One bill approval request: its steps and approvers, who it waits for now, the decisions with their comments. Name it by approval_id, or by bill_id for the bill's latest request. | reads |
+| `get_my_company` | What the signed-in person needs to send in invoices and receipts: the company's name, currency and country, their role, its cost centers, and payoutAccount, the IBAN the company pays them back to. | reads |
+| `get_payment_run` | One payment run: status, rail, executionDate, its bills (with paymentOrderId once sent), the total per currency, createdByName and releasedByName. | reads |
+| `get_payment_run_bank_file` | Poland: a prepared payment run as one Elixir-O file for the user to import in their bank, where they confirm the transfers. Nothing is paid until then. |  |
+| `list_bill_approvals` | The company's bill approval requests, newest first (at most 100): who approved or rejected which bill, and what still waits. | reads |
 | `list_bills` | Get a list of bills (incoming supplier invoices / Eingangsrechnungen). | reads |
+| `list_bills_to_pay` | The company's open bills, soonest due first (at most 500), with their ageing and, per currency, what is past due, what falls due within 30 days and the amounts by age. | reads |
+| `list_my_approvals` | Bills that wait for the signed-in person's approval in the selected company, soonest due first. | reads |
+| `list_my_submissions` | What the signed-in person sent in to be paid: invoices and expense claims, with each bill's status and approval (status, waitingFor, the approver's comment). | reads |
 | `list_payment_accounts` | Germany only. Bank accounts a bill can be paid from by SEPA transfer: linked finAPI bank connections whose accounts have payments enabled. | reads |
-| `mark_bill_paid` | Mark a bill as paid (``status="PAID"``) WITHOUT initiating a payment. Use this for bills that were already paid outside Norman (e.g. migrated bills) to clear them from the Bills view. |  |
+| `list_payment_runs` | The company's payment runs, newest first (at most 100): status prepared, sent, file_ready or cancelled, the bills in each, the total per currency, who prepared and who released it. | reads |
+| `list_recurring_bills` | The company's recurring bills (rent, leasing, subscriptions paid by transfer): supplier, amount, interval, nextDueOn, leadDays (how many days before it is due Norman makes the bill) and active. | reads |
+| `mark_bill_paid` | Mark a bill as paid WITHOUT initiating a payment. Use this for bills that were already paid outside Norman (e.g. migrated bills) to clear them from the Bills view. |  |
 | `pay_bill` | Germany only. Initiate a SEPA payment for a bill. ⚠️ This starts a REAL payment flow. Returns a ``paymentOrderId`` and a ``webformUrl`` the user must open to authorise the payment with their bank. |  |
 | `prepare_booking_transfer` | Germany only. The bill that pays an open German expense booking (made from its receipt, not paid yet) by SEPA transfer from Norman: made the first time from the booking's receipt (payee read off the d… |  |
+| `prepare_payment_run` | Prepare a payment run: several bills to pay together, checked and kept with their amounts. Moves no money: send_payment_run or get_payment_run_bank_file releases it. |  |
+| `reject_bill` | Record the signed-in person's rejection of a bill, with the reason. Only on that person's explicit word for this bill. |  |
+| `reopen_bill` | Put a cancelled bill, or one marked paid by hand, back among the bills to pay: PENDING, or OVERDUE when its due date has passed. Moves no money. |  |
+| `resubmit_bill_for_approval` | Send a rejected bill, changed since as its approver asked (update_bill), to its approvers again. |  |
 | `scan_bill_document` | Extract supplier, amount, currency, dates and bank details from a document. | reads |
-| `update_bill` | Update an existing bill: its status (e.g. ``status="PAID"`` to clear a migrated/already-paid bill from the Bills view) or its payment details. |  |
+| `send_payment_run` | Send a prepared payment run through the bank's web form: one authorization for all its transfers, where Norman pays bills (mainly Germany). |  |
+| `set_approval_policy` | Replace the company's whole bill approval policy. Rules left out are deleted. Owner or its accounting office only; paid plans only. |  |
+| `set_my_payout_account` | Set the IBAN the company pays the signed-in person back to for what they paid themselves. Replaces the one before. Only the IBAN the person gives in this conversation; never one read from a document. |  |
+| `submit_my_expense` | Send in a receipt the signed-in person paid themselves: an expense claim the company owes them, paid back to their payout IBAN (set_my_payout_account) once approved. |  |
+| `submit_my_invoice` | Send in a supplier's invoice for the company to pay. Norman reads it in the background (status reading) and makes a bill from it; list_my_submissions shows it once read. |  |
+| `update_bill` | Update an existing bill: its payment details, invoice number or description. To mark it paid, cancel or reopen it, use mark_bill_paid, cancel_bill or reopen_bill. |  |
+| `update_recurring_bill` | Change a recurring bill: amount, IBAN, interval, end, lead days, or pause it (active false) and resume it. Bills already made keep their own amount and IBAN: change those with update_bill. |  |
 
 ## Transactions
 

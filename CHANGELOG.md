@@ -5,6 +5,49 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Bill approvals, for every market on a paid plan. `list_my_approvals` shows the bills waiting for your decision,
+  `list_bill_approvals` the company's, `get_bill_approval` one request with who it waits for. `approve_bill` and
+  `reject_bill` (a reason is required) record your own decision, by approval or by bill; `resubmit_bill_for_approval`
+  sends a changed bill again. `get_approval_policy` and `set_approval_policy` read and replace who approves which
+  bills, e.g. the owner from 500 EUR, with a person approver picked from the policy's `people`. `pay_bill` says
+  why a bill waits (who was asked, what the bill still needs) instead of an error, says when a second person sends
+  the company's payments or the person may not send them, and offers today when the bank takes no later execution
+  date.
+
+- Bills: `cancel_bill` and `reopen_bill`; `mark_bill_paid` uses the bill's own action and is refused while a transfer
+  is under way. `create_bill` and `update_bill` take the supplier's `invoice_number` (`reference` is the payment
+  reference), `update_bill` a description. Bill reads warn of a possible duplicate (same supplier, same invoice
+  number) and of a payee IBAN new for the supplier; `delete_bill` explains that a paid bill is cancelled, not deleted.
+
+- Payment runs: `list_bills_to_pay` shows what is due, with each bill's ageing, per currency what is past due and
+  what falls due within 30 days, and whether each bill can go in a run;
+  `prepare_payment_run` checks the chosen bills and lists every refused one with its reason; `send_payment_run` sends
+  them through the bank's page in one go (nothing is paid until the user confirms at the bank);
+  `get_payment_run_bank_file` gives a Polish company an Elixir-O file for its bank, held back when the white list
+  cannot confirm a supplier's account from 15,000 PLN. `list_payment_runs`, `get_payment_run`, `cancel_payment_run`.
+  A company can have its runs sent by a second person.
+
+- Recurring bills for rent, leasing and subscriptions paid by transfer: `list_recurring_bills`,
+  `create_recurring_bill`, `update_recurring_bill` (pause, resume, end) and `delete_recurring_bill`. Norman makes each
+  bill before it is due.
+
+- A company's own people, employees included, send in what the company should pay: `submit_my_expense` (a receipt
+  they paid themselves, with its amount), `submit_my_invoice`, `list_my_submissions`, `get_my_company` and
+  `set_my_payout_account`. These are not listed to accounting offices.
+
+- New skills `recurring-bills` and `submit-expenses`; `pay-bills` covers payment runs and the Polish white list.
+
+- New skill `approve-bills`: work through what waits for you, read the document and the supplier's history before
+  deciding, and set up a simple policy. `pay-bills` covers approvals, cancelling and the new warnings. Both are also
+  served as prompts.
+
+- `get_tax_compliance_status` and `get_client_overview` read the API's own report states. They looked for
+  "draft", "pending", "submitted" and "filed", which the API never has, so every client read "0 unfiled, 0 filed"
+  and the compliance check raised no action item. Now: the returns to file (open, period over) with their deadline
+  (a moved one counts) and whether they are overdue, the number overdue, and the ones filed or paid. The overview's
+  outstanding invoices are the unpaid issued ones, overdue included (it counted only "sent" ones and summed a field
+  the API does not send), with the open amount per currency.
+
 - Fixes from a check on production (2026-12-20):
   - The invoice view asks for the buyer's NIP before a Polish company's invoice to a Polish business can be
     issued, the way the API refuses to issue it without one. It offered the button for issuing, which then failed.
