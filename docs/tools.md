@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 511 tools. Your AI client
+The hosted Norman MCP server offers 521 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -61,6 +61,21 @@ This page is generated from the server's tool list at each release.
 | `list_units` | List the company's own units of measure (besides the built-in items, hours and days) with the UN/ECE code its EN 16931 e-invoices send for each. | reads |
 | `set_unit_code` | Choose the UN/ECE code EN 16931 e-invoices send for one of the company's own units, when the code Norman reads from the name is wrong (it falls back to C62, "one", for names it does not know). |  |
 | `update_product` | Update a product. Only the given fields change; existing invoices are never touched. |  |
+
+## Stock
+
+| Tool | What it does | |
+| :-- | :-- | :-- |
+| `create_inventory_count` | Start a stock count (Inventur, spis z natury, inventura): a draft sheet prefilled with the journal's stock on the day, which the owner corrects to what was physically counted (set_inventory_count_line… |  |
+| `delete_stock_movement` | Delete a stock movement recorded by mistake. A stock count's adjustment is undone by reopening the count. |  |
+| `finalize_inventory_count` | Finalise a stock count after the owner confirmed the sheet: each difference to the journal becomes an adjustment on the count's day, so the stock afterwards is what was counted. |  |
+| `find_stock_documents` | The document lines of a period that have not moved stock yet: the work list for record_stock_movements. | reads |
+| `get_inventory_count_file` | The count sheet as a PDF to print and sign: a spis z natury for Polish books, an Inventurliste for German and Austrian ones, an inventurní soupis for Czech ones. Returns a temporary download link. | reads |
+| `get_inventory_counts` | One stock count with its sheet and what the books need (`bookkeeping`), or, without count_id, the list of the company's counts. | reads |
+| `get_stock` | What is on stock: quantity and value of every goods item, valued at the moving weighted average purchase cost. | reads |
+| `list_stock_movements` | The stock journal, newest first. | reads |
+| `record_stock_movements` | Record stock movements in one batch (up to 500). |  |
+| `set_inventory_count_lines` | Enter what was counted on a draft count. A line names a goods product, its counted quantity and, optionally, its unit price in cents (the journal's average cost otherwise). |  |
 
 ## Invoices
 

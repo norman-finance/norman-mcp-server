@@ -274,6 +274,7 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `manage-clients` | List, create and update clients, find duplicates and merge them |
 | `manage-vendors` | List and update vendors, find duplicates and merge them |
 | `manage-products` | List, create, update, and archive catalog products; fill invoice lines from them |
+| `inventory` | Stock of goods from purchases and sales, its value, and the year-end stock count (Inventur, spis z natury) |
 | `tax-report` | German reports: review, preview, and file with the Finanzamt |
 | `run-payroll-month` | German payroll : changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
 | `pl-payroll-month` | Polish payroll (sp. z o.o.): contracts, the payout list, approval, payslips, the ZUS KEDU file, ZUS registrations, RUD and PIT-11/PIT-4R/PIT-8AR files |
