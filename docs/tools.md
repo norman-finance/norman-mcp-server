@@ -231,7 +231,7 @@ This page is generated from the server's tool list at each release.
 | `delete_attachment` | Delete an attachment — e.g. an orphan receipt/invoice with no linked transaction (a stale self-statement left behind after the real invoice was attached). |  |
 | `get_attachment_preview` | Download an attachment and return it as an inline image. | reads |
 | `get_file_upload_status` | Read this user's upload panel result, including per-document direction and attachment IDs. | reads |
-| `link_attachment_transaction` | Link a transaction to an attachment. |  |
+| `link_attachment_transaction` | Link a transaction to an attachment: the document becomes the booking's main document (Beleg). |  |
 | `list_attachments` | Search saved purchase invoices and receipts (not outgoing sales invoices). Prefer search for supplier discovery. Individual filters are combined with AND. | reads |
 | `request_datev_file_upload` | Germany only. Open an in-chat uploader for DATEV booking batches (EXTF Buchungsstapel as CSV, TXT or ZIP). |  |
 | `request_file_upload` | Open an in-chat multi-file uploader for receipts and invoices. |  |
