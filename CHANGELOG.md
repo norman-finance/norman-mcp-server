@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Confirmation forms for accounts payable: where the app can show a form, `approve_bill`, `reject_bill`,
+  `send_payment_run`, `get_payment_run_bank_file` with `pay_anyway`, `set_my_payout_account` and
+  `set_approval_policy` ask you yourself first, with the bill's amount and payee, the run's total or the whole IBAN.
+  Elsewhere they work in one call as before.
+
 - Bill approvals, for every market on a paid plan. `list_my_approvals` shows the bills waiting for your decision,
   `list_bill_approvals` the company's, `get_bill_approval` one request with who it waits for. `approve_bill` and
   `reject_bill` (a reason is required) record your own decision, by approval or by bill; `resubmit_bill_for_approval`
