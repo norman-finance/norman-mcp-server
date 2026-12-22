@@ -264,7 +264,7 @@ This page is generated from the server's tool list at each release.
 | `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
 | `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. List fiscal-year close workspaces and their current status. | reads |
-| `list_assets` | List fixed assets and their depreciation schedules. | reads |
+| `list_assets` | List the fixed-asset register: cost, account, useful life, takeover value and book value of each asset. | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or hidden. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
 | `list_cost_centers` | List the company's cost centers (Kostenstellen; MPK in a Polish journal): publicId, code, name, isActive. | reads |

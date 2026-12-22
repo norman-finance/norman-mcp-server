@@ -5,6 +5,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `list_assets` gives short rows, so a register of a few hundred assets comes in one answer: cost, account, useful life,
+  takeover value, book value, and the depreciation of one `year`. The whole schedule stays in `get_asset`. A page after
+  the last one says that the register ended. `create_asset` and `update_asset` round amounts to cents.
+
 - Czech s.r.o.: the annual close tools (`list_annual_closes`, `create_annual_close`, `get_annual_close`,
   `get_annual_close_workbook`, `create_annual_close_entry`, `update_annual_close_entry`) serve a company on the CZ_UCET
   chart. The workbook has the rozvaha and the výkaz zisku a ztráty of vyhláška 500/2002 and posts the year's

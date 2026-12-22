@@ -17,7 +17,7 @@ Help the user keep the company's assets and their depreciation right. Facts only
 
 ## 1. Read
 - `get_company_details`: the country and legal form.
-- `list_assets`: the register with each schedule. `get_asset`: one asset with its purchase, useful life and yearly depreciation.
+- `list_assets`: the whole register in short rows, with the depreciation and book values of one `year`. `get_asset`: one asset with its purchase, useful life and every year's depreciation.
 
 ## 2. Add an asset
 - From its purchase: find the booking (`search_transactions`) or the bill (`list_bills`), and pass `transaction_id` (with `transaction_item_id` for one line of a split purchase) or `bill_id`, so the asset and its payment stay linked.
