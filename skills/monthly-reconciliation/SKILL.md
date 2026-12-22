@@ -1,7 +1,7 @@
 ---
 name: monthly-reconciliation
 description: Perform a complete monthly financial reconciliation - review all transactions, match invoices, check outstanding payments, and prepare for tax filing. Use when the user wants to close the month, do monthly bookkeeping, or perform a Monatsabschluss (zamknięcie miesiąca).
-version: 1.1.5
+version: 1.1.6
 disable-model-invocation: true
 argument-hint: "[month, e.g. January 2026]"
 metadata:
@@ -54,6 +54,7 @@ Guide the user through a complete monthly reconciliation:
 - Search the period with `search_transactions` and `no_receipt=true`, without a status filter: reviewing a booking does not give it a document. Take the ones still to review first, as Norman's booking review does
 - For a payment without a document, call `find_booking_payments` with its id. Pay a fitting open booking with `pay_booking`, then read back the row `pay_booking` returns (its `publicId`: the payment in German companies, the booking in Polish ones, whose payment then retires) and use that id from then on: a booking made by hand may have no document, so keep searching while it has none. A Norman invoice's booking (its `invoice` field in `get_transaction`) is paid with `link_transaction` (that invoice id, the payment id), never with `pay_booking`.
 - Search `list_attachments` with `has_booking=false` and the supplier, and link a match with `link_attachment_transaction`
+- A booking that has its document is done: never put another document in its place here. A payment confirmation or receipt of a purchase whose invoice is on the booking goes on with `link_attachment_transaction` and role `supporting`, and its VAT is never stated (`update_document_vat_statement`): the invoice states it, and the JPK_V7 would count the purchase twice
 - `list_attachments` with `has_booking=false` and the period's `date_from`/`date_to` lists the documents that still wait for a booking
 - Remind the user to upload missing receipts with `upload_bulk_attachments`
 - In the app, **Buchhaltung → Prüfen** (Accounting → Review) works through these bookings one at a time, and **Belege → Belege prüfen** (Documents → Review documents) through the documents without a booking

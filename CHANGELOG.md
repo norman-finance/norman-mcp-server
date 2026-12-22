@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `link_attachment_transaction` takes a `role`. `main` (the default) no longer replaces a booking's document: a booking
+  that has another one answers `booking_has_document`. `supporting` puts a receipt or payment confirmation beside the
+  invoice, `replace_main` replaces the document when you ask for it. The monthly reconciliation adds receipts as
+  supporting documents.
+
 - `update_tax_setting` takes `permanent_extension`: a German company whose Finanzamt granted a Dauerfristverlängerung
   has every UStVA deadline and reminder one month later. Norman does not apply for it.
 
