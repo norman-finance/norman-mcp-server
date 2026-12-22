@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 521 tools. Your AI client
+The hosted Norman MCP server offers 522 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -245,8 +245,8 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `analyze_accounting_cutover_documents` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Analyze migration files without writing anything to the Ledger. | reads |
 | `apply_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Write previewed opening/cutover data only after explicit confirmation. |  |
-| `create_annual_close` | Germany, and an Austrian GmbH or FlexCo on the EKR. Create a Draft annual-close workspace; this does not lock or submit the year. |  |
-| `create_annual_close_entry` | Germany, and an Austrian GmbH or FlexCo on the EKR. Post a closing adjustment to a Draft annual close; locked years remain server-protected. |  |
+| `create_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Create a Draft annual-close workspace; this does not lock or submit the year. |  |
+| `create_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Post a closing adjustment to a Draft annual close; locked years remain server-protected. |  |
 | `create_asset` | Create an active asset, optionally linked to a Norman Transaction or split item. |  |
 | `create_chart_of_accounts_account` | Create a custom Ledger account; a liability or a financial asset takes Transactions once switched on. |  |
 | `create_cost_center` | Create a cost center (Kostenstelle; MPK in a Polish journal). Call list_cost_centers first: reuse one that exists rather than creating a near-duplicate. |  |
@@ -254,8 +254,8 @@ This page is generated from the server's tool list at each release.
 | `deactivate_chart_of_accounts_account` | Soft-delete an account. Existing postings remain in the immutable Ledger. |  |
 | `delete_asset` | Delete an asset only after explicit confirmation; audit/reversal rules remain server-side. |  |
 | `get_accounting_setup` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Get opening/cutover status for a fiscal year without changing the books. | reads |
-| `get_annual_close` | Germany, and an Austrian GmbH or FlexCo on the EKR. Get one annual-close workspace and its Draft/locked/submitted status. | reads |
-| `get_annual_close_workbook` | Germany, and an Austrian GmbH or FlexCo on the EKR. Review the trial balance, balance sheet, profit and loss (for a German company also the BVV) and blocking validations. This never locks or submits. | reads |
+| `get_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Get one annual-close workspace and its Draft/locked/submitted status. | reads |
+| `get_annual_close_workbook` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Review the trial balance, balance sheet, profit and loss (for a German company also the BVV) and blocking validations… | reads |
 | `get_asset` | Get an asset including source transaction, useful life and annual depreciation. | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and the Kasse account. | reads |
 | `get_ebilanz_positions` | Germany only. List the E-Bilanz positions an account of this type may be assigned (GmbH/UG, SKR03/04). | reads |
@@ -263,7 +263,7 @@ This page is generated from the server's tool list at each release.
 | `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get the balance sheet: a German company's with the mappings of Annual Close and E-Bilanz, an Austrian c… | reads |
 | `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
-| `list_annual_closes` | Germany, and an Austrian GmbH or FlexCo on the EKR. List fiscal-year close workspaces and their current status. | reads |
+| `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. List fiscal-year close workspaces and their current status. | reads |
 | `list_assets` | List fixed assets and their depreciation schedules. | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or hidden. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
@@ -275,7 +275,7 @@ This page is generated from the server's tool list at each release.
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Preview findings and reconciliation without changing the books. | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or edited. |  |
 | `switch_account_framework` | Germany only. Switch SKR framework with the same explicit confirmation used by the Norman UI. |  |
-| `update_annual_close_entry` | Germany, and an Austrian GmbH or FlexCo on the EKR. Set the tax treatment of a closing adjustment posted to a Draft annual close. |  |
+| `update_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Set the tax treatment of a closing adjustment posted to a Draft annual close. |  |
 | `update_asset` | Edit an asset through the audited Asset service. |  |
 | `update_chart_of_accounts_account` | Edit a custom account, hide/unhide a built-in account, or switch a liability or a financial asset on for Transactions. |  |
 | `update_cost_center` | Rename, recode, archive or restore a cost center. |  |
@@ -320,6 +320,7 @@ This page is generated from the server's tool list at each release.
 | `request_tax_office_letter_upload` | Germany and Poland. Open an in-chat uploader for letters from the tax office, as PDF or photo (PNG, JPG, WEBP; 10 MB each, up to 10 letters): one file per letter, a letter of several pages as one PDF.… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
 | `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (přiznání k dani z příjmů fyzických osob). |  |
+| `set_dppo_answers` | Czechia only. Companies (s.r.o.): store what the books cannot say about the year's DPPO (přiznání k dani z příjmů právnických osob). |  |
 | `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |

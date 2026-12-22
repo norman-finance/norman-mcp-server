@@ -5,6 +5,14 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Czech s.r.o.: the annual close tools (`list_annual_closes`, `create_annual_close`, `get_annual_close`,
+  `get_annual_close_workbook`, `create_annual_close_entry`, `update_annual_close_entry`) serve a company on the CZ_UCET
+  chart. The workbook has the rozvaha and the výkaz zisku a ztráty of vyhláška 500/2002 and posts the year's
+  depreciation and income tax. The new `set_dppo_answers` stores what the books cannot say about the DPPO (přiznání k
+  dani z příjmů právnických osob), `get_epo_file` gives its file with the účetní závěrka, and `list_tax_reports` takes
+  the type `DPPO`. `create_asset` and `update_asset` take `czech_tax`, the asset's odpisová skupina and method. Needs
+  the API's Czech annual close.
+
 - `link_attachment_transaction` takes a `role`. `main` (the default) no longer replaces a booking's document: a booking
   that has another one answers `booking_has_document`. `supporting` puts a receipt or payment confirmation beside the
   invoice, `replace_main` replaces the document when you ask for it. The monthly reconciliation adds receipts as
