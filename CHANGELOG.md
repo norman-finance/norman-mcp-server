@@ -5,10 +5,14 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `update_tax_setting` takes `permanent_extension`: a German company whose Finanzamt granted a Dauerfristverlängerung
+  has every UStVA deadline and reminder one month later. Norman does not apply for it.
+
 - Confirmation forms for accounts payable: where the app can show a form, `approve_bill`, `reject_bill`,
   `send_payment_run`, `get_payment_run_bank_file` with `pay_anyway`, `set_my_payout_account` and
   `set_approval_policy` ask you yourself first, with the bill's amount and payee, the run's total or the whole IBAN.
-  Elsewhere they work in one call as before.
+  Elsewhere they work in one call as before. When the bill or the run cannot be read for the question, nothing is
+  approved, rejected or sent.
 
 - Bill approvals, for every market on a paid plan. `list_my_approvals` shows the bills waiting for your decision,
   `list_bill_approvals` the company's, `get_bill_approval` one request with who it waits for. `approve_bill` and

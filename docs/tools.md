@@ -344,7 +344,7 @@ This page is generated from the server's tool list at each release.
 | `get_polish_pit_filing_status` | Read PIT submission status and UPO availability; does not submit or sign. | reads |
 | `get_polish_tax_book` | Read a JDG tax book, totals and exclusion reasons. The API synchronizes derived entries and exchange differences before reading. Returns the selected year/month, not a paginated subset. |  |
 | `get_polish_tax_book_operation` | Explain whether an operation is in KPiR and why; synchronizes derived entries first. |  |
-| `get_polish_tax_estimates` | Read API-calculated PIT/ZUS or CIT estimates. May synchronize derived books; estimates are not filed returns and missing amounts must not be presented as zero. |  |
+| `get_polish_tax_estimates` | Read API-calculated PIT/ZUS or CIT estimates of one month: as of its last day, or of today in the current month (`period` names the month answered). |  |
 | `get_polish_trial_balance` | Read the API's complete PL_FULL trial balance in PLN, including opening and closing balances. | reads |
 | `list_polish_financial_statements` | Read all prepared PL_FULL financial statements. A draft or closed year does not prove KRS filing. | reads |
 | `list_polish_ledger_accounts` | Read the complete active PL_FULL chart; use these codes rather than German SKR codes. An analytic account the chart lacks (245-1 under 245) is added with create_polish_ledger_account. | reads |
