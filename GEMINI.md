@@ -8,8 +8,10 @@ chat.
 Read `company://current` first. Use Polish KPiR tools for JDG and the Polish
 PL_FULL tools for full books, prepared financial statements and trial balances.
 Use JPK tools for VAT registers and existing filing status. German SKR/DATEV,
-ELSTER, payroll and incorporation tools require a German company. Polish tools
-do not sign or submit returns; an XML download is not confirmed acceptance or UPO.
+ELSTER, German payroll and incorporation tools require a German company; Polish
+payroll has its own tools for a sp. z o.o. or a JDG. The only Polish return a tool can
+send is the JPK_V7, after explicit confirmation; the annual PIT and the CIT-8 are sent
+in the Norman app. An XML download is not confirmed acceptance or UPO.
 See [Polish accounting workflows](docs/polish-accounting.md).
 
 For Polish settings, `propose_tax_setting_change` creates a stored pending

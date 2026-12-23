@@ -130,7 +130,7 @@ One connection supports both Germany and Poland. The workflows differ by jurisdi
 | **VAT and tax review** | Finanzamt previews, VAT and annual reports | JPK registers, PIT/ZUS or CIT estimates |
 | **Year-end** | Draft annual close, closing adjustments and workbook review | Review already prepared statements, notes and XML issues |
 | **Accountant handoff** | DATEV EXTF exports and preflight checks | General, Optima and EPP export compatibility previews |
-| **Filing through MCP** | Supported returns after preview and explicit confirmation | Existing filing status and UPO checks; no signing or submission |
+| **Filing through MCP** | Supported returns after preview and explicit confirmation | A JDG's JPK_V7 after explicit confirmation, a client's JPK_V7 signed by its accountant; filing status and UPO checks |
 
 ## Germany: accounting, VAT and year-end
 
@@ -198,7 +198,7 @@ in each language.
   sheets and trial balance; add an analytic account (245-1 under 245) that the
   statements place under its template account; review prepared financial
   statements and their notes.
-- **Payroll (sp. z o.o.):** people and contracts (umowa o pracę, zlecenie, dzieło,
+- **Payroll (sp. z o.o. and JDG):** people and contracts (umowa o pracę, zlecenie, dzieło,
   powołanie), the month's payout list with approval and correction, payslips and
   payments, and the ZUS KEDU file (DRA, RCA, RSA), ZUS registrations, the RUD import
   and PIT-11, PIT-4R and PIT-8AR as files the owner sends in Płatnik, PUE ZUS or
@@ -226,8 +226,10 @@ Try asking:
 
 The Polish MCP tools send nothing to ZUS or e-Deklaracje (payroll files are downloaded
 and sent by the owner), sign or submit nothing to KRS, and do not generate or close
-annual statements; a JDG's JPK_V7 is the one return they can send, after explicit
-confirmation. An XML download is not an acceptance receipt or UPO.
+annual statements. The JPK_V7 is the one return they can send, after explicit
+confirmation: a JDG's own, or a client's that its accountant signed. A JDG's annual PIT
+and a company's CIT-8 are sent in the Norman app. An XML download is not an acceptance
+receipt or UPO.
 
 [Polish tool guide, arguments and examples](docs/polish-accounting.md) ·
 [Start with a Polish company](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server)
@@ -277,7 +279,7 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `inventory` | Stock of goods from purchases and sales, its value, and the year-end stock count (Inventur, spis z natury) |
 | `tax-report` | German reports: review, preview, and file with the Finanzamt |
 | `run-payroll-month` | German payroll : changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
-| `pl-payroll-month` | Polish payroll (sp. z o.o.): contracts, the payout list, approval, payslips, the ZUS KEDU file, ZUS registrations, RUD and PIT-11/PIT-4R/PIT-8AR files |
+| `pl-payroll-month` | Polish payroll (sp. z o.o. and JDG): contracts, the payout list, approval, payslips, the ZUS KEDU file, ZUS registrations, RUD and PIT-11/PIT-4R/PIT-8AR files |
 | `categorize-transactions` | Categorize and verify bank transactions |
 | `find-receipts` | Find missing receipts from Gmail or email and attach them |
 | `overdue-reminders` | Identify overdue invoices and send payment reminders |

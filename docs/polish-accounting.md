@@ -95,7 +95,9 @@ Find the existing report through `list_tax_reports`, then pass its real
 excluded operations together. For a filing already started in Norman,
 `get_polish_jpk_filing_status` returns methods, sessions, MF status and UPO
 availability; `get_polish_pit_filing_status` reads the corresponding PIT state.
-Neither tool signs or submits a return.
+Neither tool signs or submits a return. The owner of a JDG sends the annual PIT
+(PIT-36, PIT-36L, PIT-28), and a company its CIT-8 signed with a qualified signature, on
+the return's page in the Norman app, from the tax year 2026 on. No MCP tool does it.
 
 ### File a JDG's JPK_V7
 
@@ -226,9 +228,10 @@ financial statements, JPK_KR_PD and the year-end close (`countsAs` in the answer
 the parent's type and VAT; `available_in_operations` decides whether operations may be
 categorized on it. Use the code in `create_polish_manual_posting` afterwards.
 
-## Payroll (sp. z o.o.)
+## Payroll (sp. z o.o. and JDG)
 
-The `*_polish_payroll_*` tools run the lista płac of a sp. z o.o. (skill `pl-payroll-month`):
+The `*_polish_payroll_*` tools run the lista płac of a sp. z o.o. or a JDG with staff (skill
+`pl-payroll-month`). A spółka cywilna has no payroll in Norman:
 
 | Step | Tools |
 | :-- | :-- |
@@ -237,6 +240,11 @@ The `*_polish_payroll_*` tools run the lista płac of a sp. z o.o. (skill `pl-pa
 | Payslips and payments | `get_polish_payslip`, `get_polish_payroll_payments`, `get_polish_payroll_settlements` |
 | ZUS | `get_polish_zus_file`, `get_polish_zus_file_status`, `mark_polish_zus_file_sent`, `list_polish_zus_registrations`, `get_polish_zus_registration_file`, `list_polish_rud_contracts`, `get_polish_rud_file` |
 | The year | `get_polish_payroll_year`, `get_polish_annual_payroll_file` (PIT-11, PIT-4R, PIT-8AR) |
+
+A JDG's approved lists are entered in its KPiR instead of a ledger, so
+`get_polish_payroll_settlements` is for a sp. z o.o. only. A JDG has no board contract. Its
+contributions and ZUS file are due by the 20th instead of the 15th, and the file also carries
+the owner's own contributions.
 
 Files come as one-hour links. ZUS has no API: the owner imports the KEDU file in Płatnik or
 ePłatnik, the RUD file in PUE ZUS and the PIT XML in e-Deklaracje, and sends them there.
@@ -257,14 +265,16 @@ Approving, reopening and recording a sent ZUS file need the user's explicit yes
 ## Scope and verification
 
 Polish MCP support includes bookkeeping reads, diagnostics and export previews,
-plus Polish inputs on shared write tools, PL_FULL manual postings and a JDG's
-JPK_V7 filing with its authorization data. It does not expose statement
-generation/year closing, qualified signatures, corrections or other tax
-submissions. Those require a separate workflow using the existing API gates. A prepared/downloaded
-XML, closed year or draft statement is not proof of MF/KRS filing. Confirm tax
+plus Polish inputs on shared write tools, PL_FULL manual postings, payroll, a JDG's
+JPK_V7 filing with its authorization data and an accounting office's filing of a
+client's JPK_V7 with a file the accountant signed. It does not expose statement
+generation/year closing, a company's own JPK_V7 filing, an owner's JPK_V7 correction,
+the annual PIT, the CIT-8 or other tax submissions. The owner sends those JPK_V7
+files, the annual PIT and the CIT-8 in the Norman app. A prepared/downloaded XML,
+closed year or draft statement is not proof of MF/KRS filing. Confirm tax
 acceptance and UPO before reporting a successful filing.
 
 Dedicated Polish tools return structured data. The German SKR Ledger Explorer,
-Finanzamt preview, payroll and incorporation workflows are not Polish interfaces.
+Finanzamt preview, German payroll and incorporation workflows are not Polish interfaces.
 Availability in a hosted connection depends on both its MCP deployment and the
 matching API endpoints, separately from repository or package metadata.

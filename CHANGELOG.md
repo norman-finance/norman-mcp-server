@@ -5,6 +5,29 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Czech sole traders: the two yearly insurance statements (přehled o příjmech a výdajích) for 2026. `list_tax_reports`
+  takes the types `PREHLED_CSSZ` (the social insurance) and `PREHLED_ZP` (the health insurer), and `get_tax_report`
+  has their lines, the payments on account 491100 and what is still missing. The new
+  `set_insurance_statement_answers` stores what the books cannot say, for both at once, and
+  `get_insurance_statement_file` gives a one-hour link to the XML file the owner sends. Norman sends neither. No tool
+  takes a rodné číslo or a number of the insured, and a report read here withholds both. Needs the API's Czech
+  insurance statements.
+
+- Polish payroll tools say that they serve a JDG as well as a sp. z o.o. They worked for a JDG before; only the texts
+  named the sp. z o.o. alone. They now also say what differs for a JDG: the KPiR instead of the ledger, no board
+  contract, the ZUS file by the 20th with the owner's own contributions. The skill `tax-report` says that a JDG's JPK_V7
+  can be sent from the chat, and that a JDG's annual PIT and a company's CIT-8 are sent in the Norman app.
+
+- The server tells Norman which AI app a connection belongs to (Claude, ChatGPT and others), with the sign-in and with
+  each token refresh. It is the app's name only, and nothing depends on it: an API without the field ignores it.
+
+- Czech sole traders: `get_income_estimate` serves Czechia as well as Austria. It gives this year's income tax and the
+  social (ČSSZ) and health insurance on the profit booked so far, what is paid already and what is still to set aside.
+  `set_dpfo_answers` takes `activity_kind` (main, main_new, side), which the insurance needs. The tool now opens with
+  "Austria and Czechia." and refuses another company with the code `austrian_or_czech_company_required`.
+- `get_kleinunternehmer_limit` serves a Czech neplátce DPH too: the turnover of the calendar year against the two limits
+  of § 6 ZDPH, 2,000,000 Kč and 2,536,500 Kč. Needs the API's Czech estimate and limit.
+
 - `record_booking_payment` takes `PRIVATE_CONTRIBUTION`: the owner or a shareholder of a German company paid a business
   cost with private money. Norman books it on the owner's Privateinlage, for a GmbH or UG on what it owes its
   shareholders. Before, such a receipt could only be recorded as paid in cash, by card or by bank. `create_transaction`
@@ -21,6 +44,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   dani z příjmů právnických osob), `get_epo_file` gives its file with the účetní závěrka, and `list_tax_reports` takes
   the type `DPPO`. `create_asset` and `update_asset` take `czech_tax`, the asset's odpisová skupina and method. Needs
   the API's Czech annual close.
+
+- Seven Czech calculators, one tool each: `calculate_czech_self_employed_tax`, `calculate_czech_flat_tax`,
+  `calculate_czech_sro_or_trade_licence`, `calculate_czech_dividend_or_director_pay`, `calculate_czech_vat_registration`,
+  `calculate_czech_depreciation` and `calculate_czech_tax_calendar`. Estimates in CZK for 2026 and 2027 with the figures
+  of the calculators on norman.finance/cz. They read no account.
 
 - `link_attachment_transaction` takes a `role`. `main` (the default) no longer replaces a booking's document: a booking
   that has another one answers `booking_has_document`. `supporting` puts a receipt or payment confirmation beside the

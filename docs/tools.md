@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 522 tools. Your AI client
+The hosted Norman MCP server offers 531 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -303,8 +303,9 @@ This page is generated from the server's tool list at each release.
 | `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… |  |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
 | `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… |  |
-| `get_income_estimate` | Austria only. Sole traders only: this year's income tax and SVS contributions, worked out from the books so far, as the app's Home shows them. An estimate, not a tax assessment or an SVS bill. | reads |
-| `get_kleinunternehmer_limit` | Germany and Austria. Kleinunternehmer limits: where a German or Austrian small business stands against them in a year. | reads |
+| `get_income_estimate` | Austria and Czechia. Sole traders in Austria and Czechia: this year's income tax and social contributions, worked out from the books so far, as the app shows them. | reads |
+| `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insurance statement (přehled o příjmech a výdajích), for 2026. |  |
+| `get_kleinunternehmer_limit` | Germany, Austria and Czechia. Small-business limits: where a German or Austrian Kleinunternehmer or a Czech neplátce DPH stands against them in a year. | reads |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain words: what the letter is, the reference numbers, the amounts (to pay, refund, assessed, interest, late fees), the… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -322,6 +323,7 @@ This page is generated from the server's tool list at each release.
 | `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (přiznání k dani z příjmů fyzických osob). |  |
 | `set_dppo_answers` | Czechia only. Companies (s.r.o.): store what the books cannot say about the year's DPPO (přiznání k dani z příjmů právnických osob). |  |
 | `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
+| `set_insurance_statement_answers` | Czechia only. Czech sole traders (OSVČ): store what the books cannot say about the year's two insurance statements, the přehled for the ČSSZ (PREHLED_CSSZ) and the one for the health insurer (PREHLED_… |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address (Germany only). | reads |
@@ -342,7 +344,7 @@ This page is generated from the server's tool list at each release.
 | `get_polish_jpk_register` | Read sales/purchases, totals and exclusions from the JPK register; not proof of filing. | reads |
 | `get_polish_ledger_account` | Read an account's opening/running balances and paginated entries; balances are not bank balances. | reads |
 | `get_polish_ledger_entry` | Read a Polish posting with its source and reversal information. | reads |
-| `get_polish_pit_filing_status` | Read PIT submission status and UPO availability; does not submit or sign. | reads |
+| `get_polish_pit_filing_status` | Read PIT submission status and UPO availability; does not submit or sign. The owner of a JDG sends the annual PIT on the return's page in the Norman app, and no tool here does. | reads |
 | `get_polish_tax_book` | Read a JDG tax book, totals and exclusion reasons. The API synchronizes derived entries and exchange differences before reading. Returns the selected year/month, not a paginated subset. |  |
 | `get_polish_tax_book_operation` | Explain whether an operation is in KPiR and why; synchronizes derived entries first. |  |
 | `get_polish_tax_estimates` | Read API-calculated PIT/ZUS or CIT estimates of one month: as of its last day, or of today in the current month (`period` names the month answered). |  |
@@ -363,15 +365,15 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
-| `add_polish_payout` | Poland only (sp. z o.o.). Add a contract's payout to a draft month, e.g. a dzieło or a zlecenie paid this month that the list did not open with. One payout per contract and month. |  |
+| `add_polish_payout` | Poland only (sp. z o.o. or JDG). Add a contract's payout to a draft month, e.g. a dzieło or a zlecenie paid this month that the list did not open with. One payout per contract and month. |  |
 | `approve_payroll_correction` | Germany only. Approve a prepared correction: the corrected version is booked as reversal plus new postings. |  |
 | `approve_payroll_month` | Germany only. Approve a calculated payroll month: its version is frozen and booked to the ledger. |  |
-| `approve_polish_payroll_month` | Poland only (sp. z o.o.). Approve a draft payout list: it is frozen as reviewed and, from the setup's booksFrom, posted to the ledger on the last day of the work month. |  |
+| `approve_polish_payroll_month` | Poland only (sp. z o.o. or JDG). Approve a draft payout list: it is frozen as reviewed and, from the setup's booksFrom, booked: a sp. |  |
 | `calculate_payroll_month` | Germany only. Calculate (or recalculate) the draft payroll of one month. |  |
 | `cancel_payroll_correction` | Germany only. Discard a prepared, not yet approved correction. The approved month stays as it was. |  |
 | `create_payroll_person` | Germany only. Add a managing director or an employee to the payroll. |  |
-| `create_polish_payroll_contract` | Poland only (sp. z o.o.). Add a contract to a person: employment, zlecenie, dzieło or a board member's appointment. Each month's payout starts from its amounts. |  |
-| `create_polish_payroll_person` | Poland only (sp. z o.o.). Add a person to the payroll; their contract follows with create_polish_payroll_contract. |  |
+| `create_polish_payroll_contract` | Poland only (sp. z o.o. or JDG). Add a contract to a person: employment, zlecenie, dzieło or, in a sp. z o.o. only, a board member's appointment. Each month's payout starts from its amounts. |  |
+| `create_polish_payroll_person` | Poland only (sp. z o.o. or JDG). Add a person to the payroll; their contract follows with create_polish_payroll_contract. |  |
 | `discard_payroll_month` | Germany only. Discard the draft calculation of one month, to change the inputs it locked. |  |
 | `end_wage_element` | Germany only. Set or clear the last month of a company car, benefit in kind, travel allowance or company pension. Only months no approval or filing covers may change. |  |
 | `get_aag_claim` | Germany only. Prepared AAG reimbursement (U1 sick pay, U2 maternity) of an approved month. | reads |
@@ -385,28 +387,28 @@ This page is generated from the server's tool list at each release.
 | `get_payroll_payments` | Germany only. What the approved month still has to pay, and to whom. | reads |
 | `get_payroll_person` | Germany only. One person on the payroll with salary and tax history and social insurance. | reads |
 | `get_payslip` | Germany only. A one-hour download link to the payslip (Gehaltsabrechnung) PDF of one month. | reads |
-| `get_polish_annual_payroll_file` | Poland only (sp. z o.o.). A one-hour link to a year's PIT-11, PIT-4R or PIT-8AR as e-Deklaracje XML, from the approved lists paid in that year. | reads |
-| `get_polish_payroll_month` | Poland only (sp. z o.o.). One work month's payout list: what each person is paid and what it costs. | reads |
-| `get_polish_payroll_payments` | Poland only (sp. z o.o.). The transfers of a payment month, from the approved lists paid in it. | reads |
-| `get_polish_payroll_settlements` | Poland only (sp. z o.o.). What the posted lists left on 230 (wages), 221 (ZUS) and 249 (PPK) per month, and what the bank paid of it. Only lists from the setup's `booksFrom` are posted. | reads |
-| `get_polish_payroll_setup` | Poland only (sp. z o.o.). The payer's payroll settings: start here. | reads |
-| `get_polish_payroll_year` | Poland only (sp. z o.o.). A tax year as PIT-11, PIT-4R and PIT-8AR report it, from the approved lists paid in it: per person the revenue, costs, contributions, income and advances by source (employmen… | reads |
-| `get_polish_payslip` | Poland only (sp. z o.o.). A one-hour link to a payout's payslip PDF (pasek), or the rachunek of a zlecenie or dzieło, for a work month. Present `downloadUrl`; the PDF holds the person's personal data. | reads |
-| `get_polish_rud_file` | Poland only (sp. z o.o.). A one-hour link to the import file of ZUS's RUD wizard for umowy o dzieło (list_polish_rud_contracts). | reads |
-| `get_polish_zus_file` | Poland only (sp. z o.o.). A one-hour link to the KEDU file of a payment month: the DRA with an RCA (and RSA for sick leave and absences) for everyone paid in it, for Płatnik or ePłatnik. | reads |
-| `get_polish_zus_file_status` | Poland only (sp. z o.o.). The ZUS files of a payment month the owner marked as sent, and the next one: its number (01 first, 02-39 a correction), whose reports a correction resubmits, or `reason` why… | reads |
-| `get_polish_zus_registration_file` | Poland only (sp. z o.o.). A one-hour link to the KEDU file registering a person for a contract (ZUA for full insurance, ZZA for health only, both chosen from the contract) or, with deregister, ending… | reads |
+| `get_polish_annual_payroll_file` | Poland only (sp. z o.o. or JDG). A one-hour link to a year's PIT-11, PIT-4R or PIT-8AR as e-Deklaracje XML, from the approved lists paid in that year. | reads |
+| `get_polish_payroll_month` | Poland only (sp. z o.o. or JDG). One work month's payout list: what each person is paid and what it costs. | reads |
+| `get_polish_payroll_payments` | Poland only (sp. z o.o. or JDG). The transfers of a payment month, from the approved lists paid in it. | reads |
+| `get_polish_payroll_settlements` | Poland only, for a sp. z o.o.: what the posted lists left on the ledger accounts 230 (wages), 221 (ZUS) and 249 (PPK) per month, and what the bank paid of it. | reads |
+| `get_polish_payroll_setup` | Poland only (sp. z o.o. or JDG). The payer's payroll settings: start here. | reads |
+| `get_polish_payroll_year` | Poland only (sp. z o.o. or JDG). A tax year as PIT-11, PIT-4R and PIT-8AR report it, from the approved lists paid in it: per person the revenue, costs, contributions, income and advances by source (em… | reads |
+| `get_polish_payslip` | Poland only (sp. z o.o. or JDG). A one-hour link to a payout's payslip PDF (pasek), or the rachunek of a zlecenie or dzieło, for a work month. | reads |
+| `get_polish_rud_file` | Poland only (sp. z o.o. or JDG). A one-hour link to the import file of ZUS's RUD wizard for umowy o dzieło (list_polish_rud_contracts). | reads |
+| `get_polish_zus_file` | Poland only (sp. z o.o. or JDG). A one-hour link to the KEDU file of a payment month: the DRA with an RCA (and RSA for sick leave and absences) for everyone paid in it, for Płatnik or ePłatnik. | reads |
+| `get_polish_zus_file_status` | Poland only (sp. z o.o. or JDG). The ZUS files of a payment month the owner marked as sent, and the next one: its number (01 first, 02-39 a correction), whose reports a correction resubmits, or `reaso… | reads |
+| `get_polish_zus_registration_file` | Poland only (sp. z o.o. or JDG). A one-hour link to the KEDU file registering a person for a contract (ZUA for full insurance, ZZA for health only, both chosen from the contract) or, with deregister,… | reads |
 | `get_social_insurance_contributions` | Germany only. Social insurance contributions of one month, per person and per collecting body. | reads |
 | `get_wage_tax_return` | Germany only. One Lohnsteuer-Anmeldung with its per-person lines. | reads |
 | `list_payroll_people` | Germany only. List the managing directors and employees on the payroll. | reads |
-| `list_polish_payroll_months` | Poland only (sp. z o.o.). The payout lists: each work month's `period`, `paidOn`, `status` (draft or approved) and `approvedAt`. Lists are approved in the order they are paid within a year. | reads |
-| `list_polish_payroll_people` | Poland only (sp. z o.o.). The people on the payroll, each with their contracts. | reads |
-| `list_polish_rud_contracts` | Poland only (sp. z o.o.). Each umowa o dzieło to report to ZUS on RUD within 7 days of signing, the unreported first: `due`, `reportedOn`, `overdue`. | reads |
-| `list_polish_zus_registrations` | Poland only (sp. z o.o.). The ZUS registrations (ZUA, ZZA) and deregistrations (ZWUA) of Norman's time not marked done, each due within 7 days, the earliest first, with `overdue`. | reads |
+| `list_polish_payroll_months` | Poland only (sp. z o.o. or JDG). The payout lists: each work month's `period`, `paidOn`, `status` (draft or approved) and `approvedAt`. Lists are approved in the order they are paid within a year. | reads |
+| `list_polish_payroll_people` | Poland only (sp. z o.o. or JDG). The people on the payroll, each with their contracts. | reads |
+| `list_polish_rud_contracts` | Poland only (sp. z o.o. or JDG). Each umowa o dzieło to report to ZUS on RUD within 7 days of signing, the unreported first: `due`, `reportedOn`, `overdue`. | reads |
+| `list_polish_zus_registrations` | Poland only (sp. z o.o. or JDG). The ZUS registrations (ZUA, ZZA) and deregistrations (ZWUA) of Norman's time not marked done, each due within 7 days, the earliest first, with `overdue`. | reads |
 | `list_wage_tax_returns` | Germany only. List the Lohnsteuer-Anmeldungen (wage tax returns) with their status. | reads |
-| `mark_polish_zus_file_sent` | Poland only (sp. z o.o.). Record that the owner sent the payment month's ZUS file themselves. Norman keeps what it reported, so the next file of that month is a correction of what changed. |  |
+| `mark_polish_zus_file_sent` | Poland only (sp. z o.o. or JDG). Record that the owner sent the payment month's ZUS file themselves. Norman keeps what it reported, so the next file of that month is a correction of what changed. |  |
 | `mark_wage_tax_return_filed` | Germany only. Record that this Lohnsteuer-Anmeldung was filed outside Norman, e.g. in Mein ELSTER. |  |
-| `open_polish_payroll_month` | Poland only (sp. z o.o.). Open (calculate) a work month's payout list as a draft, or change a draft's payday. |  |
+| `open_polish_payroll_month` | Poland only (sp. z o.o. or JDG). Open (calculate) a work month's payout list as a draft, or change a draft's payday. |  |
 | `prepare_payroll_correction` | Germany only. Prepare a correction of an approved month's gross salaries, as a draft. |  |
 | `prepare_wage_tax_return` | Germany only. Compute (or recompute) the draft Lohnsteuer-Anmeldung of a filing period. |  |
 | `preview_wage_tax_return` | Germany only. Send the Lohnsteuer-Anmeldung to ELSTER as a test transmission; nothing is filed. |  |
@@ -420,18 +422,18 @@ This page is generated from the server's tool list at each release.
 | `record_wage_element` | Germany only. Record a recurring part of the pay beside the salary: company car, benefit in kind, travel allowance or company pension. |  |
 | `record_work_schedule` | Germany only. Record the agreed weekly working hours of a person from a date. |  |
 | `remove_payroll_entry` | Germany only. Remove a one-off payment, a month's own wage or a wage element recorded by mistake. |  |
-| `remove_polish_payout` | Poland only (sp. z o.o.). Take a payout off a draft month (nothing is paid on that contract this month). An approved list is changed only by reopening it. |  |
-| `reopen_polish_payroll_month` | Poland only (sp. z o.o.). Turn an approved list back into a draft to correct it, with the reason kept in its history. Only the list paid last in its year can be reopened (`reopenable`). |  |
+| `remove_polish_payout` | Poland only (sp. z o.o. or JDG). Take a payout off a draft month (nothing is paid on that contract this month). An approved list is changed only by reopening it. |  |
+| `reopen_polish_payroll_month` | Poland only (sp. z o.o. or JDG). Turn an approved list back into a draft to correct it, with the reason kept in its history. Only the list paid last in its year can be reopened (`reopenable`). |  |
 | `save_contribution_plan` | Germany only. Save the Beitragsnachweis estimate of a month as shown by get_contribution_plan. |  |
 | `set_employment_end` | Germany only. Record the last day of a person's employment, or remove it. |  |
 | `set_employment_start` | Germany only. Correct the first day of a person's employment. |  |
-| `set_polish_year_opening` | Poland only (sp. z o.o.). What a person's year held with this payer before Norman, for a switch mid-year: the counters the calculation continues from. |  |
+| `set_polish_year_opening` | Poland only (sp. z o.o. or JDG). What a person's year held with this payer before Norman, for a switch mid-year: the counters the calculation continues from. |  |
 | `submit_wage_tax_return` | Germany only. File the Lohnsteuer-Anmeldung with the tax office through ELSTER. Binding. |  |
 | `update_employer_payroll_setup` | Germany only. Update the employer data payroll needs; omitted fields keep their value. |  |
-| `update_polish_payout` | Poland only (sp. z o.o.). Record what a draft month changed for one payout; omitted fields keep their value, a list given replaces the recorded one. |  |
-| `update_polish_payroll_contract` | Poland only (sp. z o.o.). Change a contract from now on; omitted fields keep their value. |  |
-| `update_polish_payroll_person` | Poland only (sp. z o.o.). Change a person's data; omitted fields keep their value. An approved list keeps what it was approved with. The bank account is changed in the Norman app. |  |
-| `update_polish_payroll_setup` | Poland only (sp. z o.o.). Change the payer's payroll settings; omitted ones keep their value. |  |
+| `update_polish_payout` | Poland only (sp. z o.o. or JDG). Record what a draft month changed for one payout; omitted fields keep their value, a list given replaces the recorded one. |  |
+| `update_polish_payroll_contract` | Poland only (sp. z o.o. or JDG). Change a contract from now on; omitted fields keep their value. |  |
+| `update_polish_payroll_person` | Poland only (sp. z o.o. or JDG). Change a person's data; omitted fields keep their value. An approved list keeps what it was approved with. The bank account is changed in the Norman app. |  |
+| `update_polish_payroll_setup` | Poland only (sp. z o.o. or JDG). Change the payer's payroll settings; omitted ones keep their value. |  |
 
 ## Workflows
 
@@ -500,6 +502,13 @@ This page is generated from the server's tool list at each release.
 | `calculate_austrian_svs_contributions` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian SVS contributions: current bill, back payment and set-aside. | reads |
 | `calculate_austrian_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian tax and contribution deadlines of the year. A financial year equal to the calendar year. | reads |
 | `calculate_austrian_travel_allowance` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Austrian per diem and Kilometergeld for one trip. | reads |
+| `calculate_czech_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech tax depreciation (odpisy): straight-line and accelerated. | reads |
+| `calculate_czech_dividend_or_director_pay` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech s.r.o.: dividend or director pay. You are the only shareholder and director of the s.r.o. | reads |
+| `calculate_czech_flat_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech flat tax (paušální daň) compared with flat-rate expenses. | reads |
+| `calculate_czech_self_employed_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech self-employed (OSVČ) income tax, social and health insurance. | reads |
+| `calculate_czech_sro_or_trade_licence` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech s.r.o. compared with a trade licence: tax, insurance and what is left. | reads |
+| `calculate_czech_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech tax and insurance deadlines of the year. You run your business for the whole calendar year, and an s.r.o. | reads |
+| `calculate_czech_vat_registration` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech VAT registration check: limits, start date and application deadline. | reads |
 | `calculate_german_company_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German GmbH or UG corporate taxes. Company-level Körperschaftsteuer, Soli and Gewerbesteuer on profit. | reads |
 | `calculate_german_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German straight-line AfA, GWG or pool. One independently usable movable business asset, 2026 acquisition. | reads |
 | `calculate_german_income_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German income tax on taxable income (zvE). Annual taxable income after deductions, not turnover or gross salary. | reads |
