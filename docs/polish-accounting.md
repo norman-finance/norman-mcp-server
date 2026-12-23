@@ -244,7 +244,9 @@ The `*_polish_payroll_*` tools run the lista płac of a sp. z o.o. or a JDG with
 A JDG's approved lists are entered in its KPiR instead of a ledger, so
 `get_polish_payroll_settlements` is for a sp. z o.o. only. A JDG has no board contract. Its
 contributions and ZUS file are due by the 20th instead of the 15th, and the file also carries
-the owner's own contributions.
+the owner's own contributions. The ZUS transfer in `get_polish_payroll_payments` does not: it is
+the staff's part only, and the owner's own amount is on the month's `ZUS_DRA` report
+(`list_tax_reports`).
 
 Files come as one-hour links. ZUS has no API: the owner imports the KEDU file in Płatnik or
 ePłatnik, the RUD file in PUE ZUS and the PIT XML in e-Deklaracje, and sends them there.

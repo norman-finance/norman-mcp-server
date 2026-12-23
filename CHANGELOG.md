@@ -5,6 +5,42 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `delete_invoice_draft` also deletes an issued credit note or cancellation invoice made by mistake. It asks first, and
+  says what happens to the invoice: it counts in full or is in force again, and the deleted number is free. The new
+  `version` ties the yes to the document that was shown: one changed or issued since is asked about again. A Polish
+  company is told at once that its corrections stay. The API refuses, with the reason, when a payment is linked or the
+  period is filed or closed. Issued invoices stay. Needs the API's deletion of corrections.
+- Dutch bv: `list_tax_reports` takes the type `VPB` (aangifte vennootschapsbelasting, the corporate income tax return),
+  `get_tax_report` has its lines by the places of the form, the new `set_vpb_answers` stores what the books cannot say
+  (losses of earlier years, donations, dividend tax and others), and `get_dutch_return_overview` gives its overview PDF.
+  The ledger statements and the annual close tools serve a bv on the NL_BV chart: the workbook has the balans and the
+  winst-en-verliesrekening of the Besluit modellen jaarrekening and posts the depreciation, what customers owe at the
+  year's end and the tax. The new `get_kvk_publication_lines` gives the lines the owner types into KVK's own form, Zelf
+  Deponeren Jaarrekening. Norman files neither the return nor the accounts. Needs the API's Dutch annual close.
+- Dutch companies: the new `get_dutch_audit_file` gives a one-hour link to the bookings of a period as an XML Auditfile
+  Financieel (XAF) 4.0, for a bookkeeper or an audit. It needs a paid plan and the API's Dutch audit file.
+
+- Dutch companies: `list_tax_reports` takes the types `BTW` (btw-aangifte), `ICP` (opgaaf ICP) and `IB` (the business
+  figures of an eenmanszaak's or a partner's income tax return), and `get_tax_report` has their boxes and lines. Norman
+  files none of them: the owner copies the figures into Mijn Belastingdienst, then `mark_tax_report_filed_elsewhere`
+  records it. The new `set_ib_answers` stores the owner's answers for the IB (the hours test and others), and
+  `get_dutch_return_overview` gives a one-hour link to an overview PDF, which is no filing. Needs the API's Dutch
+  returns.
+- `get_kleinunternehmer_limit` serves a Dutch company under the KOR (20,000 € a calendar year, no tolerance), and
+  `get_income_estimate` a Dutch eenmanszaak (income tax and Zvw contribution). `get_income_estimate` refuses another
+  company with the code `austrian_czech_or_dutch_company_required`; it was `austrian_or_czech_company_required`.
+- The tax number of a Dutch sole trader contains the owner's BSN. No tool returns it, and `update_company_details` does
+  not take it. The btw-id stays.
+
+- `match_incorporation_notaries` and `record_notary_contact` no longer say that they tell Norman's incorporation team:
+  the API stops sending those two internal mails. Only the texts change.
+
+- Nine calculators for the Netherlands: `calculate_dutch_self_employed_net_income`,
+  `calculate_dutch_legal_form_comparison`, `calculate_dutch_hourly_rate`, `calculate_dutch_hours_test`,
+  `calculate_dutch_vat`, `calculate_dutch_director_pay`, `calculate_dutch_tax_calendar`, `calculate_dutch_depreciation`
+  and `calculate_dutch_kor_check`. They serve 2026; the calendar and the KOR check also 2027. Estimates on the figures
+  given, not a filing.
+
 - Czech sole traders: the two yearly insurance statements (přehled o příjmech a výdajích) for 2026. `list_tax_reports`
   takes the types `PREHLED_CSSZ` (the social insurance) and `PREHLED_ZP` (the health insurer), and `get_tax_report`
   has their lines, the payments on account 491100 and what is still missing. The new
@@ -17,6 +53,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   named the sp. z o.o. alone. They now also say what differs for a JDG: the KPiR instead of the ledger, no board
   contract, the ZUS file by the 20th with the owner's own contributions. The skill `tax-report` says that a JDG's JPK_V7
   can be sent from the chat, and that a JDG's annual PIT and a company's CIT-8 are sent in the Norman app.
+- `get_polish_payroll_payments` says that a JDG's ZUS transfer is the staff's part only. The owner's own contributions
+  are on the month's `ZUS_DRA` report.
 
 - The server tells Norman which AI app a connection belongs to (Claude, ChatGPT and others), with the sign-in and with
   each token refresh. It is the app's name only, and nothing depends on it: an API without the field ignores it.

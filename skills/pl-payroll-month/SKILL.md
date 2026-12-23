@@ -1,7 +1,7 @@
 ---
 name: pl-payroll-month
 description: Run the monthly payroll (lista płac) of a Polish sp. z o.o. or JDG with Norman - people and contracts (umowa o pracę, zlecenie, dzieło, powołanie), the month's payout list, approval, payslips, payments, the ZUS KEDU file (DRA, RCA, RSA), ZUS registrations, RUD and the yearly PIT-11, PIT-4R and PIT-8AR. Use when a Polish company or its biuro rachunkowe asks about wynagrodzenia, lista płac, pasek, ZUS DRA, ZUA, RUD, PIT-11 or PIT-4R. Poland only; German payroll is run-payroll-month.
-version: 1.0.1
+version: 1.0.2
 disable-model-invocation: true
 argument-hint: "[work month, e.g. 2026-12]"
 metadata:
@@ -27,7 +27,7 @@ Norman prepares, never files: ZUS has no API, so the owner sends the KEDU file i
 
 4. **Approve**: Only after the user saw the numbers and said to approve, call `approve_polish_payroll_month` with the `fingerprint` of the version they saw and confirmed=true. Lists are approved in payment order within a year. From `booksFrom` the list is booked: a sp. z o.o.'s in the ledger (404/405 against 230, 221, 220; PPK on 249), a JDG's in the KPiR. A mistake found later: `reopen_polish_payroll_month` with the reason (only the list paid last in its year), fix it, approve again.
 
-5. **Documents and payments**: `get_polish_payslip` per payout (a one-hour link). `get_polish_payroll_payments` for the PAYMENT month lists net pay, ZUS to the NRS and the PIT advance to the tax mikrorachunek with their due days; the owner pays at the bank. For a sp. z o.o. `get_polish_payroll_settlements` shows what the bank has paid of 230, 221 and 249. A JDG has no such accounts: do not read its empty or zero answer as paid.
+5. **Documents and payments**: `get_polish_payslip` per payout (a one-hour link). `get_polish_payroll_payments` for the PAYMENT month lists net pay, ZUS to the NRS and the PIT advance to the tax mikrorachunek with their due days; the owner pays at the bank. For a JDG that ZUS amount is the staff's part only: the owner's own contributions, due the same day to the same NRS, are on the month's `ZUS_DRA` report in `list_tax_reports`. Name both, so the owner does not pay too little. For a sp. z o.o. `get_polish_payroll_settlements` shows what the bank has paid of 230, 221 and 249. A JDG has no such accounts: do not read its empty or zero answer as paid.
 
 6. **ZUS**: `get_polish_zus_file` for the PAYMENT month (pay for November paid in December is in December's file), due with the contributions in the next month, by the 15th for a sp. z o.o. and by the 20th for a JDG. A JDG's file is its one DRA of the month, the owner's own contributions included, so the owner sends no second one. After the owner sent it in Płatnik or ePłatnik, `mark_polish_zus_file_sent` on their word; the next file of that month is then a correction (`get_polish_zus_file_status`). New or ended contracts: `list_polish_zus_registrations`, `get_polish_zus_registration_file` (ZUA, ZZA, ZWUA, 7 days), then record the day with `update_polish_payroll_contract`. Each dzieło: `list_polish_rud_contracts`, `get_polish_rud_file` (7 days from signing), then `rud_reported_on`.
 

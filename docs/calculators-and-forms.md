@@ -1,6 +1,6 @@
 # Norman Tax Calculators
 
-Use `https://norman.finance/api/calculators/mcp` as a remote Streamable HTTP server. No login, API key or Norman account is needed. The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/finance.norman%2Ftax-calculators/versions/latest) and [live input schemas](https://norman.finance/api/calculators) cover Germany, Poland, Austria and Czechia.
+Use `https://norman.finance/api/calculators/mcp` as a remote Streamable HTTP server. No login, API key or Norman account is needed. The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/finance.norman%2Ftax-calculators/versions/latest) and [live input schemas](https://norman.finance/api/calculators) cover Germany, Poland, Austria, Czechia and the Netherlands.
 
 Try “Split 123 PLN gross at 23% Polish VAT for 2026.” The `norman_pl_vat` tool takes `{"country":"PL","year":2026,"amount":123,"from":"gross","percent":23}` and returns 100 PLN net and 23 PLN VAT. Review the [Polish VAT calculator](https://norman.finance/pl/narzedzia/kalkulator-vat) or [import the n8n examples](n8n/README.md).
 
@@ -12,7 +12,7 @@ The default MCP initialization instructions describe when to calculate a hypothe
 
 ## Calculator contract
 
-Each of the 27 PL/DE/AT/CZ calculators is its own tool, such as `calculate_polish_vat`, `calculate_german_income_tax` or `calculate_austrian_svs_contributions`. A tool's input schema is that calculator's schema without `country`, which the tool adds itself. It validates the inputs and calls the existing public engine at `https://norman.finance/api/calculators`.
+Each of the 36 PL/DE/AT/CZ/NL calculators is its own tool, such as `calculate_polish_vat`, `calculate_german_income_tax` or `calculate_austrian_svs_contributions`. A tool's input schema is that calculator's schema without `country`, which the tool adds itself. It validates the inputs and calls the existing public engine at `https://norman.finance/api/calculators`.
 
 The server ships a copy of the website catalog in `norman_mcp/tools/calculator_catalog.json`, so the tool list does not depend on the website being up. When the website's calculators change, for example with a new tax year, run `python scripts/refresh_calculator_catalog.py`; `--check` only compares.
 

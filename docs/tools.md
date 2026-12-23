@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 531 tools. Your AI client
+The hosted Norman MCP server offers 545 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -86,7 +86,7 @@ This page is generated from the server's tool list at each release.
 | `create_delivery_note` | Make a delivery note (Lieferschein) from an issued invoice or an approved quote. |  |
 | `create_invoice` | Create a new invoice. Ask for additional information if needed, for example: - If the client is not found, ask for the client details and create a new client if necessary. |  |
 | `create_recurring_invoice` | Set up a recurring invoice: a template and a rule. Norman makes nothing in advance. On each run date it makes one ordinary invoice from the template, with the next number of the company's normal seque… |  |
-| `delete_invoice_draft` | Delete a draft of an invoice, quote, credit note or delivery note. This cannot be undone. |  |
+| `delete_invoice_draft` | Delete a draft of an invoice, quote, credit note or delivery note, or an issued credit note or cancellation invoice made by mistake. This cannot be undone. |  |
 | `duplicate_invoice` | Copy an invoice or a quote into a new draft of the same kind. |  |
 | `end_recurring_invoice` | End a recurring invoice for good, including ongoing contract billing. Invoices it already made stay as they are. |  |
 | `get_einvoice_xml` | Get the e-invoice XML for a specific invoice. | reads |
@@ -245,8 +245,8 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `analyze_accounting_cutover_documents` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Analyze migration files without writing anything to the Ledger. | reads |
 | `apply_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Write previewed opening/cutover data only after explicit confirmation. |  |
-| `create_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Create a Draft annual-close workspace; this does not lock or submit the year. |  |
-| `create_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Post a closing adjustment to a Draft annual close; locked years remain server-protected. |  |
+| `create_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. Create a Draft annual-close workspace; this does not lock or submit the year. |  |
+| `create_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. Post a closing adjustment to a Draft annual close; locked years remain server-protected. |  |
 | `create_asset` | Create an active asset, optionally linked to a Norman Transaction or split item. |  |
 | `create_chart_of_accounts_account` | Create a custom Ledger account; a liability or a financial asset takes Transactions once switched on. |  |
 | `create_cost_center` | Create a cost center (Kostenstelle; MPK in a Polish journal). Call list_cost_centers first: reuse one that exists rather than creating a near-duplicate. |  |
@@ -254,28 +254,30 @@ This page is generated from the server's tool list at each release.
 | `deactivate_chart_of_accounts_account` | Soft-delete an account. Existing postings remain in the immutable Ledger. |  |
 | `delete_asset` | Delete an asset only after explicit confirmation; audit/reversal rules remain server-side. |  |
 | `get_accounting_setup` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Get opening/cutover status for a fiscal year without changing the books. | reads |
-| `get_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Get one annual-close workspace and its Draft/locked/submitted status. | reads |
-| `get_annual_close_workbook` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Review the trial balance, balance sheet, profit and loss (for a German company also the BVV) and blocking validations… | reads |
+| `get_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. Get one annual-close workspace and its Draft/locked/submitted status. | reads |
+| `get_annual_close_workbook` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. | reads |
 | `get_asset` | Get an asset including source transaction, useful life and annual depreciation. | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and the Kasse account. | reads |
+| `get_dutch_audit_file` | Netherlands only. The company's bookings of a period as an XML Auditfile Financieel (XAF) 4.0: the file bookkeepers' programs in the Netherlands import and the Belastingdienst asks for in an audit. |  |
 | `get_ebilanz_positions` | Germany only. List the E-Bilanz positions an account of this type may be assigned (GmbH/UG, SKR03/04). | reads |
-| `get_ledger_account` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return a Kontenblatt with postings and a running balance for one account. | reads |
-| `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get the balance sheet: a German company's with the mappings of Annual Close and E-Bilanz, an Austrian c… | reads |
-| `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Get GuV/P&L calculated exclusively from materialized Ledger postings (an Austrian company's in the UGB… | reads |
+| `get_kvk_publication_lines` | Netherlands only. What a bv publishes of its annual accounts (jaarrekening) at KVK: the lines of the balance sheet by the names of KVK's own online form, Zelf Deponeren Jaarrekening, in whole euros. | reads |
+| `get_ledger_account` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). Return a Kontenblatt with postings and a running balance for one account. | reads |
+| `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). | reads |
+| `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
-| `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. List fiscal-year close workspaces and their current status. | reads |
+| `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. List fiscal-year close workspaces and their current status. | reads |
 | `list_assets` | List the fixed-asset register: cost, account, useful life, takeover value and book value of each asset. | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or hidden. | reads |
 | `list_chart_of_accounts_templates` | List account frameworks available for the selected company and country. | reads |
 | `list_cost_centers` | List the company's cost centers (Kostenstellen; MPK in a Polish journal): publicId, code, name, isActive. | reads |
-| `list_ledger_account_balances` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return the SuSa: debit, credit and saldo for every used account. | reads |
-| `list_ledger_journal` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Read the chronological double-entry audit trail with source and tax-treatment filters. | reads |
-| `list_ledger_open_items` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET). Return the derived debtor/creditor open-item list and ageing. | reads |
+| `list_ledger_account_balances` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). Return the SuSa: debit, credit and saldo for every used account. | reads |
+| `list_ledger_journal` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). | reads |
+| `list_ledger_open_items` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_UCET, Netherlands: NL_BV). Return the derived debtor/creditor open-item list and ageing. | reads |
 | `prepare_accounting_cutover_accounts` | Germany only. Create or map the source accounts a cutover preview listed for review. |  |
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). Preview findings and reconciliation without changing the books. | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or edited. |  |
 | `switch_account_framework` | Germany only. Switch SKR framework with the same explicit confirmation used by the Norman UI. |  |
-| `update_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, and a Czech s.r.o. on the CZ_UCET. Set the tax treatment of a closing adjustment posted to a Draft annual close. |  |
+| `update_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. on the CZ_UCET, and a Dutch bv on the NL_BV. Set the tax treatment of a closing adjustment posted to a Draft annual close. |  |
 | `update_asset` | Edit an asset through the audited Asset service. |  |
 | `update_chart_of_accounts_account` | Edit a custom account, hide/unhide a built-in account, or switch a liability or a financial asset on for Transactions. |  |
 | `update_cost_center` | Rename, recode, archive or restore a cost center. |  |
@@ -300,12 +302,13 @@ This page is generated from the server's tool list at each release.
 | `explain_tax_report` | Polish companies only: what a Polish tax report's figure is made of. Use it to answer "why this amount" or "where does it come from"; a German company's report is refused (read it with get_tax_report)… | reads |
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
+| `get_dutch_return_overview` | Netherlands only. A one-hour link to an overview PDF of a Dutch return's figures: the BTW (btw-aangifte), the ICP (opgaaf intracommunautaire prestaties), the IB (the business figures of the aangifte i… |  |
 | `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… |  |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
 | `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… |  |
-| `get_income_estimate` | Austria and Czechia. Sole traders in Austria and Czechia: this year's income tax and social contributions, worked out from the books so far, as the app shows them. | reads |
+| `get_income_estimate` | Austria, Czechia and the Netherlands. Sole traders in Austria, Czechia and the Netherlands: this year's income tax and social contributions, worked out from the books so far, as the app shows them. | reads |
 | `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insurance statement (přehled o příjmech a výdajích), for 2026. |  |
-| `get_kleinunternehmer_limit` | Germany, Austria and Czechia. Small-business limits: where a German or Austrian Kleinunternehmer or a Czech neplátce DPH stands against them in a year. | reads |
+| `get_kleinunternehmer_limit` | Germany, Austria, Czechia and the Netherlands. Small-business limits: where a German or Austrian Kleinunternehmer, a Czech neplátce DPH or a Dutch company under the KOR stands against them in a year. | reads |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain words: what the letter is, the reference numbers, the amounts (to pay, refund, assessed, interest, late fees), the… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. Germany only: a Polish company's urząd skarbowy is not in this directory. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -323,8 +326,10 @@ This page is generated from the server's tool list at each release.
 | `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (přiznání k dani z příjmů fyzických osob). |  |
 | `set_dppo_answers` | Czechia only. Companies (s.r.o.): store what the books cannot say about the year's DPPO (přiznání k dani z příjmů právnických osob). |  |
 | `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
+| `set_ib_answers` | Netherlands only. Sole traders (eenmanszaak) and partnerships: store what the books cannot say about the year's IB, the business figures of the aangifte inkomstenbelasting. |  |
 | `set_insurance_statement_answers` | Czechia only. Czech sole traders (OSVČ): store what the books cannot say about the year's two insurance statements, the přehled for the ČSSZ (PREHLED_CSSZ) and the one for the health insurer (PREHLED_… |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
+| `set_vpb_answers` | Netherlands only. Companies (bv): store what the books cannot say about the year's VPB, the corporate income tax return (aangifte vennootschapsbelasting). |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address (Germany only). | reads |
 | `update_tax_setting` | Update a tax setting for the selected company. Read its country and supported settings first. Review the report through its country-specific tools before any submission. |  |
@@ -509,6 +514,15 @@ This page is generated from the server's tool list at each release.
 | `calculate_czech_sro_or_trade_licence` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech s.r.o. compared with a trade licence: tax, insurance and what is left. | reads |
 | `calculate_czech_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech tax and insurance deadlines of the year. You run your business for the whole calendar year, and an s.r.o. | reads |
 | `calculate_czech_vat_registration` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Czech VAT registration check: limits, start date and application deadline. | reads |
+| `calculate_dutch_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch depreciation (afschrijving) of a business asset or goodwill, year by year. | reads |
+| `calculate_dutch_director_pay` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch director-shareholder (dga) pay: salary, dividend and net in hand. | reads |
+| `calculate_dutch_hourly_rate` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch self-employed (zzp) hourly rate from a target net income. | reads |
+| `calculate_dutch_hours_test` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch hours test (urencriterium) check and what it is worth. | reads |
+| `calculate_dutch_kor_check` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch small-business scheme (KOR): turnover against the € 20,000 limit. | reads |
+| `calculate_dutch_legal_form_comparison` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch sole proprietorship (eenmanszaak) compared with a bv: tax and what is left. | reads |
+| `calculate_dutch_self_employed_net_income` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch self-employed (zzp) net income: deductions, income tax, Zvw and net. | reads |
+| `calculate_dutch_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch tax deadlines of the year. Your financial year is the calendar year. | reads |
+| `calculate_dutch_vat` | Calculate a what-if estimate with Norman's public calculator; it reads no account. Dutch VAT (btw): net, VAT and gross. The standard rate of 21% and the reduced rate of 9% (art. | reads |
 | `calculate_german_company_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German GmbH or UG corporate taxes. Company-level Körperschaftsteuer, Soli and Gewerbesteuer on profit. | reads |
 | `calculate_german_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German straight-line AfA, GWG or pool. One independently usable movable business asset, 2026 acquisition. | reads |
 | `calculate_german_income_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. German income tax on taxable income (zvE). Annual taxable income after deductions, not turnover or gross salary. | reads |
