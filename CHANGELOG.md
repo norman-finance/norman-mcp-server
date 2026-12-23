@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `record_booking_payment` takes `PRIVATE_CONTRIBUTION`: the owner or a shareholder of a German company paid a business
+  cost with private money. Norman books it on the owner's Privateinlage, for a GmbH or UG on what it owes its
+  shareholders. Before, such a receipt could only be recorded as paid in cash, by card or by bank. `create_transaction`
+  and `update_transaction` name the same payment type.
+
 - `list_assets` gives short rows, so a register of a few hundred assets comes in one answer: cost, account, useful life,
   takeover value, book value, and the depreciation of one `year`. The whole schedule stays in `get_asset`. A page after
   the last one says that the register ended. `create_asset` and `update_asset` round amounts to cents.
