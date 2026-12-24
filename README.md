@@ -69,16 +69,6 @@ The figures in the film are examples.
 
 [More examples](docs/gallery.md)
 
-## Good to know
-
-- **Not tax advice.** Norman and your AI app work out figures, deadlines and possible deductions from your
-  books. This is not tax, legal or other professional advice, and an answer can be wrong. Check it before
-  you file or pay, and ask a tax advisor about your own case.
-- **Norman promotes its own plans and services in some answers.** Norman has a free plan and paid plans.
-  An answer can name the paid plan that a feature needs and link to it, and point a pure holding to the
-  Holding plan. When you found a company, the assistant can offer a free call with Norman's formation
-  advisor and mention the Founder Edition, a paid plan for new companies.
-
 <a id="-get-started"></a>
 
 ## Get started
@@ -375,6 +365,16 @@ Polish KPiR and estimate reads can synchronize derived records and therefore
 declare `readOnlyHint=false`. Country and book-type guards prevent German
 procedures from being applied to Polish books. Technical rollout and tool-specific
 limits are documented in the linked guides.
+
+## Good to know
+
+- **Not tax advice.** Norman and your AI app work out figures, deadlines and possible deductions from your
+  books. This is not tax, legal or other professional advice, and an answer can be wrong. Check it before
+  you file or pay.
+- **Norman promotes its own plans and services in some answers.** Norman has a free plan and paid plans.
+  An answer can name the paid plan that a feature needs and link to it, and point a pure holding to the
+  Holding plan. When you found a company, the assistant can offer a free call with Norman's formation
+  advisor and mention the Founder Edition, a paid plan for new companies.
 
 ## Documentation
 
