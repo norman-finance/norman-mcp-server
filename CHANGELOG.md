@@ -9,6 +9,12 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   and training deductions with what earlier years left of them (`research_costs`, `research_costs_before`,
   `research_group`, `training_claim`, `claims`) and the tax credits (`disabled_staff`, `severely_disabled_staff`,
   `stopped_executions`). The lines of `get_tax_report` and the EPO file follow them. Needs the API's DPPO reliefs.
+- Dutch bv: `set_vpb_answers` takes more of the corporate income tax return: whether the participation exemption applies
+  (`participations_exempt`), last year's taxable amount for a loss that goes back a year (`last_year_taxable`), dividend
+  tax carried forward (`dividend_tax_before`), the assets the investment deduction does not count
+  (`assets_without_deduction`), what comes back of it for assets sold (`disinvestment_addition`), the innovation box
+  (`innovation_benefits` or `innovation_flat_rate`), and the two cases Norman works out no return for (`fiscal_unity`,
+  `other_financial_year`). Needs the API's wider Dutch corporate income tax return.
 - Connecting an AI app now asks "View only" or "View and edit" on Norman's consent page. The choice reaches the token the
   app holds (`scope`) and stays with it on every refresh. On a view-only connection a tool that changes something answers
   that the user has to connect again and choose "View and edit" (code `oauth_write_scope_required`). Cancel on that page
