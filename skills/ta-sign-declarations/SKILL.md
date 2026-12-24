@@ -4,7 +4,7 @@ description: Sign German clients' tax declarations with the advisor's own ELSTER
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0000270D"
+    emoji: "✍"
     homepage: https://norman.finance
     requires:
       mcp:

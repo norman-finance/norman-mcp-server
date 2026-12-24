@@ -5,7 +5,7 @@ version: 1.0.2
 disable-model-invocation: true
 metadata:
   openclaw:
-    emoji: "\U0001F3E6"
+    emoji: "🏦"
     homepage: https://norman.finance
     requires:
       mcp:

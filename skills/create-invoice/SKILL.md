@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "[client name] [amount] [description]"
 metadata:
   openclaw:
-    emoji: "\U0001F9FE"
+    emoji: "🧾"
     homepage: https://norman.finance
     requires:
       mcp:
@@ -15,7 +15,7 @@ metadata:
 
 Help the user create and send an invoice step by step:
 
-1. **Identify the client**: If a client name is provided in `$ARGUMENTS`, call `list_clients` and find the matching client. If ambiguous, ask the user to clarify. If no client exists, offer to create one with `create_client`.
+1. **Identify the client**: If the user named a client, call `list_clients` and find the matching client. If ambiguous, ask the user to clarify. If no client exists, offer to create one with `create_client`.
 
 2. **Gather invoice details**: Collect the following information (ask for anything not provided):
    - Line items: description, quantity, unit price, VAT rate (DE: default 19%, 0% for a Kleinunternehmer or a company with VAT-exempt sales under § 4 UStG / PL: default 23%). A German sale whose VAT the German customer owes under § 13b UStG, such as construction work for another builder: 0% and `vat_exemption_basis` `ustg_13b`, only when the user says it is one

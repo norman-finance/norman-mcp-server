@@ -5,15 +5,15 @@
     "email": "support@norman.finance"
   },
   "metadata": {
-    "description": "Find missing receipts, review invoices and check bookkeeping in Norman. Includes German VAT and DATEV checks and Polish KSeF and JPK review.",
-    "version": "1.0.0"
+    "description": "Accounting, invoicing, payroll and taxes in Norman for companies and accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "norman-finance",
       "source": "./",
-      "description": "Review missing receipts, German UStVA and DATEV handoffs, or Polish KPiR, KSeF and JPK registers in Norman. Connect your company with OAuth.",
-      "version": "1.0.0",
+      "description": "Accounting, invoicing, payroll and taxes in Norman for companies and accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
+      "version": "1.1.0",
       "author": {
         "name": "Norman Finance"
       },
@@ -21,25 +21,18 @@
       "repository": "https://github.com/norman-finance/norman-mcp-server",
       "license": "MIT",
       "keywords": [
-        "finance",
-        "ai",
-        "automation",
-        "bookkeeping",
         "accounting",
+        "bookkeeping",
         "invoicing",
-        "taxes",
         "receipts",
-        "documents",
-        "freelancer",
-        "ledger",
-        "mcp",
-        "oauth",
-        "kpir",
-        "jpk",
+        "payroll",
+        "taxes",
+        "germany",
         "poland",
-        "jdg",
-        "sp-z-o-o",
-        "upo"
+        "austria",
+        "czechia",
+        "netherlands",
+        "switzerland"
       ],
       "category": "finance",
       "tags": [

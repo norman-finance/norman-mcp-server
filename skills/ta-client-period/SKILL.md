@@ -4,7 +4,7 @@ description: Show which clients of a tax advisor need work in one month, quarter
 version: 1.4.0
 metadata:
   openclaw:
-    emoji: "\U0001F4C5"
+    emoji: "📅"
     homepage: https://norman.finance
     requires:
       mcp:

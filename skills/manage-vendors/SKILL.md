@@ -4,7 +4,7 @@ description: Manage vendors (suppliers, Lieferanten, Kreditoren) - list, create,
 version: 1.1.0
 metadata:
   openclaw:
-    emoji: "\U0001F3EA"
+    emoji: "🏪"
     homepage: https://norman.finance
     requires:
       mcp:

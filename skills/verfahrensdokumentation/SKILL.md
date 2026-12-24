@@ -4,7 +4,7 @@ description: Help a German company with its GoBD Verfahrensdokumentation (proces
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4DD"
+    emoji: "📝"
     homepage: https://norman.finance
     requires:
       mcp:

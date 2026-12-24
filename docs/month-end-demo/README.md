@@ -2,11 +2,11 @@
 
 Use the German **or** Polish example. Each fictional company has 100 expense payments for November 2026. Every payment requires its own document. Documents are in reverse order. No real company, filing or account is involved.
 
-Download the files below and attach them to a new chat that can read CSV files. Keep them out of your live books. This tests matching and explanation on a fixed dataset. To test Norman's connected tools separately, use an authorized demo company with matching records and check the returned tool history.
+Download the files below and attach them to a new chat that can read files. They are comma-separated text. Keep them out of your live books. This tests matching and explanation on a fixed dataset. To test Norman's connected tools separately, use an authorized demo company with matching records and check the returned tool history.
 
 ## Germany · UStVA
 
-[Payments](DE-payments.csv) · [Documents](DE-documents.csv)
+[Payments](DE-payments.txt) · [Documents](DE-documents.txt)
 
 > Welche Ausgaben im November 2026 haben vor der UStVA noch keinen Beleg? Gleiche Rechnungsnummer, Lieferant, Betrag und Währung ab. Nenne die IDs und die Summe der betroffenen Zahlungen. Trenne fehlende Belege von nachgewiesenen Fehlern in der Voranmeldung. Ändere nichts und übermittle nichts.
 
@@ -14,7 +14,7 @@ Download the files below and attach them to a new chat that can read CSV files. 
 
 ## Poland · JDG, KSeF and JPK
 
-[Payments](PL-payments.csv) · [Documents](PL-documents.csv) · [Simplified register](PL-register.csv)
+[Payments](PL-payments.txt) · [Documents](PL-documents.txt) · [Simplified register](PL-register.txt)
 
 > Sprawdź wydatki JDG za listopad 2026. Połącz płatności i dokumenty według numeru faktury, dostawcy, kwoty i waluty. Podaj identyfikatory oraz sumę płatności bez dokumentu. Osobno wypisz pozycje rejestru JPK do sprawdzenia. Jeżeli nie znasz przyczyny, zaznacz to. Nie zmieniaj danych ani nie wysyłaj deklaracji.
 

@@ -4,7 +4,7 @@ description: Run a Polish accounting office's month across its clients (biuro ra
 version: 1.1.0
 metadata:
   openclaw:
-    emoji: "\U0001F5D3"
+    emoji: "🗓"
     homepage: https://norman.finance
     requires:
       mcp:

@@ -4,7 +4,7 @@ description: Run an accounting office's team - who works there, what each person
 version: 1.1.0
 metadata:
   openclaw:
-    emoji: "\U0001F465"
+    emoji: "👥"
     homepage: https://norman.finance
     requires:
       mcp:

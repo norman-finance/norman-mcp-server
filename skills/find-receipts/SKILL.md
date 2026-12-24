@@ -5,7 +5,7 @@ version: 1.0.6
 argument-hint: "[transaction description or vendor name]"
 metadata:
   openclaw:
-    emoji: "\U0001F4CE"
+    emoji: "📎"
     homepage: https://norman.finance
     requires:
       mcp:

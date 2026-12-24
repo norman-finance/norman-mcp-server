@@ -4,7 +4,7 @@ description: Prepare a DATEV export for a German client company (Germany only). 
 version: 1.7.0
 metadata:
   openclaw:
-    emoji: "\U0001F4E6"
+    emoji: "📦"
     homepage: https://norman.finance
     requires:
       mcp:

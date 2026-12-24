@@ -17,7 +17,7 @@ Help the user set up the bills that come back on a schedule. Norman makes each b
 
 ## 1. The company and what runs already
 - `get_company_details`: the company's country and currency.
-- `list_recurring_bills`: the series the company has, each with supplier, amount and currency, `interval`, `nextDueOn`, `leadDays` and `active`. When `$ARGUMENTS` names a supplier, look for it first: never add the same series twice.
+- `list_recurring_bills`: the series the company has, each with supplier, amount and currency, `interval`, `nextDueOn`, `leadDays` and `active`. When the user names a supplier, look for it first: never add the same series twice.
 - A card payment or a direct debit the supplier collects is no recurring bill: nothing has to be sent. Those are booked from the bank like any expense.
 
 ## 2. Add one

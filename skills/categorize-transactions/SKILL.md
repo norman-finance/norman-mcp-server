@@ -4,7 +4,7 @@ description: Review and categorize uncategorized bank transactions, match them w
 version: 1.3.0
 metadata:
   openclaw:
-    emoji: "\U0001F3F7"
+    emoji: "🏷"
     homepage: https://norman.finance
     requires:
       mcp:

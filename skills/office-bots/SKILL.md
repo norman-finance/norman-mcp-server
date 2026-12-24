@@ -4,7 +4,7 @@ description: Run an accounting office's own bots - its checklist as steps Norman
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F916"
+    emoji: "🤖"
     homepage: https://norman.finance
     requires:
       mcp:

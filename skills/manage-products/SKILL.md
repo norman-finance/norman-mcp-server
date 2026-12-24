@@ -4,7 +4,7 @@ description: Manage the Products & Services catalog - list, create, update, or a
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4E6"
+    emoji: "📦"
     homepage: https://norman.finance
     requires:
       mcp:

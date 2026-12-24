@@ -4,7 +4,7 @@ description: Get a complete financial overview of the business including balance
 version: 1.0.2
 metadata:
   openclaw:
-    emoji: "\U0001F4CA"
+    emoji: "📊"
     homepage: https://norman.finance
     requires:
       mcp:

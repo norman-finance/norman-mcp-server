@@ -4,7 +4,7 @@ description: Keep the company's stock of goods and close the year with a stock c
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4E6"
+    emoji: "📦"
     homepage: https://norman.finance
     requires:
       mcp:

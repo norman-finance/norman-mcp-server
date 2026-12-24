@@ -4,7 +4,7 @@ description: Find the right SKR account code for a bookkeeping category (Germany
 version: 1.0.1
 metadata:
   openclaw:
-    emoji: "\U0001F50D"
+    emoji: "🔍"
     homepage: https://norman.finance
     requires:
       mcp:

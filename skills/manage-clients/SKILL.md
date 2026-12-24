@@ -4,7 +4,7 @@ description: Manage business clients - list, search, create, or update client in
 version: 1.2.0
 metadata:
   openclaw:
-    emoji: "\U0001F465"
+    emoji: "👥"
     homepage: https://norman.finance
     requires:
       mcp:

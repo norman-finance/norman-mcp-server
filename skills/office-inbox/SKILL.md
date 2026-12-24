@@ -4,7 +4,7 @@ description: Work through an accounting office's inbox across all its clients - 
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4E5"
+    emoji: "📥"
     homepage: https://norman.finance
     requires:
       mcp:

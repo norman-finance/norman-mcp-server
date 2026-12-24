@@ -5,7 +5,7 @@ version: 1.0.1
 argument-hint: "[period, e.g. January 2026 or Q1 2026 or 2025]"
 metadata:
   openclaw:
-    emoji: "\U0001F4B8"
+    emoji: "💸"
     homepage: https://norman.finance
     requires:
       mcp:

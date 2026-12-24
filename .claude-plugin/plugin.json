@@ -1,12 +1,26 @@
 {
   "name": "norman-finance",
-  "description": "Find missing receipts, review invoices and check bookkeeping in Norman. Includes German VAT and DATEV checks and Polish KSeF and JPK review.",
-  "version": "1.0.0",
+  "description": "Accounting, invoicing, payroll and taxes in Norman for companies and accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
+  "version": "1.1.0",
   "author": {
     "name": "Norman Finance",
     "url": "https://norman.finance"
   },
   "homepage": "https://norman.finance",
   "repository": "https://github.com/norman-finance/norman-mcp-server",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "invoicing",
+    "receipts",
+    "payroll",
+    "taxes",
+    "germany",
+    "poland",
+    "austria",
+    "czechia",
+    "netherlands",
+    "switzerland"
+  ]
 }

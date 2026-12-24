@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "[trial balance file]"
 metadata:
   openclaw:
-    emoji: "\U0001F4D6"
+    emoji: "📖"
     homepage: https://norman.finance
     requires:
       mcp:

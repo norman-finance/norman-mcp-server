@@ -5,7 +5,7 @@ version: 1.0.2
 argument-hint: "[workflow, e.g. 'close August' or 'VAT return']"
 metadata:
   openclaw:
-    emoji: "\U0001F501"
+    emoji: "🔁"
     homepage: https://norman.finance
     requires:
       mcp:
@@ -15,7 +15,7 @@ metadata:
 Norman runs its workflows on its own servers. You start one, relay the user's answers, and report the result. You do not do the steps yourself.
 
 ## Step 1: Pick the workflow
-- Call `list_workflows`. Match `$ARGUMENTS` or the user's words to a workflow key:
+- Call `list_workflows`. Match the user's words to a workflow key:
   - "close the month" → `month-end-close`
   - "reconcile" → `monthly-reconciliation`
   - "VAT return", the German "UStVA", the Polish "JPK_V7" → `vat-readiness`

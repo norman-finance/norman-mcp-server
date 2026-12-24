@@ -4,7 +4,7 @@ description: Plan an accounting office's week across all its clients - what is d
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4C5"
+    emoji: "📅"
     homepage: https://norman.finance
     requires:
       mcp:

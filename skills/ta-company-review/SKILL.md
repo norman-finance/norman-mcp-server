@@ -4,7 +4,7 @@ description: Full company review for tax advisors. Generates a structured health
 version: 1.1.0
 metadata:
   openclaw:
-    emoji: "\U0001F50D"
+    emoji: "🔍"
     homepage: https://norman.finance
     requires:
       mcp:

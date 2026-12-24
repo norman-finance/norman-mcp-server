@@ -4,7 +4,7 @@ description: Look after an accounting office's relationship with each client - a
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F91D"
+    emoji: "🤝"
     homepage: https://norman.finance
     requires:
       mcp:

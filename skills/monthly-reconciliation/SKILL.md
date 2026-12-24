@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "[month, e.g. January 2026]"
 metadata:
   openclaw:
-    emoji: "\U0001F4C5"
+    emoji: "📅"
     homepage: https://norman.finance
     requires:
       mcp:

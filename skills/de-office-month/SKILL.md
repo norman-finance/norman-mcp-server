@@ -4,7 +4,7 @@ description: Run a German tax office's month across its clients (Steuerberatung,
 version: 1.0.0
 metadata:
   openclaw:
-    emoji: "\U0001F4C6"
+    emoji: "📆"
     homepage: https://norman.finance
     requires:
       mcp:

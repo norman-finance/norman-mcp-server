@@ -4,7 +4,7 @@ description: Close, reopen or check a German client's VAT period for a tax advis
 version: 1.2.0
 metadata:
   openclaw:
-    emoji: "\U0001F512"
+    emoji: "🔒"
     homepage: https://norman.finance
     requires:
       mcp:

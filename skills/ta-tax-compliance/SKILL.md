@@ -4,7 +4,7 @@ description: Tax compliance check for a German or Polish client company. Checks 
 version: 1.2.0
 metadata:
   openclaw:
-    emoji: "\U00002705"
+    emoji: "✅"
     homepage: https://norman.finance
     requires:
       mcp:

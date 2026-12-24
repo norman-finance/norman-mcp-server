@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: "[client name or 'all']"
 metadata:
   openclaw:
-    emoji: "\u23F0"
+    emoji: "⏰"
     homepage: https://norman.finance
     requires:
       mcp:
@@ -18,7 +18,7 @@ Help the user manage overdue invoices and send payment reminders:
 ## Step 1: Find overdue invoices
 - Call `list_invoices` to get all invoices
 - Filter for invoices that are past their due date and still unpaid
-- If `$ARGUMENTS` specifies a client name, filter to that client only
+- If the user named a client, filter to that client only
 - Present a summary table: Client, Invoice #, Amount, Due Date, Days Overdue
 
 ## Step 2: Check what Norman already sent
