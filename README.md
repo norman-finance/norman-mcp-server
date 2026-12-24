@@ -2,7 +2,7 @@
    <a href="https://norman.finance/?utm_source=mcp_server">
       <picture>
          <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banner-still.png" />
-         <img src="assets/readme/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of five countries." />
+         <img src="assets/readme/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of six countries." />
       </picture>
    </a>
 </p>
@@ -28,10 +28,10 @@ https://mcp.norman.finance/mcp
 
 <picture>
    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/countries-dark.png" />
-   <img src="assets/readme/countries-light.png" width="100%" alt="Map of Europe in dots with Germany, Poland, Austria, Czechia and the Netherlands filled in." />
+   <img src="assets/readme/countries-light.png" width="100%" alt="Map of Europe in dots with Germany, Poland, Austria, Czechia, the Netherlands and Switzerland filled in." />
 </picture>
 
-One connection serves all five. Norman takes the chart of accounts, the VAT rates and the tax
+One connection serves all six. Norman takes the chart of accounts, the VAT rates and the tax
 returns from the country of the company you work with, not from the language you write in.
 
 | | Books | Returns | Who files |
@@ -41,6 +41,7 @@ returns from the country of the company you work with, not from the language you
 | **[Austria](#austria-uva-and-finanzonline)** | EAR for sole traders, EKR for a GmbH or FlexCo | UVA, ZM, U 1, E 1, K 1 | You, with Norman's file for FinanzOnline |
 | **[Czechia](#czechia-dph-and-epo)** | Tax records for an OSVČ, full books for an s.r.o. | DPH, kontrolní and souhrnné hlášení, DPFO, DPPO | You, with Norman's file for the EPO portal |
 | **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
+| **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | None yet; MWST is tracked in the books | You or your fiduciary |
 
 ## What you can do
 
@@ -62,7 +63,9 @@ Try asking:
 - "Prepare my VAT return and show me the preview. Do not submit it yet."
 - "Review my books and tell me what still needs attention before year-end."
 
-https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159
+https://github.com/user-attachments/assets/e6a51e83-0186-4bbf-b2c0-e56d12a14713
+
+The figures in the film are examples.
 
 [More examples](docs/gallery.md)
 
@@ -99,8 +102,8 @@ Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
 ```
 
 **No account yet?** The [Norman tax calculators](docs/calculators-and-forms.md) are a separate public
-endpoint for all five countries, without a login. You can also [import five n8n workflows](docs/n8n/README.md)
-or [try a month-end review with made-up data](docs/month-end-demo/README.md).
+endpoint for Germany, Poland, Austria, Czechia and the Netherlands, without a login. You can also
+[import five n8n workflows](docs/n8n/README.md) or [try a month-end review with made-up data](docs/month-end-demo/README.md).
 
 Your company sets the accounting context. Use `list_companies` and `switch_company` to change it;
 `company://current` names its country, currency, legal form and chart of accounts.
@@ -168,20 +171,6 @@ Validation is a handoff check, not certification of tax correctness or DATEV imp
 
 ## Poland: KPiR, full books and JPK
 
-### Cześć, Polsko
-
-https://github.com/user-attachments/assets/aea417ad-64aa-4623-896f-ff8dc4559d4a
-
-**[Watch the Poland film](docs/assets/poland-en-pl-subtitles.mp4)** · 24 seconds ·
-English on-screen text with Polish subtitles built into the video.
-
-This is a product introduction, not a recording of MCP tool calls.
-The [Polish landing page](https://norman.finance/pl/mcp) and
-[English landing page](https://norman.finance/pl/en/mcp) introduce the connection
-in each language.
-
-### What the Polish tools cover
-
 - **JDG / KPiR:** review monthly or annual tax books and explain why an operation
   is included or excluded.
 - **Sp. z o.o. / full books:** inspect the journal, chart of accounts, account
@@ -222,7 +211,9 @@ and a company's CIT-8 are sent in the Norman app. An XML download is not an acce
 receipt or UPO.
 
 [Polish tool guide, arguments and examples](docs/polish-accounting.md) ·
-[Start with a Polish company](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server)
+[Start with a Polish company](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server) ·
+Norman for Poland [po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+and [in English](https://norman.finance/pl/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Austria: UVA and FinanzOnline
 
@@ -255,6 +246,15 @@ Norman builds the files. You send the returns through the EPO portal and the ins
 The Belastingdienst takes no file for these returns, so Norman gives you the figures and an overview PDF.
 You enter them in Mijn Belastingdienst and tell Norman they are filed. No tool asks for a BSN.
 [Norman for the Netherlands](https://norman.finance/nl/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
+## Switzerland: MWST and QR-bill
+
+- **Books:** the KMU chart of accounts for a GmbH or AG, a shorter chart for an Einzelfirma or a partnership, both in CHF.
+- **VAT:** MWST at 8.1, 2.6 and 3.8% on bookings and invoices.
+- **Invoices:** in German, French, Italian or English, with the Swiss QR-bill when the invoice is in francs and paid into a Swiss account.
+
+Norman does not prepare Swiss tax returns yet. You or your fiduciary file them from the books.
+[Norman for Switzerland](https://norman.finance/ch/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Interactive UI inside your AI assistant
 
