@@ -5,6 +5,21 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Czech s.r.o.: `set_dppo_answers` takes income taxed abroad and foreign profit shares (`foreign_income`), the research
+  and training deductions with what earlier years left of them (`research_costs`, `research_costs_before`,
+  `research_group`, `training_claim`, `claims`) and the tax credits (`disabled_staff`, `severely_disabled_staff`,
+  `stopped_executions`). The lines of `get_tax_report` and the EPO file follow them. Needs the API's DPPO reliefs.
+- Connecting an AI app now asks "View only" or "View and edit" on Norman's consent page. The choice reaches the token the
+  app holds (`scope`) and stays with it on every refresh. On a view-only connection a tool that changes something answers
+  that the user has to connect again and choose "View and edit" (code `oauth_write_scope_required`). Cancel on that page
+  goes back to the app as `access_denied`. Connections made before keep what they have. Needs the API's consent page.
+- `create_invoice`, `update_invoice` and their recurring versions describe a new value of `vat_exemption_basis` for a
+  German company: `ustg_13b`, for a sale whose VAT the German customer owes (§ 13b UStG, for example construction work
+  for another builder). A GmbH's or UG's sale then goes to Kz 60 of the UStVA. Needs the API's domestic reverse-charge
+  sales.
+- `update_tax_setting` takes `exempt_sales_clause`: the Ziffer of § 6 Abs 1 UStG that exempts an Austrian company's
+  sales, e.g. `19` for medical treatment. The U 30 and U 1 files state it next to Kennzahl 020 and are refused without
+  it; an empty string removes it. Needs the API's Kennzahl 020.
 - `delete_invoice_draft` also deletes an issued credit note or cancellation invoice made by mistake. It asks first, and
   says what happens to the invoice: it counts in full or is in force again, and the deleted number is free. The new
   `version` ties the yes to the document that was shown: one changed or issued since is asked about again. A Polish

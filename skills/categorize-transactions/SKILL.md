@@ -25,6 +25,12 @@ Call `get_company_details` and check `isSme`, `country` and `usesCompanyChart`:
 
 With automatic categorization on, a bank import books a German company's payment to or from another of its connected accounts by IBAN: on `Internal transfer` for a freelancer or trader, on `Transfers between own accounts` for a GmbH or UG. These rows carry no VAT and do not change profit. Leave them there unless the user says the payment is something else.
 
+In Poland the account is 141 (sp. z o.o.: Środki pieniężne w drodze). Norman cannot see a transfer to or from an own account that is not connected, often the VAT account (rachunek VAT, split payment), and may book it as a sale. When the user says the money only moved between the company's own accounts, save `company_category_id` "141"; cash an sp. z o.o. paid in or took out is "100" (Kasa). An sp. z o.o.'s 100 and 141 show `isBookable` false and are missing in `list_company_categories`, but `update_transaction` takes them. The booking then has no VAT and no longer blocks the JPK_V7.
+
+## Money that passes through a Polish sp. z o.o.
+
+Money received or paid for someone else, such as a court fee paid in the client's name and paid back, or a returnable deposit, is no revenue and no cost. It goes on a settlement account such as 249 (Pozostałe rozrachunki). These accounts take no bookings until one is opened for them: after the user's yes, call `create_polish_ledger_account` (code "249-1", `available_in_operations` true), then book the payment out and the money back on it. A cost the company paid in its own name and charges on is a sale with VAT.
+
 ## Foreign expenses without VAT due
 
 For a supplier in the EU or outside the EU, `input_vat_type` says what VAT the invoice shows. Use `NOT_TAXABLE` when no VAT is due on the expense and the invoice shows none: a fee of a foreign authority or embassy (for example a visa) or a purchase from a private person. For a German company, an exempt service such as insurance is `NOT_TAXABLE` too. For a Polish company, an exempt service from abroad stays `NO_VAT` with `vat_rate` 0: the JPK_V7 shows its value with zero VAT. `NOT_TAXABLE` books the gross amount at 0 % with no reverse charge and no input VAT. For a German company, a taxable reverse-charge service needs the German rate of 7 % or 19 %, and the API refuses 0 %. Use `FOREIGN_VAT` only when the invoice shows the supplier's own country's VAT.

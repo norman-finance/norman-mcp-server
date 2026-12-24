@@ -35,4 +35,4 @@
    </tr>
 </table>
 
-These examples illustrate Norman workflows; country-specific MCP capabilities are described in the [overview](../README.md#market-specific-capabilities).
+These examples illustrate Norman workflows; country-specific MCP capabilities are described in the [overview](../README.md#countries).

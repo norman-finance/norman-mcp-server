@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 545 tools. Your AI client
+The hosted Norman MCP server offers 546 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -305,7 +305,7 @@ This page is generated from the server's tool list at each release.
 | `get_dutch_return_overview` | Netherlands only. A one-hour link to an overview PDF of a Dutch return's figures: the BTW (btw-aangifte), the ICP (opgaaf intracommunautaire prestaties), the IB (the business figures of the aangifte i… |  |
 | `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electronic filing of the Finanční správa (mojedane.gov.cz): the DPH (přiznání k DPH, form DPHDP3), the KH (kontrolní hl… |  |
 | `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
-| `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return) or a sole trader's… |  |
+| `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in FinanzOnline: the U30 (UVA), the U13 (ZM, Zusammenfassende Meldung), the U1 (annual VAT return), a sole trader's E… |  |
 | `get_income_estimate` | Austria, Czechia and the Netherlands. Sole traders in Austria, Czechia and the Netherlands: this year's income tax and social contributions, worked out from the books so far, as the app shows them. | reads |
 | `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insurance statement (přehled o příjmech a výdajích), for 2026. |  |
 | `get_kleinunternehmer_limit` | Germany, Austria, Czechia and the Netherlands. Small-business limits: where a German or Austrian Kleinunternehmer, a Czech neplátce DPH or a Dutch company under the KOR stands against them in a year. | reads |
@@ -328,6 +328,7 @@ This page is generated from the server's tool list at each release.
 | `set_e1_answers` | Austria only. Sole traders: store what the books cannot say about the year's E1 (income tax return with the Beilage E 1a). |  |
 | `set_ib_answers` | Netherlands only. Sole traders (eenmanszaak) and partnerships: store what the books cannot say about the year's IB, the business figures of the aangifte inkomstenbelasting. |  |
 | `set_insurance_statement_answers` | Czechia only. Czech sole traders (OSVČ): store what the books cannot say about the year's two insurance statements, the přehled for the ČSSZ (PREHLED_CSSZ) and the one for the health insurer (PREHLED_… |  |
+| `set_k1_answers` | Austria only. GmbH and FlexCo: store what the books cannot say about the year's K1 (Körperschaftsteuererklärung). |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO) the Finanzamt granted for an annual return (USt, ESt, KSt, GewSt, EÜR, Feststellungserklärung), or remove it. |  |
 | `set_vpb_answers` | Netherlands only. Companies (bv): store what the books cannot say about the year's VPB, the corporate income tax return (aangifte vennootschapsbelasting). |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |

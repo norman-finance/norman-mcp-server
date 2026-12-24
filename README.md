@@ -1,81 +1,91 @@
-<div align="center">
-   <a href="https://norman.finance/?utm_source=mcp_server">
-      <img width="112" height="112" src="assets/norman.png" alt="Norman" />
-   </a>
-   <h1>Norman MCP Server</h1>
-   <p>Invoicing, full accounting, year-end preparation and taxes for freelancers<br/>and small businesses in the EU, including Germany and Poland.</p>
-   <p>
-      <img src="https://img.shields.io/badge/Protocol-MCP-black?style=flat-square" alt="MCP" />
-      <img src="https://img.shields.io/badge/Transport-Streamable_HTTP-black?style=flat-square" alt="Streamable HTTP" />
-      <img src="https://img.shields.io/badge/Auth-OAuth_2.1-black?style=flat-square" alt="OAuth 2.1" />
-      <img src="https://img.shields.io/badge/License-MIT-black?style=flat-square" alt="MIT" />
-   </p>
-   <code>https://mcp.norman.finance/mcp</code>
-</div>
-
 <p align="center">
-   <a href="#what-you-can-do">Capabilities</a> ·
-   <a href="#get-started">Connect</a> ·
-   <a href="#tools">Tools</a> ·
-   <a href="#germany-accounting-vat-and-year-end">Germany</a> ·
-   <a href="#poland-kpir-full-books-and-jpk">Poland</a> ·
-   <a href="#documentation">Documentation</a>
+   <a href="https://norman.finance/?utm_source=mcp_server">
+      <picture>
+         <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banner-still.png" />
+         <img src="assets/readme/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of five countries." />
+      </picture>
+   </a>
 </p>
 
-Connect Norman Finance to your AI assistant to create invoices, organize receipts,
-reconcile transactions, keep your books up to date and prepare tax returns.
-Work from the same company records you use in the Norman app.
+# Norman MCP server
 
-Use the remote MCP connection with Claude, ChatGPT, Gemini CLI, Grok, Perplexity,
-Mistral Vibe, Microsoft Copilot Studio, Cursor and other compatible clients.
-[Client setup instructions](docs/connecting.md) distinguish directory installs,
-extensions and custom connections.
+Invoices, receipts, bookkeeping and tax returns for freelancers and small businesses,
+in the AI app you already use. Norman keeps the books, you ask and approve.
 
-## See Norman in action
+**[Connect in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6981ec32565481919b1c5a1627b1e330)** ·
+**[Connect in Claude](https://claude.ai/directory/connectors/norman-finance)** ·
+**[Every other app](docs/connecting.md)**
 
-https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159
+```text
+https://mcp.norman.finance/mcp
+```
 
-[Watch the full Norman demo](https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159) ·
-[Explore workflow examples](docs/gallery.md) ·
-[Watch the Poland introduction](#poland-kpir-full-books-and-jpk)
+[Countries](#countries) · [What you can do](#what-you-can-do) · [Get started](#get-started) · [Tools](#tools) · [Skills](#skills) · [Documentation](#documentation)
+
+<a id="market-specific-capabilities"></a>
+
+## Countries
+
+<picture>
+   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/countries-dark.png" />
+   <img src="assets/readme/countries-light.png" width="100%" alt="Map of Europe in dots with Germany, Poland, Austria, Czechia and the Netherlands filled in." />
+</picture>
+
+One connection serves all five. Norman takes the chart of accounts, the VAT rates and the tax
+returns from the country of the company you work with, not from the language you write in.
+
+| | Books | Returns | Who files |
+| :-- | :-- | :-- | :-- |
+| **[Germany](#germany-accounting-vat-and-year-end)** | SKR03 and SKR04, full ledger for a GmbH or UG, DATEV | UStVA, ZM, annual returns, payroll | Norman, through ELSTER, after you confirm |
+| **[Poland](#poland-kpir-full-books-and-jpk)** | KPiR for a JDG, full books for a sp. z o.o., KSeF | JPK_V7, PIT and ZUS, CIT, payroll | Norman sends a JDG's JPK_V7 after you confirm; PIT and CIT-8 go out from the Norman app |
+| **[Austria](#austria-uva-and-finanzonline)** | EAR for sole traders, EKR for a GmbH or FlexCo | UVA, ZM, U 1, E 1, K 1 | You, with Norman's file for FinanzOnline |
+| **[Czechia](#czechia-dph-and-epo)** | Tax records for an OSVČ, full books for an s.r.o. | DPH, kontrolní and souhrnné hlášení, DPFO, DPPO | You, with Norman's file for the EPO portal |
+| **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
 
 ## What you can do
 
-[Calculator and form workflows](docs/calculators-and-forms.md) cover public estimates and Polish PDF/DOCX preparation, with deployment prerequisites.
-
-| Workflow | Ask Norman to help you |
+| | Ask Norman to |
 | :-- | :-- |
-| **Invoicing** | Create and send invoices, quotes and recurring invoices. Use your branding, product catalog, VAT codes, discounts and service dates. |
-| **Bookkeeping** | Organize receipts, categorize and verify transactions, match documents and reconcile your books. |
-| **Full accounting** | Inspect accounts, journal entries, balances and reports. Follow a figure back to its source documents. |
-| **VAT and taxes** | Calculate and review VAT, prepare returns and submit supported German returns after explicit confirmation. Review Polish registers, estimates and existing filing status. |
-| **Year-end preparation** | Review balances, prepare a German annual-close workspace and closing adjustments, or inspect existing Polish financial statements. |
-| **Clients and reminders** | Manage clients, track invoice delivery and prepare or send payment reminders when requested. |
-| **Automation** | Preview bookkeeping rules, start month-end or reconciliation workflows, answer their questions and schedule recurring work. |
+| **Invoicing** | Create and send invoices, quotes and recurring invoices with your branding, products and VAT codes |
+| **Bookkeeping** | Sort receipts, categorize transactions, match documents to payments and reconcile the month |
+| **Accounting** | Open accounts, journal entries, balances and reports, and follow a figure back to its document |
+| **VAT and taxes** | Work out VAT, check a return before it goes out and see what is due next |
+| **Year-end** | Go through the balances, post closing entries and prepare the annual accounts |
+| **Clients and reminders** | Keep clients in order, see who has not paid and send reminders when you say so |
+| **Automation** | Turn repeated bookings into rules and run the month-end close on a schedule |
 
-### Try asking
+Try asking:
 
 - "Create a draft invoice for consulting and use my saved company branding."
 - "Which transactions are missing a receipt?"
 - "What did we spend on software this quarter?"
+- "Prepare my VAT return and show me the preview. Do not submit it yet."
 - "Review my books and tell me what still needs attention before year-end."
-- "Prepare my German VAT return preview. Do not submit it yet."
-- "Show my Polish company's JPK register and explain excluded operations."
+
+https://github.com/user-attachments/assets/10718781-34f2-4640-9253-be4c82de6159
+
+[More examples](docs/gallery.md)
 
 <a id="-get-started"></a>
 
 ## Get started
 
-[Connect in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6981ec32565481919b1c5a1627b1e330) · [Connect in Claude](https://claude.ai/directory/connectors/norman-finance) · [Anleitung auf Deutsch](https://norman.finance/de/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask) · [Instrukcja po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask)
+1. [Create a Norman account](https://app.norman.finance/sign-up?utm_source=mcp_server), or use the one you have.
+2. Add Norman from your AI app's directory, or as a remote HTTP MCP server at `https://mcp.norman.finance/mcp`.
+3. Sign in to Norman when the app asks, then confirm the company you want to work with.
 
-**Try an estimate without an account.** [Norman Tax Calculators](docs/calculators-and-forms.md) is a separate public MCP endpoint for hypothetical examples. [Import five n8n workflows](docs/n8n/README.md) or [try a month-end review with synthetic data](docs/month-end-demo/README.md).
+Norman works with Claude, ChatGPT, Gemini CLI, Grok, Perplexity, Mistral Vibe, Microsoft
+Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
+[Setup for each of them](docs/connecting.md) · [Anleitung auf Deutsch](https://norman.finance/de/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask) · [Instrukcja po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask)
 
-1. [Create a Norman account](https://app.norman.finance/sign-up?utm_source=mcp_server), or use your existing one.
-2. Add Norman in your AI client's directory or as a remote HTTP MCP server:
-   `https://mcp.norman.finance/mcp`.
-3. Complete Norman OAuth, then confirm the company you want to work with.
+**Claude Code**
 
-For clients that use the [Claude Code configuration format](.mcp.json), add Norman as a remote HTTP server.
+```bash
+/plugin marketplace add norman-finance/norman-mcp-server
+/plugin install norman-finance@norman-finance
+```
+
+**Any client with a JSON configuration** ([.mcp.json](.mcp.json))
 
 ```json
 {
@@ -88,20 +98,12 @@ For clients that use the [Claude Code configuration format](.mcp.json), add Norm
 }
 ```
 
-**Using Claude Code?**
+**No account yet?** The [Norman tax calculators](docs/calculators-and-forms.md) are a separate public
+endpoint for all five countries, without a login. You can also [import five n8n workflows](docs/n8n/README.md)
+or [try a month-end review with made-up data](docs/month-end-demo/README.md).
 
-```bash
-/plugin marketplace add norman-finance/norman-mcp-server
-/plugin install norman-finance@norman-finance
-```
-
-[All setup guides](docs/connecting.md): Claude Connectors, Claude Code, ChatGPT,
-Gemini CLI, Perplexity, Grok, Mistral Vibe, Microsoft Copilot Studio, Cursor, Replit,
-OpenClaw, n8n and other MCP clients.
-
-Your company is the accounting context, not the language of the conversation.
-Use `list_companies` and `switch_company` to change it; `company://current`
-identifies its country, currency, legal form and chart of accounts.
+Your company sets the accounting context. Use `list_companies` and `switch_company` to change it;
+`company://current` names its country, currency, legal form and chart of accounts.
 
 ## Tools
 
@@ -119,18 +121,6 @@ without a linked receipt may already have a matching invoice in the document arc
 
 [Browse all tools and their access levels](docs/tools.md) ·
 [Try the missing invoice example with fictional data](docs/month-end-demo/README.md)
-
-## Market-specific capabilities
-
-One connection supports both Germany and Poland. The workflows differ by jurisdiction:
-
-| | Germany | Poland |
-| :-- | :-- | :-- |
-| **Bookkeeping** | SKR03/SKR04, transactions and Ledger | KPiR for JDG; full books for sp. z o.o. |
-| **VAT and tax review** | Finanzamt previews, VAT and annual reports | JPK registers, PIT/ZUS or CIT estimates |
-| **Year-end** | Draft annual close, closing adjustments and workbook review | Review already prepared statements, notes and XML issues |
-| **Accountant handoff** | DATEV EXTF exports and preflight checks | General, Optima and EPP export compatibility previews |
-| **Filing through MCP** | Supported returns after preview and explicit confirmation | A JDG's JPK_V7 after explicit confirmation, a client's JPK_V7 signed by its accountant; filing status and UPO checks |
 
 ## Germany: accounting, VAT and year-end
 
@@ -234,6 +224,38 @@ receipt or UPO.
 [Polish tool guide, arguments and examples](docs/polish-accounting.md) ·
 [Start with a Polish company](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server)
 
+## Austria: UVA and FinanzOnline
+
+- **Books:** an Einnahmen-Ausgaben-Rechnung for sole traders, a ledger on the EKR chart for a GmbH or FlexCo.
+- **VAT:** the UVA (U 30), the ZM (U 13) and the annual U 1.
+- **Year-end:** the E 1 with E 1a for sole traders; the annual close and the K 1 for a GmbH or FlexCo.
+- **Through the year:** a sole trader's income tax and SVS on the profit so far, and where a Kleinunternehmer stands against the limit.
+
+Norman builds each return as an XML file. You upload it in FinanzOnline and tell Norman it is filed.
+[Norman for Austria](https://norman.finance/at/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
+## Czechia: DPH and EPO
+
+- **Books:** tax records for an OSVČ, a double-entry ledger for an s.r.o., both in CZK.
+- **VAT:** přiznání k DPH, kontrolní hlášení and souhrnné hlášení.
+- **Year-end:** the DPFO and the yearly statements for the ČSSZ and the health insurer for an OSVČ; the annual close and the DPPO with the účetní závěrka for an s.r.o.
+- **Through the year:** an OSVČ's income tax and insurance on the profit so far, and the turnover against the VAT registration limits.
+
+Norman builds the files. You send the returns through the EPO portal and the insurance statements to the
+ČSSZ and your insurer, then tell Norman they are filed. No tool asks for a rodné číslo.
+[Norman for Czechia](https://norman.finance/cz/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
+## Netherlands: btw and annual accounts
+
+- **Books:** eenmanszaak, partnership and bv, with an Auditfile Financieel (XAF 4.0) for your bookkeeper.
+- **VAT:** the btw-aangifte box by box and the opgaaf ICP.
+- **Year-end:** the business figures of the income tax return; for a bv the annual close, the VPB and the lines to publish at KVK.
+- **Through the year:** an eenmanszaak's income tax and Zvw on the profit so far, and the turnover against the KOR limit.
+
+The Belastingdienst takes no file for these returns, so Norman gives you the figures and an overview PDF.
+You enter them in Mijn Belastingdienst and tell Norman they are filed. No tool asks for a BSN.
+[Norman for the Netherlands](https://norman.finance/nl/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
 ## Interactive UI inside your AI assistant
 
 MCP Apps-compatible hosts can show focused accounting workspaces inside the conversation:
@@ -252,16 +274,19 @@ the German workspaces do not imply equivalent Polish filing functionality.
 
 ## Skills
 
-To check a month of expenses, install just the [missing invoice skill](skills/find-missing-invoices/SKILL.md) in a Codex project.
+Step-by-step instructions for one accounting job each, for **Claude Code**, **OpenClaw**, Codex and
+other apps that follow the [Agent Skills](https://agentskills.io) standard. Add one on its own:
 
 ```sh
 npx skills add norman-finance/norman-mcp-server --skill find-missing-invoices --agent codex --project
 ```
 
-Connect Norman separately to read company data. [See the local MCP test](docs/month-end-demo/README.md#checking-the-archive) where three invoices were already on file.
+Connect Norman separately to read company data. [A test run](docs/month-end-demo/README.md#checking-the-archive)
+shows this skill finding three invoices that were already on file.
 
-
-Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agent Skills](https://agentskills.io) standard.
+<details>
+<summary><strong>For your own company</strong> (35 skills)</summary>
+<br/>
 
 | Skill | What it does |
 |:--|:--|
@@ -271,23 +296,23 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | [`polish-jpk-readiness`](skills/polish-jpk-readiness/SKILL.md) | Review JPK exclusions and existing UPO evidence |
 | [`ksef-invoice-review`](skills/ksef-invoice-review/SKILL.md) | Check the last KSeF pull and incoming invoices |
 | [`year-end-accounting-check`](skills/year-end-accounting-check/SKILL.md) | Identify gaps before the German year-end close |
-| `financial-overview` | Full dashboard : balance, transactions, invoices, and tax status |
+| `financial-overview` | Full dashboard: balance, transactions, invoices, and tax status |
 | `create-invoice` | Step-by-step invoice creation and sending |
 | `manage-clients` | List, create and update clients, find duplicates and merge them |
 | `manage-vendors` | List and update vendors, find duplicates and merge them |
 | `manage-products` | List, create, update, and archive catalog products; fill invoice lines from them |
 | `inventory` | Stock of goods from purchases and sales, its value, and the year-end stock count (Inventur, spis z natury) |
 | `tax-report` | German reports: review, preview, and file with the Finanzamt |
-| `run-payroll-month` | German payroll : changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
+| `run-payroll-month` | German payroll: changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
 | `pl-payroll-month` | Polish payroll (sp. z o.o. and JDG): contracts, the payout list, approval, payslips, the ZUS KEDU file, ZUS registrations, RUD and PIT-11/PIT-4R/PIT-8AR files |
 | `categorize-transactions` | Categorize and verify bank transactions |
 | `find-receipts` | Find missing receipts from Gmail or email and attach them |
 | `overdue-reminders` | Identify overdue invoices and send payment reminders |
 | `expense-report` | Expense breakdown by category, top vendors, and trends |
 | `tax-deduction-finder` | Scan transactions for missed deductions and suggest fixes |
-| `monthly-reconciliation` | Full monthly close : transactions, invoices, receipts, and taxes |
+| `monthly-reconciliation` | Full monthly close: transactions, invoices, receipts, and taxes |
 | `run-workflow` | Start a Norman workflow, answer its questions, and schedule it to run by itself |
-| `company-incorporation` | Found a German GmbH/UG : data, documents, name check, and notary hand-off |
+| `company-incorporation` | Found a German GmbH/UG: data, documents, name check, and notary hand-off |
 | `pay-bills` | Record supplier invoices as bills, see what is due, pay once approved: one bill or a payment run (bank page in Germany, bank file in Poland) |
 | `approve-bills` | Approve or reject the bills waiting for you after reading the document and the supplier's history; set who approves bills |
 | `recurring-bills` | Rent, leasing and subscriptions paid by transfer: Norman makes each bill before it is due; pause or end a series |
@@ -301,7 +326,11 @@ Ready-to-use skills compatible with **Claude Code**, **OpenClaw**, and the [Agen
 | `pl-year-end` | A Polish sp. z o.o.'s year: trial balance, cash report, sprawozdanie finansowe, CIT-8 |
 | `automation-setup` | What Norman does by itself: switch bots on or off, schedule workflows, confirm routines, plan an own bot |
 
-For accounting offices (a Polish biuro rachunkowe or a German Steuerberatung), each call names its client:
+</details>
+
+<details>
+<summary><strong>For accounting offices</strong> (14 skills), a Polish biuro rachunkowe or a German Steuerberatung</summary>
+<br/>
 
 | Skill | What it does |
 |:--|:--|
@@ -320,6 +349,7 @@ For accounting offices (a Polish biuro rachunkowe or a German Steuerberatung), e
 | `ta-tax-compliance` | Every tax period of a German or Polish client: due, overdue, unfiled |
 | `ta-company-review` | A full health report on one client |
 
+</details>
 
 Browse the [skills directory](skills). Each skill guides an accounting task
 while the Norman API enforces access and action permissions.
