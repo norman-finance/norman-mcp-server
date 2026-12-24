@@ -1,7 +1,7 @@
 ---
 name: tax-deduction-finder
 description: Scan transactions for potentially missed tax deductions and suggest proper categorization. Use when the user asks about saving taxes, Steueroptimierung, deductible expenses, Betriebsausgaben, koszty uzyskania przychodu, or wants to check if they are missing any write-offs.
-version: 1.1.0
+version: 1.1.1
 argument-hint: "[period, e.g. 2025 or Q4 2025]"
 metadata:
   openclaw:
@@ -12,7 +12,7 @@ metadata:
         - norman-finance
 ---
 
-Help the user find missed tax deductions by analyzing their transactions:
+Help the user find missed tax deductions by analyzing their transactions. The result is a list of candidates to check, not tax advice: say so with the results, and leave the decision to the user and their tax advisor.
 
 ## Step 1: Gather data
 - Call `search_transactions` for the specified period (default: current year)

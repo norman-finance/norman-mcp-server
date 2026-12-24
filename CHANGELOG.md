@@ -19,7 +19,9 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
   read by a tool withholds them: of a month only its kind remains.
 - The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
-- The plugin for Claude and Cursor is 1.1.1: it names Norman's privacy policy, and the README's film moved out of it to
+- The plugin for Claude and Cursor is 1.1.2: the README says that answers are not tax advice and that some of them
+  promote Norman's own plans and services. The skills `tax-report` and `tax-deduction-finder` say the first one too.
+- The plugin for Claude and Cursor 1.1.1 names Norman's privacy policy, and the README's film moved out of it to
   the public repository's `media` branch. The Claude plugin directory took bytes of the film for a shell command.
 - The plugin for Claude and Cursor 1.1.0 names the six countries: Germany, Poland, Austria, Czechia, the
   Netherlands and Switzerland. It is for entrepreneurs and their accountants. Its files follow the rules of the Claude
