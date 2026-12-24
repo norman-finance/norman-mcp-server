@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 546 tools. Your AI client
+The hosted Norman MCP server offers 554 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -453,10 +453,18 @@ This page is generated from the server's tool list at each release.
 | `get_agent_week` | What Norman's agents did for this company in the last seven days — the numbers of the week… | reads |
 | `get_workflow_run` | One workflow run with its steps: which are done, which is active, each step's summary, and… | reads |
 | `list_routines` | Read detected and confirmed routines for the selected company. | reads |
-| `list_workflows` | The workflows this company can run, each with its steps, its default period and its schedu… | reads |
+| `list_workflows` | Read the state of the company's workflows: each one's steps, default period and schedule,… | reads |
 | `request_workflow_input` | Pause a workflow step when a required fact, choice or approval is missing. |  |
-| `schedule_workflow` | Let Norman start a workflow by itself, after the user asked for it. |  |
-| `start_workflow` | Start a workflow when the user asks for it; an active run of the same workflow is resumed… |  |
+| `schedule_client_document_requests` | Let Norman look for documents the company's clients still owe every month by itself and pr… |  |
+| `schedule_invoice_to_payment` | Let Norman invoice one client every month by itself and follow each invoice until it is pa… |  |
+| `schedule_month_end_close` | Let Norman close each month by itself, on a fixed day of the next month (day 3 is a good d… |  |
+| `schedule_monthly_reconciliation` | Let Norman reconcile each month with the bank by itself, on a fixed day of the next month… |  |
+| `schedule_vat_readiness` | Let Norman get each VAT period ready by itself. |  |
+| `start_client_document_requests` | Ask the company's own clients for missing documents: Norman finds the transactions and inv… |  |
+| `start_invoice_to_payment` | Invoice one client and follow the invoice until it is paid: Norman drafts it, sends it and… |  |
+| `start_month_end_close` | Close a month in the books: Norman categorizes its transactions, fills in the vendors, mat… |  |
+| `start_monthly_reconciliation` | Reconcile a month with the bank: Norman checks that every connected account is synced, cat… |  |
+| `start_vat_readiness` | Get a period ready for its VAT return (a German UStVA, a Polish JPK_V7): Norman categorize… |  |
 | `stop_workflow` | Stop an active run when the user no longer wants it. |  |
 | `unschedule_workflow` | Stop starting a workflow by itself when the user asks. |  |
 

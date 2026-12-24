@@ -1,7 +1,7 @@
 ---
 name: run-workflow
 description: Run a Norman workflow (month-end close, monthly reconciliation, VAT-return readiness, invoice to payment, client document requests) on Norman's servers, answer the questions it asks, and schedule it to run by itself. Use when the user asks Norman to close a month, reconcile the bank, get ready for the VAT return, or "do it every month".
-version: 1.0.2
+version: 1.1.0
 argument-hint: "[workflow, e.g. 'close August' or 'VAT return']"
 metadata:
   openclaw:
@@ -15,18 +15,21 @@ metadata:
 Norman runs its workflows on its own servers. You start one, relay the user's answers, and report the result. You do not do the steps yourself.
 
 ## Step 1: Pick the workflow
-- Call `list_workflows`. Match the user's words to a workflow key:
-  - "close the month" → `month-end-close`
-  - "reconcile" → `monthly-reconciliation`
-  - "VAT return", the German "UStVA", the Polish "JPK_V7" → `vat-readiness`
-  - "invoice a client and follow up until it is paid" → `invoice-to-payment`
+- Match the user's words to a workflow. Each has its own tool:
+  - "close the month" → `start_month_end_close`
+  - "reconcile" → `start_monthly_reconciliation`
+  - "VAT return", the German "UStVA", the Polish "JPK_V7" → `start_vat_readiness`
+  - "invoice a client and follow up until it is paid" → `start_invoice_to_payment`
+  - "ask my clients for the missing documents" → `start_client_document_requests`
+- Call `list_workflows` to read the workflow's steps, its default period and the runs going now. It only reads.
+- A workflow the company wrote itself (`custom` true) has no tool here: the user starts it in the Norman app, under Automations.
 - If a run of that workflow is already active, continue with it (Step 3) instead of starting another.
 - Tell the user which steps it will take (the `steps` of the workflow) and for which period (`defaultScope`, or the month they named).
-- Invoice to payment (`scopeType` `invoice`) has no period. Before starting, ask who to invoice and what to bill, and find the client's `publicId` with `list_clients`. Never invent lines or prices.
+- Invoice to payment has no period. Before starting, ask who to invoice and what to bill, and find the client's `publicId` with `list_clients`. Never invent lines or prices.
 
 ## Step 2: Start it
-- Call `start_workflow` with the key. Pass `period_start`/`period_end` only if the user named a different period.
-- For invoice to payment, also pass `client_id` and `lines` (what to bill, in the user's words). A refusal with code `invoice_scope_required` means one of them is missing or the client was not found: ask the user, do not retry without it.
+- Call the workflow's start tool. Pass `period_start`/`period_end` only if the user named a different period.
+- `start_invoice_to_payment` takes `client_id` and `lines` (what to bill, in the user's words) instead. A refusal with code `invoice_scope_required` means one of them is missing or the client was not found: ask the user, do not retry without it.
 - Say that Norman is now working on it and will stop only if it needs them.
 
 ## Step 3: Follow the run
@@ -40,7 +43,7 @@ Norman runs its workflows on its own servers. You start one, relay the user's an
 
 ## Step 4: Report and offer the schedule
 - When `state` is `done` or `done_with_warnings`, summarize each step's `summary` in plain words.
-- If the workflow has no `schedule`, offer to run it by itself: month-end close on day 3, reconciliation on day 5, VAT readiness 5 days before the deadline (`before_vat_deadline` follows the German UStVA only: for a Polish company schedule it on a day of the month before the JPK_V7 is due on the 25th). Only after the user agrees, call `schedule_workflow`. A monthly invoice to payment takes `client_id` and `lines` once; Norman reuses them every month. A schedule with `needsScope` waits for them.
+- If the workflow has no `schedule`, offer to run it by itself: month-end close on day 3, reconciliation on day 5, VAT readiness 5 days before the deadline (`before_vat_deadline` follows the German UStVA only: for a Polish company schedule it on a day of the month before the JPK_V7 is due on the 25th). Only after the user agrees, call the workflow's own schedule tool: `schedule_month_end_close`, `schedule_monthly_reconciliation`, `schedule_vat_readiness`, `schedule_invoice_to_payment` or `schedule_client_document_requests`. A monthly invoice to payment takes `client_id` and `lines` once; Norman reuses them every month. A schedule with `needsScope` waits for them.
 - A refusal with code `automation_paid_feature` means automatic runs need a paid plan. Say so; running by hand stays free.
 
 Important:

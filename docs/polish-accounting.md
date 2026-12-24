@@ -251,7 +251,8 @@ the staff's part only, and the owner's own amount is on the month's `ZUS_DRA` re
 Files come as one-hour links. ZUS has no API: the owner imports the KEDU file in Płatnik or
 ePłatnik, the RUD file in PUE ZUS and the PIT XML in e-Deklaracje, and sends them there.
 Approving, reopening and recording a sent ZUS file need the user's explicit yes
-(`confirmed=true`). A PESEL, address or bank account is never read back into the chat.
+(`confirmed=true`). A PESEL, address or bank account is never read back into the chat, and no
+payroll tool takes a PESEL: the owner enters it in the Norman app, under Payroll, People.
 
 ## Troubleshooting
 

@@ -1,7 +1,7 @@
 ---
 name: automation-setup
 description: Set up what Norman does by itself for a German or Polish company. Switch Norman's built-in bots on or off (categorizing, matching documents, invoice chasing, bill payments, month-end close, VAT readiness), start or schedule a built-in workflow, answer what a running workflow asks, confirm the habits Norman found as routines, and plan a company's own bot (paid plans; made on the Bots page in the app). Use for "what runs by itself?", "switch on invoice chasing", "close every month by itself", "Automatisierung einrichten", "Bots einschalten", "automatyzacja", "włącz bota".
-version: 1.0.0
+version: 1.1.0
 disable-model-invocation: true
 argument-hint: "[bot, workflow or 'what runs by itself']"
 metadata:
@@ -34,18 +34,19 @@ Before each switch, say in one sentence what the bot does from now on and what i
 Switching on anything but the three bookkeeping jobs needs automations on the company's plan. Relay a refusal once, as it is, and do not retry. Switching off is always allowed.
 
 ## 3. Start or schedule a built-in workflow
-- Five workflows run by hand or by themselves: month-end close, monthly reconciliation, VAT readiness, invoice to payment and client document requests (`list_workflows` names their keys and steps).
-- Name the steps and the period, then `start_workflow` on the owner's yes. The `run-workflow` skill walks through one run in detail.
-- By itself: `schedule_workflow`, only after the owner asked for it. Good days: month-end close on day 3, reconciliation on day 5. VAT readiness for a German company runs 5 days before each UStVA is due (`before_vat_deadline`). For a Polish company it runs on a day of the month before the JPK_V7 is due on the 25th (`day_of_month`, e.g. 18).
+- Five workflows run by hand or by themselves, each with its own tools:
+  - month-end close: `start_month_end_close`, `schedule_month_end_close`
+  - monthly reconciliation: `start_monthly_reconciliation`, `schedule_monthly_reconciliation`
+  - VAT readiness: `start_vat_readiness`, `schedule_vat_readiness`
+  - invoice to payment: `start_invoice_to_payment`, `schedule_invoice_to_payment`
+  - client document requests: `start_client_document_requests`, `schedule_client_document_requests`
+- Name the steps (from `list_workflows`) and the period, then start it on the owner's yes. The `run-workflow` skill walks through one run in detail.
+- By itself: the schedule tool, only after the owner asked for it. Good days: month-end close on day 3, reconciliation on day 5. VAT readiness for a German company runs 5 days before each UStVA is due (`before_vat_deadline`). For a Polish company it runs on a day of the month before the JPK_V7 is due on the 25th (`day_of_month`, e.g. 18).
 - Invoice to payment every month takes the client and what to bill once: find the client with `list_clients`, take the lines in the owner's words, and never invent a line or a price.
-- Calling `schedule_workflow` again changes the timing. `unschedule_workflow` ends the schedule; a run already going goes on, and running by hand stays.
+- Calling the schedule tool again changes the timing. `unschedule_workflow` ends the schedule; a run already going goes on, and running by hand stays.
 - `automation_paid_feature`: running by itself is part of a paid plan. Running by hand stays free. Say so plainly.
-- Four guided setups are not on the list. Start one with `start_workflow` and its key, only for the company it fits:
-  - `setup-payroll`: payroll for a German GmbH or UG.
-  - `first-ustva`: the first German UStVA of a company that charges VAT.
-  - `leave-kleinunternehmer`: a German Kleinunternehmer leaving the scheme.
-  - `connect-ksef`: a Polish company connecting KSeF.
-  - They ask one question at a time and remember where the owner stopped.
+- A workflow the company wrote itself (`custom` true in `list_workflows`) is started and scheduled in the Norman app, under Automations. No tool here runs it.
+- Four guided setups are started in the Norman app too: the owner asks Norman's own chat for them. They ask one question at a time and remember where the owner stopped. Name one only to the company it fits: payroll for a German GmbH or UG, the first German UStVA of a company that charges VAT, a German Kleinunternehmer leaving the scheme, a Polish company connecting KSeF.
 
 ## 4. A run that waits for the owner
 - `get_workflow_run` when the owner asks how it goes. Do not check in a loop. Act on `blockedReason`:
@@ -61,7 +62,7 @@ Switching on anything but the three bookkeeping jobs needs automations on the co
 - `list_routines`. A detected routine is a proposal: show what Norman saw (the client, the day of the month, the amount) and ask.
 - `confirm_routine` records the owner's yes. A monthly invoice routine creates and sends nothing by itself: offer a recurring invoice apart from it (`make_invoice_recurring` from the last invoice, or `create_recurring_invoice`), and send nothing without the owner's word.
 - `dismiss_routine` when the owner says it is of no use. It is not proposed again; nothing in the books changes.
-- A confirmed workflow schedule is changed with `schedule_workflow` and ended with `unschedule_workflow`, not with `dismiss_routine`.
+- A confirmed workflow schedule is changed with the workflow's own schedule tool and ended with `unschedule_workflow`, not with `dismiss_routine`.
 
 ## 6. The company's own bot
 - An own bot does a job only this business has, in the owner's words: for example, every Monday compare the prices on supplier invoices, or read new orders from a connected sheet. A company has up to five of them, on top of Norman's bots, and only on a paid plan. Say that before the owner plans one.

@@ -1,7 +1,7 @@
 ---
 name: pl-payroll-month
 description: Run the monthly payroll (lista płac) of a Polish sp. z o.o. or JDG with Norman - people and contracts (umowa o pracę, zlecenie, dzieło, powołanie), the month's payout list, approval, payslips, payments, the ZUS KEDU file (DRA, RCA, RSA), ZUS registrations, RUD and the yearly PIT-11, PIT-4R and PIT-8AR. Use when a Polish company or its biuro rachunkowe asks about wynagrodzenia, lista płac, pasek, ZUS DRA, ZUA, RUD, PIT-11 or PIT-4R. Poland only; German payroll is run-payroll-month.
-version: 1.0.2
+version: 1.1.0
 disable-model-invocation: true
 argument-hint: "[work month, e.g. 2026-12]"
 metadata:
@@ -19,7 +19,7 @@ What differs for a JDG: its lists are entered in the KPiR, not in a ledger (on r
 
 Norman prepares, never files: ZUS has no API, so the owner sends the KEDU file in Płatnik or ePłatnik, the RUD in PUE ZUS and the PIT files in e-Deklaracje. Never say Norman sent anything to ZUS or the tax office.
 
-1. **Where things stand**: Call `get_polish_payroll_setup` (accident rate, payday, `booksFrom`: from which work month Norman books payroll), `list_polish_payroll_people` and `list_polish_payroll_months`. Ask what changed this month: a raise or a new contract term (`update_polish_payroll_contract`), a new person (`create_polish_payroll_person`, then `create_polish_payroll_contract`), a contract that ends (its `ends_on` and, for employment, `end_mode`). Confirm the statements a person gave (PIT-2, a zero-PIT relief, PPK) with the user; never assume them. A person who joined mid-year from another payroll: `set_polish_year_opening` with the counters of their year so far.
+1. **Where things stand**: Call `get_polish_payroll_setup` (accident rate, payday, `booksFrom`: from which work month Norman books payroll), `list_polish_payroll_people` and `list_polish_payroll_months`. Ask what changed this month: a raise or a new contract term (`update_polish_payroll_contract`), a new person (`create_polish_payroll_person`, then `create_polish_payroll_contract`; the user enters the PESEL and the bank account in the Norman app under Payroll, People, and `peselRecorded` says whether the PESEL is there), a contract that ends (its `ends_on` and, for employment, `end_mode`). Confirm the statements a person gave (PIT-2, a zero-PIT relief, PPK) with the user; never assume them. A person who joined mid-year from another payroll: `set_polish_year_opening` with the counters of their year so far.
 
 2. **Open the month**: `open_polish_payroll_month` for the work month (and its payday if it differs; the payday decides the ZUS and PIT period). Record what the month held per payout with `update_polish_payout`: sick leave, absences without pay, paid leave, bonuses, a zlecenie's hours or amount, the ekwiwalent of a leaver. A dzieło or a zlecenie paid this month that the list did not open with: `add_polish_payout`. Ask for dates as they are; never invent them.
 

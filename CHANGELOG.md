@@ -5,10 +5,22 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- **Changed, may need an update on your side:** `start_workflow` and `schedule_workflow` are gone. Each workflow has its
+  own two tools now: `start_month_end_close`, `start_monthly_reconciliation`, `start_vat_readiness`,
+  `start_invoice_to_payment` and `start_client_document_requests`, and the same five with `schedule_`. Each takes only
+  what its workflow needs. An automation that calls one of the old names, for example in n8n, gets "unknown tool" until
+  it calls the new one. Schedules made before keep running. Workflows a company wrote itself (`list_workflows` still
+  shows them) and Norman's guided setups are started in the Norman app.
+- Polish payroll: `create_polish_payroll_person` and `update_polish_payroll_person` no longer take `pesel`. It is
+  entered in the Norman app; `peselRecorded` says whether it is there.
+- Czech sole traders: `set_insurance_statement_answers` no longer takes `months`, `side_reasons` and `sickness_insured`,
+  which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
+  read by a tool withholds them: of a month only its kind remains.
+- The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
 - The plugin for Claude and Cursor is 1.1.0 and names the six countries: Germany, Poland, Austria, Czechia, the
-  Netherlands and Switzerland. Its files follow the rules of the Claude plugin directory: skill descriptions hold plain
-  characters instead of escapes, five skills no longer hold a placeholder for arguments, and the month-end demo tables are
-  `.txt` files (the content is the same CSV).
+  Netherlands and Switzerland. It is for entrepreneurs and their accountants. Its files follow the rules of the Claude
+  plugin directory: skill descriptions hold plain characters instead of escapes, five skills no longer hold a placeholder
+  for arguments, and the month-end demo tables are `.txt` files (the content is the same CSV).
 - `record_booking_payment` works for companies of every country. It was refused outside Germany, although the API records
   these payments for Polish, Austrian, Czech and Dutch companies too. Its description says first what it does, then what
   happens to the booking in each country.
@@ -16,6 +28,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   `set_inventory_count_lines`, `finalize_inventory_count` and `record_booking_payment` are marked as destructive: they
   overwrite saved answers or lines, remove a count's adjustments, or take a booking over. An AI app may ask before it
   calls them.
+- German payroll: `create_payroll_person` no longer takes `tax_id_nr`. The employer enters the Steuer-ID in the Norman
+  app, and the answer links to the person's page there. An employee is saved without it, but no month can be calculated
+  until it is recorded; `list_payroll_people` and `get_payroll_person` say so in `taxIdRecorded`. Needs the API's
+  employees without a Steuer-ID.
 - Czech s.r.o.: `set_dppo_answers` takes income taxed abroad and foreign profit shares (`foreign_income`), the research
   and training deductions with what earlier years left of them (`research_costs`, `research_costs_before`,
   `research_group`, `training_claim`, `claims`) and the tax credits (`disabled_staff`, `severely_disabled_staff`,
@@ -42,21 +58,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   `version` ties the yes to the document that was shown: one changed or issued since is asked about again. A Polish
   company is told at once that its corrections stay. The API refuses, with the reason, when a payment is linked or the
   period is filed or closed. Issued invoices stay. Needs the API's deletion of corrections.
-- Dutch bv: `list_tax_reports` takes the type `VPB` (aangifte vennootschapsbelasting, the corporate income tax return),
-  `get_tax_report` has its lines by the places of the form, the new `set_vpb_answers` stores what the books cannot say
-  (losses of earlier years, donations, dividend tax and others), and `get_dutch_return_overview` gives its overview PDF.
-  The ledger statements and the annual close tools serve a bv on the NL_BV chart: the workbook has the balans and the
-  winst-en-verliesrekening of the Besluit modellen jaarrekening and posts the depreciation, what customers owe at the
-  year's end and the tax. The new `get_kvk_publication_lines` gives the lines the owner types into KVK's own form, Zelf
-  Deponeren Jaarrekening. Norman files neither the return nor the accounts. Needs the API's Dutch annual close.
-- Dutch companies: the new `get_dutch_audit_file` gives a one-hour link to the bookings of a period as an XML Auditfile
-  Financieel (XAF) 4.0, for a bookkeeper or an audit. It needs a paid plan and the API's Dutch audit file.
-
-- Dutch companies: `list_tax_reports` takes the types `BTW` (btw-aangifte), `ICP` (opgaaf ICP) and `IB` (the business
-  figures of an eenmanszaak's or a partner's income tax return), and `get_tax_report` has their boxes and lines. Norman
-  files none of them: the owner copies the figures into Mijn Belastingdienst, then `mark_tax_report_filed_elsewhere`
-  records it. The new `set_ib_answers` stores the owner's answers for the IB (the hours test and others), and
-  `get_dutch_return_overview` gives a one-hour link to an overview PDF, which is no filing. Needs the API's Dutch
-  returns.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
