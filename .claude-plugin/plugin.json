@@ -1,12 +1,13 @@
 {
   "name": "norman-finance",
   "description": "Accounting, invoicing, payroll and taxes in Norman for entrepreneurs and their accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Norman Finance",
     "url": "https://norman.finance"
   },
   "homepage": "https://norman.finance",
+  "privacyPolicyUrl": "https://norman.finance/privacy-policy",
   "repository": "https://github.com/norman-finance/norman-mcp-server",
   "license": "MIT",
   "keywords": [

@@ -5,6 +5,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- When the month's AI allowance is used up and a plan has more changes, the refusal links to the plans: `plansUrl`, and
+  the same address in the text. It is the company's plan page in Norman; ChatGPT and Codex get the public pricing page.
 - **Changed, may need an update on your side:** `start_workflow` and `schedule_workflow` are gone. Each workflow has its
   own two tools now: `start_month_end_close`, `start_monthly_reconciliation`, `start_vat_readiness`,
   `start_invoice_to_payment` and `start_client_document_requests`, and the same five with `schedule_`. Each takes only
@@ -17,7 +19,9 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
   read by a tool withholds them: of a month only its kind remains.
 - The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
-- The plugin for Claude and Cursor is 1.1.0 and names the six countries: Germany, Poland, Austria, Czechia, the
+- The plugin for Claude and Cursor is 1.1.1: it names Norman's privacy policy, and the README's film moved out of it to
+  the public repository's `media` branch. The Claude plugin directory took bytes of the film for a shell command.
+- The plugin for Claude and Cursor 1.1.0 names the six countries: Germany, Poland, Austria, Czechia, the
   Netherlands and Switzerland. It is for entrepreneurs and their accountants. Its files follow the rules of the Claude
   plugin directory: skill descriptions hold plain characters instead of escapes, five skills no longer hold a placeholder
   for arguments, and the month-end demo tables are `.txt` files (the content is the same CSV).
@@ -53,10 +57,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - `update_tax_setting` takes `exempt_sales_clause`: the Ziffer of § 6 Abs 1 UStG that exempts an Austrian company's
   sales, e.g. `19` for medical treatment. The U 30 and U 1 files state it next to Kennzahl 020 and are refused without
   it; an empty string removes it. Needs the API's Kennzahl 020.
-- `delete_invoice_draft` also deletes an issued credit note or cancellation invoice made by mistake. It asks first, and
-  says what happens to the invoice: it counts in full or is in force again, and the deleted number is free. The new
-  `version` ties the yes to the document that was shown: one changed or issued since is asked about again. A Polish
-  company is told at once that its corrections stay. The API refuses, with the reason, when a payment is linked or the
-  period is filed or closed. Issued invoices stay. Needs the API's deletion of corrections.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

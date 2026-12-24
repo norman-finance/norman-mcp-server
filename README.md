@@ -2,14 +2,14 @@
    <a href="https://norman.finance/?utm_source=mcp_server">
       <picture>
          <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banner-still.png" />
-         <img src="assets/readme/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of six countries." />
+         <img src="https://raw.githubusercontent.com/norman-finance/norman-mcp-server/media/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of six countries." />
       </picture>
    </a>
 </p>
 
 # Norman MCP server
 
-Invoices, receipts, bookkeeping and tax returns for freelancers and small businesses,
+Accounting, invoicing, payroll and taxes for entrepreneurs in Europe and their accountants,
 in the AI app you already use. Norman keeps the books, you ask and approve.
 
 **[Connect in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6981ec32565481919b1c5a1627b1e330)** ·
