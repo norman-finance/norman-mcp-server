@@ -101,9 +101,11 @@ Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
 }
 ```
 
-**No account yet?** The [Norman tax calculators](docs/calculators-and-forms.md) are a separate public
-endpoint for Germany, Poland, Austria, Czechia and the Netherlands, without a login. You can also
-[import five n8n workflows](docs/n8n/README.md) or [try a month-end review with made-up data](docs/month-end-demo/README.md).
+**No account yet?** Try the free calculators on Norman's website for
+[Germany](https://norman.finance/de/en/tools), [Poland](https://norman.finance/pl/narzedzia),
+[Austria](https://norman.finance/at/rechner), [Czechia](https://norman.finance/cz/kalkulacky) and the
+[Netherlands](https://norman.finance/nl/tools), or a
+[month-end review with made-up data](docs/month-end-demo/README.md).
 
 Your company sets the accounting context. Use `list_companies` and `switch_company` to change it;
 `company://current` names its country, currency, legal form and chart of accounts.
@@ -301,6 +303,7 @@ shows this skill finding three invoices that were already on file.
 | `manage-clients` | List, create and update clients, find duplicates and merge them |
 | `manage-vendors` | List and update vendors, find duplicates and merge them |
 | `manage-products` | List, create, update, and archive catalog products; fill invoice lines from them |
+| `driving-logbook` | The driving logbook (Fahrtenbuch) of a German company car: trips, corrections and the PDF for the tax office |
 | `inventory` | Stock of goods from purchases and sales, its value, and the year-end stock count (Inventur, spis z natury) |
 | `tax-report` | German reports: review, preview, and file with the Finanzamt |
 | `run-payroll-month` | German payroll: changes, calculation, approval, social insurance, payment, and Lohnsteuer-Anmeldung |
@@ -371,6 +374,8 @@ limits are documented in the linked guides.
 - **Not tax advice.** Norman and your AI app work out figures, deadlines and possible deductions from your
   books. This is not tax, legal or other professional advice, and an answer can be wrong. Check it before
   you file or pay.
+- **You confirm every payment at your bank.** Norman moves no money by itself. You approve a transfer or a
+  payment run on your bank's page, or import the payment file in your bank and approve it there.
 - **Norman promotes its own plans and services in some answers.** Norman has a free plan and paid plans.
   An answer can name the paid plan that a feature needs and link to it, and point a pure holding to the
   Holding plan. When you found a company, the assistant can offer a free call with Norman's formation

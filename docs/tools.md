@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 554 tools. Your AI client
+The hosted Norman MCP server offers 560 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -366,6 +366,17 @@ This page is generated from the server's tool list at each release.
 | `reverse_polish_manual_posting` | Correct a PL_FULL posting by Storno: a new entry with debit and credit swapped, dated on o… |  |
 | `search_polish_tax_offices` | Poland only. Search the Polish tax offices (urzędy skarbowe) by name, town or code. | reads |
 | `submit_polish_jpk_filing` | Send a prepared JPK_V7 to the Ministry of Finance: this files the user's return. |  |
+
+## Driving logbook
+
+| Tool | What it does | |
+| :-- | :-- | :-- |
+| `add_logbook_trip` | Germany only. Save a trip in the driving logbook. |  |
+| `correct_logbook_trip` | Germany only. Correct a saved trip. Give only the fields that change. |  |
+| `get_driving_logbook` | Germany only. The driving logbook (Fahrtenbuch) of a German company's cars. | reads |
+| `get_driving_logbook_file` | Germany only. A car's driving logbook as a German PDF for the tax office or the tax adviso… | reads |
+| `remove_logbook_trip` | Germany only. Mark a saved trip as removed. It stays in the logbook and in its PDF with th… |  |
+| `save_logbook_car` | Germany only. Add a car to the driving logbook, or change one when car_id is given. |  |
 
 ## Payroll
 

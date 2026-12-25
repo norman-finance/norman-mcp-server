@@ -1,10 +1,10 @@
 # Norman Tax Calculators
 
-Use `https://norman.finance/api/calculators/mcp` as a remote Streamable HTTP server. No login, API key or Norman account is needed. The [official listing](https://registry.modelcontextprotocol.io/v0.1/servers/finance.norman%2Ftax-calculators/versions/latest) and [live input schemas](https://norman.finance/api/calculators) cover Germany, Poland, Austria, Czechia and the Netherlands.
+The Norman connection has the calculators of the Norman website as tools, for Germany, Poland, Austria, Czechia and the Netherlands.
 
-Try “Split 123 PLN gross at 23% Polish VAT for 2026.” The `norman_pl_vat` tool takes `{"country":"PL","year":2026,"amount":123,"from":"gross","percent":23}` and returns 100 PLN net and 23 PLN VAT. Review the [Polish VAT calculator](https://norman.finance/pl/narzedzia/kalkulator-vat) or [import the n8n examples](n8n/README.md).
+Try “Split 123 PLN gross at 23% Polish VAT for 2026.” `calculate_polish_vat` returns 100 PLN net and 23 PLN VAT, the same as the [Polish VAT calculator](https://norman.finance/pl/narzedzia/kalkulator-vat) on the website.
 
-Use hypothetical amounts. Keep the currency, year, assumptions, provisional warnings and source with the estimate. The public server cannot read invoices, file returns or make payments. To check for real missing receipts, [connect your books with Norman OAuth](https://norman.finance/de/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=calculator_docs#ask).
+Use hypothetical amounts. Keep the currency, year, assumptions, provisional warnings and source with the estimate. A calculator does not read your books, file returns or make payments.
 
 ## Working in a connected account
 

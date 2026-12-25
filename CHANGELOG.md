@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- A credit note or a cancellation says what it changes on the invoice it corrects, in `changeOfTheInvoice`: the total and
+  each VAT rate with a plus or a minus, and whether it takes off the whole invoice. Its own amounts keep the opposite
+  sign, because Norman stores what a correction takes off.
+- German companies can keep a driving logbook (Fahrtenbuch) for their cars: `get_driving_logbook`, `save_logbook_car`,
+  `add_logbook_trip`, `correct_logbook_trip`, `remove_logbook_trip` and `get_driving_logbook_file`. Saved trips are
+  locked; a correction or removal stays visible with its date. The page is in no menu of the web app:
+  `get_driving_logbook` returns its link. Needs the API's driving logbook.
 - When the month's AI allowance is used up and a plan has more changes, the refusal links to the plans: `plansUrl`, and
   the same address in the text. It is the company's plan page in Norman; ChatGPT and Codex get the public pricing page.
 - **Changed, may need an update on your side:** `start_workflow` and `schedule_workflow` are gone. Each workflow has its
@@ -19,7 +26,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
   read by a tool withholds them: of a month only its kind remains.
 - The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
-- The plugin for Claude and Cursor is 1.1.2: the README says that answers are not tax advice and that some of them
+- The plugin for Claude and Cursor is 1.1.3: its texts name no other server than `https://mcp.norman.finance/mcp`. The
+  calculators are tools of that server; the five n8n examples for the separate calculator server left this repository.
+  The README says that you confirm every payment at your bank.
+- The plugin for Claude and Cursor 1.1.2: the README says that answers are not tax advice and that some of them
   promote Norman's own plans and services. The skills `tax-report` and `tax-deduction-finder` say the first one too.
 - The plugin for Claude and Cursor 1.1.1 names Norman's privacy policy, and the README's film moved out of it to
   the public repository's `media` branch. The Claude plugin directory took bytes of the film for a shell command.
@@ -48,16 +58,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   (`assets_without_deduction`), what comes back of it for assets sold (`disinvestment_addition`), the innovation box
   (`innovation_benefits` or `innovation_flat_rate`), and whether the company is in a fiscal unity (`fiscal_unity`) or has
   a financial year other than the calendar year (`other_financial_year`). Needs the API's wider Dutch corporate income tax return.
-- Connecting an AI app now asks "View only" or "View and edit" on Norman's consent page. The choice reaches the token the
-  app holds (`scope`) and stays with it on every refresh. On a view-only connection a tool that changes something answers
-  that the user has to connect again and choose "View and edit" (code `oauth_write_scope_required`). Cancel on that page
-  goes back to the app as `access_denied`. Connections made before keep what they have. Needs the API's consent page.
-- `create_invoice`, `update_invoice` and their recurring versions describe a new value of `vat_exemption_basis` for a
-  German company: `ustg_13b`, for a sale whose VAT the German customer owes (§ 13b UStG, for example construction work
-  for another builder). A GmbH's or UG's sale then goes to Kz 60 of the UStVA. Needs the API's domestic reverse-charge
-  sales.
-- `update_tax_setting` takes `exempt_sales_clause`: the Ziffer of § 6 Abs 1 UStG that exempts an Austrian company's
-  sales, e.g. `19` for medical treatment. The U 30 and U 1 files state it next to Kennzahl 020 and are refused without
-  it; an empty string removes it. Needs the API's Kennzahl 020.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
