@@ -374,6 +374,8 @@ limits are documented in the linked guides.
 - **Not tax advice.** Norman and your AI app work out figures, deadlines and possible deductions from your
   books. This is not tax, legal or other professional advice, and an answer can be wrong. Check it before
   you file or pay.
+- **No passwords or tokens in the chat.** You sign in to Norman on Norman's own page. The plugin reads no keys from
+  your computer, and tokens for other systems, such as Poland's KSeF, are entered in the Norman app.
 - **You confirm every payment at your bank.** Norman moves no money by itself. You approve a transfer or a
   payment run on your bank's page, or import the payment file in your bank and approve it there.
 - **Norman promotes its own plans and services in some answers.** Norman has a free plan and paid plans.

@@ -1,7 +1,7 @@
 ---
 name: pl-office-month
 description: Run a Polish accounting office's month across its clients (biuro rachunkowe) - whose JPK_V7 is ready, what is still to review, which documents are missing, whose KSeF is not connected - and prepare each JPK for its owner's approval. Use when a Polish office asks what is left this month, whose JPK is not ready, or to prepare the JPKs.
-version: 1.1.0
+version: 1.1.1
 metadata:
   openclaw:
     emoji: "🗓"
@@ -23,7 +23,7 @@ Help the Polish accounting office through the month of all its clients:
 ## Step 2: What holds each client back
 - Operations to review: name the count per client; the books are reviewed client by client, always with its `company_id`
 - Missing documents: `get_missing_documents_summary` with the client's `company_id` and the month. Check `list_document_requests` first so a client is not asked twice, then ask several clients at once with `request_documents_from_clients` (or one with `request_documents_from_client`) after the office's yes
-- KSeF: `list_client_ksef` lists the clients not connected. Where `canConnect` is true the office generates a token in the KSeF app in the client's context and connects it with `connect_client_ksef`. The token is a secret: take it only as pasted, never repeat it. `blocked: works` means the owner's own connection works and stays theirs
+- KSeF: `list_client_ksef` lists the clients not connected. Where `canConnect` is true the office generates a token in the KSeF app in the client's context and enters it in the Norman app: `connect_client_ksef` gives the link to that page. Never ask for a token in the chat. `blocked: works` means the owner's own connection works and stays theirs
 - `canPrepareJpk` false: the owner took the right away. `planIncludesJpk` false: the client's plan does not include preparing the JPK (JDG Pro and Sp. z o.o. Max do); only the owner chooses a plan. Say which, do not try another way; with the office's yes `ask_client_for_plan` (reason `books` or `filing`) asks the client to choose one
 
 ## Step 3: Prepare the JPKs for approval

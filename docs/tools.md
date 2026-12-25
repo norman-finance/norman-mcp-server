@@ -658,7 +658,7 @@ This page is generated from the server's tool list at each release.
 | `cancel_client_owner_invitation` | Cancel an owner's invitation that was not accepted: its link stops working. |  |
 | `cancel_client_person_invitation` | Cancel an invitation to a client's Norman that was not accepted: its link stops working. |  |
 | `cancel_firm_invitation` | Cancel an invitation to the office that was not accepted yet: its link stops working. |  |
-| `connect_client_ksef` | Connect a Polish client's KSeF with a token the office generated in the KSeF taxpayer app… |  |
+| `connect_client_ksef` | The page of the Norman app where the office connects a Polish client's KSeF. | reads |
 | `create_office_bot` | Make a new bot for the accounting office from its checklist (owners and managers). |  |
 | `decide_office_bot_step` | Decide where an office bot's run waits for the office. |  |
 | `delete_office_bot` | Delete one of the office's bots (owners and managers). |  |

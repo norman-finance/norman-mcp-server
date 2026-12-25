@@ -5,9 +5,8 @@ Detailed behavior and integration notes, moved from the main README. For the pro
 ## Document uploads
 
 `create_attachment.file_url`, bulk `file_urls`, and structured document imports
-accept HTTP(S) download links, including unexpired presigned S3 URLs with query
-parameters. Pass the entire link unchanged; the file host must accept the request
-without additional authorization headers. The URL downloader has no domain allowlist,
+accept an HTTP(S) download link that the user gives for the file. Pass the link
+unchanged; the file must open without a sign-in. The URL downloader has no domain allowlist,
 URL-length cap, or explicit file-size cap. Its connect/read timeout is 30 seconds
 (not a total download deadline). The separate browser upload route defaults to
 50 MiB, configurable with `MCP_UPLOAD_MAX_SIZE`; API file validation still applies.

@@ -26,7 +26,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
   read by a tool withholds them: of a month only its kind remains.
 - The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
-- The plugin for Claude and Cursor is 1.1.3: its texts name no other server than `https://mcp.norman.finance/mcp`. The
+- **Changed:** `connect_client_ksef` no longer takes a KSeF token. It returns the link to the page of the Norman app
+  where a Polish office enters its clients' tokens, so a token never passes through the chat.
+- The plugin for Claude and Cursor is 1.1.4: no skill asks for a token in the chat, and the README says so.
+- The plugin for Claude and Cursor 1.1.3: its texts name no other server than `https://mcp.norman.finance/mcp`. The
   calculators are tools of that server; the five n8n examples for the separate calculator server left this repository.
   The README says that you confirm every payment at your bank.
 - The plugin for Claude and Cursor 1.1.2: the README says that answers are not tax advice and that some of them
@@ -52,11 +55,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   and training deductions with what earlier years left of them (`research_costs`, `research_costs_before`,
   `research_group`, `training_claim`, `claims`) and the tax credits (`disabled_staff`, `severely_disabled_staff`,
   `stopped_executions`). The lines of `get_tax_report` and the EPO file follow them. Needs the API's DPPO reliefs.
-- Dutch bv: `set_vpb_answers` takes more of the corporate income tax return: whether the participation exemption applies
-  (`participations_exempt`), last year's taxable amount for a loss that goes back a year (`last_year_taxable`), dividend
-  tax carried forward (`dividend_tax_before`), the assets the investment deduction does not count
-  (`assets_without_deduction`), what comes back of it for assets sold (`disinvestment_addition`), the innovation box
-  (`innovation_benefits` or `innovation_flat_rate`), and whether the company is in a fiscal unity (`fiscal_unity`) or has
-  a financial year other than the calendar year (`other_financial_year`). Needs the API's wider Dutch corporate income tax return.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
