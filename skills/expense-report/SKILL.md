@@ -1,7 +1,7 @@
 ---
 name: expense-report
 description: Generate a detailed expense breakdown by category for a given period. Use when the user asks for an expense report, spending summary, Ausgabenübersicht, cost analysis, or wants to understand where their money is going.
-version: 1.0.1
+version: 1.1.0
 argument-hint: "[period, e.g. January 2026 or Q1 2026 or 2025]"
 metadata:
   openclaw:
@@ -41,6 +41,12 @@ If the user asks for a longer period (quarter or year), provide:
 - Categories that increased or decreased significantly
 - Recurring vs. one-time expenses
 - Largest single transactions in the period
+
+## Subscriptions
+When the user asks about subscriptions, Abos or costs that repeat, call `get_subscriptions` instead of
+deriving them from transactions. It returns one row per subscription with its cadence, last amount and
+yearly cost, and `yearlyTotal`. Name each row with `priceRise` true and give its old and new amount
+(`previousAmount`, `lastAmount`). Their page is in no menu of the web app: give its link, `openInNorman`.
 
 ## Step 5: Comparison (if possible)
 If data is available for the previous equivalent period:

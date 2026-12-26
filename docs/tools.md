@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 569 tools. Your AI client
+The hosted Norman MCP server offers 570 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -42,6 +42,7 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `create_vendor` | Create a new vendor (supplier). |  |
 | `delete_vendor` | Delete a vendor. |  |
+| `get_subscriptions` | List the company's subscriptions: business costs that repeat every month or year. | reads |
 | `get_vendor` | Get detailed information about a specific vendor. | reads |
 | `list_vendor_duplicates` | Find vendors that look like the same supplier. | reads |
 | `list_vendors` | Get a list of all vendors (suppliers) for the company. | reads |

@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- An account whose set-up in Norman is not finished says so: the results of a company's own tools carry `accountSetup`
+  with the link to finish it and what to tell the person, once in a conversation. For a Polish company the assistant asks
+  for the NIP first and puts it at the end of the link. Only the owner of the company gets it, and it stops within half a
+  minute of the set-up being finished. The answers themselves stay as they are.
+- A refusal of the plan (`subscription_required`, `trial_ended`) carries `plansUrl`, like a used-up allowance: the plan page
+  of the refused company, and in ChatGPT, Codex and apps Norman cannot name the public page about the plans.
+  `get_financial_overview` passes such a refusal on when the plan opens none of its sections.
 - Austrian GmbH and FlexCo: `record_austrian_dividend` books a profit distribution with the KESt withheld from each
   recipient, `list_austrian_dividends` reads them with the day the declaration is due, `get_ka1_file` gives a one-hour
   link to the Ka 1 for the upload in FinanzOnline and `mark_austrian_dividend_filed` records that upload. Norman sends
@@ -34,6 +41,9 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   `add_logbook_trip`, `correct_logbook_trip`, `remove_logbook_trip` and `get_driving_logbook_file`. Saved trips are
   locked; a correction or removal stays visible with its date. The page is in no menu of the web app:
   `get_driving_logbook` returns its link. Needs the API's driving logbook.
+- `get_subscriptions` lists the business costs that repeat every month or year: the yearly total, and per subscription
+  the last amount, the cost per year, when the next charge is expected and whether the price went up. Wages are left
+  out. The page is in no menu of the web app: the tool returns its link. Needs the API's subscriptions report.
 - When the month's AI allowance is used up and a plan has more changes, the refusal links to the plans: `plansUrl`, and
   the same address in the text. It is the company's plan page in Norman; ChatGPT and Codex get the public pricing page.
 - **Changed, may need an update on your side:** `start_workflow` and `schedule_workflow` are gone. Each workflow has its
@@ -50,13 +60,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
 - **Changed:** `connect_client_ksef` no longer takes a KSeF token. It returns the link to the page of the Norman app
   where a Polish office enters its clients' tokens, so a token never passes through the chat.
-- The plugin for Claude and Cursor is 1.1.4: no skill asks for a token in the chat, and the README says so.
-- The plugin for Claude and Cursor 1.1.3: its texts name no other server than `https://mcp.norman.finance/mcp`. The
-  calculators are tools of that server; the five n8n examples for the separate calculator server left this repository.
-  The README says that you confirm every payment at your bank.
-- The plugin for Claude and Cursor 1.1.2: the README says that answers are not tax advice and that some of them
-  promote Norman's own plans and services. The skills `tax-report` and `tax-deduction-finder` say the first one too.
-- The plugin for Claude and Cursor 1.1.1 names Norman's privacy policy, and the README's film moved out of it to
-  the public repository's `media` branch. The Claude plugin directory took bytes of the film for a shell command.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
