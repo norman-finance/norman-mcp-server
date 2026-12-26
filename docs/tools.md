@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 562 tools. Your AI client
+The hosted Norman MCP server offers 569 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -95,6 +95,7 @@ This page is generated from the server's tool list at each release.
 | `get_invoice_preview` | Get a visual preview of an invoice. | reads |
 | `get_invoice_settings` | Read the active company's logo and defaults for future invoices and quotes. | reads |
 | `get_recurring_invoice` | Get a recurring invoice: its template, rule, mode, status (active, paused, ended), nextRun… | reads |
+| `keep_chasing_invoice` | Put an uncollectible invoice back to overdue. Norman marks it uncollectible again when the… |  |
 | `link_transaction` | Pay an invoice with a transaction and finalize the transaction. |  |
 | `list_invoice_email_templates` | List the email wording for each document type and reminder step in one language. | reads |
 | `list_invoice_emails` | List every email to the client about an invoice or quote, newest first. | reads |
@@ -110,10 +111,12 @@ This page is generated from the server's tool list at each release.
 | `send_invoice` | Send an invoice or quote to the client by email, with the PDF attached. |  |
 | `send_invoice_overdue_reminder` | Send a payment reminder for an unpaid invoice by hand, one level above the last one. |  |
 | `skip_invoice_reminder` | Stop a planned reminder: an email with status "scheduled" from list_invoice_emails. |  |
+| `undo_invoice_write_off` | Germany only. Undo a write-off while its period is open: the bad-debt booking goes and the… |  |
 | `update_invoice` | Update invoice/quote fields, lines, dates, branding, payment or email settings. |  |
 | `update_invoice_email_settings` | Change the company's reminder rule or its own copy of client emails. |  |
 | `update_invoice_settings` | Change company defaults for future invoices and quotes. |  |
 | `update_recurring_invoice` | Update a recurring invoice: its template, its rule or its mode. |  |
+| `write_off_invoice` | Germany only. Write off an issued, unpaid invoice the client will not pay (German companie… |  |
 
 ## Offers
 
@@ -308,6 +311,7 @@ This page is generated from the server's tool list at each release.
 | `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in Fina… |  |
 | `get_income_estimate` | Austria, Czechia and the Netherlands. Sole traders in Austria, Czechia and the Netherlands… | reads |
 | `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insur… |  |
+| `get_ka1_file` | Austria only. A one-hour link to the Ka 1 (Kapitalertragsteuer-Anmeldung) of a distributio… |  |
 | `get_kleinunternehmer_limit` | Germany, Austria, Czechia and the Netherlands. Small-business limits: where a German or Au… | reads |
 | `get_swiss_vat_file` | Switzerland only. A one-hour link to the XML file (eCH-0217) of a Swiss VAT return, the MW… |  |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain word… | reads |
@@ -316,12 +320,15 @@ This page is generated from the server's tool list at each release.
 | `get_vat_entrepreneur` | Germany only. Whether the user's own German sole-trader businesses (Freiberufler, Gewerbet… | reads |
 | `get_vat_next_report` | The next VAT return: its period, VAT amount and deadline. | reads |
 | `get_vat_proportion` | Polish VAT payers with both taxed and VAT-exempt (art. | reads |
+| `list_austrian_dividends` | Austria only. GmbH and FlexCo: the recorded profit distributions (Gewinnausschüttungen), e… | reads |
 | `list_tax_office_letters` | Germany and Poland. Letters from the tax office: a German company's letters from its Finan… | reads |
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and report type. | reads |
 | `list_tax_settings` | Get list of tax settings for the current company. | reads |
 | `list_tax_states` | Germany only. Get list of available tax states. | reads |
+| `mark_austrian_dividend_filed` | Austria only. Record that the owner has uploaded the Ka 1 of a distribution in FinanzOnlin… |  |
 | `mark_tax_office_letter_handled` | For accounting offices: set the office's own state on a client's letter from the tax offic… |  |
 | `mark_tax_report_filed_elsewhere` | Record that the user filed a tax report outside Norman (a German one through Mein ELSTER,… |  |
+| `record_austrian_dividend` | Austria only. GmbH and FlexCo: record a profit distribution the shareholders have resolved… |  |
 | `request_tax_office_letter_upload` | Germany and Poland. Open an in-chat uploader for letters from the tax office, as PDF or ph… |  |
 | `resend_email_confirmation` | Mail a new confirmation link to the user's login email. |  |
 | `set_dpfo_answers` | Czechia only. Sole traders (OSVČ): store what the books cannot say about the year's DPFO (… |  |

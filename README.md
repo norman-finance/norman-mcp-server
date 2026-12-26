@@ -313,6 +313,7 @@ shows this skill finding three invoices that were already on file.
 | `categorize-transactions` | Categorize and verify bank transactions |
 | `find-receipts` | Find missing receipts from Gmail or email and attach them |
 | `overdue-reminders` | Identify overdue invoices and send payment reminders |
+| `write-off-invoice` | Resolve an invoice the client will not pay: paid another way, keep chasing or write off |
 | `expense-report` | Expense breakdown by category, top vendors, and trends |
 | `tax-deduction-finder` | Scan transactions for missed deductions and suggest fixes |
 | `monthly-reconciliation` | Full monthly close: transactions, invoices, receipts, and taxes |

@@ -5,6 +5,11 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Austrian GmbH and FlexCo: `record_austrian_dividend` books a profit distribution with the KESt withheld from each
+  recipient, `list_austrian_dividends` reads them with the day the declaration is due, `get_ka1_file` gives a one-hour
+  link to the Ka 1 for the upload in FinanzOnline and `mark_austrian_dividend_filed` records that upload. Norman sends
+  nothing itself. The social insurance number of a managing director is entered in Norman, never in the chat. Needs the
+  API's Austrian dividends.
 - Swiss companies: the VAT return (MWST-Abrechnung, effective method). `list_tax_reports` takes the type `MWST`,
   `get_tax_report` shows it box by box, and the new `get_swiss_vat_file` gives the XML file (eCH-0217) the owner uploads in
   the ePortal of the Federal Tax Administration. `mark_tax_report_filed_elsewhere` records the filing. Needs the API's
@@ -53,12 +58,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   promote Norman's own plans and services. The skills `tax-report` and `tax-deduction-finder` say the first one too.
 - The plugin for Claude and Cursor 1.1.1 names Norman's privacy policy, and the README's film moved out of it to
   the public repository's `media` branch. The Claude plugin directory took bytes of the film for a shell command.
-- The plugin for Claude and Cursor 1.1.0 names the six countries: Germany, Poland, Austria, Czechia, the
-  Netherlands and Switzerland. It is for entrepreneurs and their accountants. Its files follow the rules of the Claude
-  plugin directory: skill descriptions hold plain characters instead of escapes, five skills no longer hold a placeholder
-  for arguments, and the month-end demo tables are `.txt` files (the content is the same CSV).
-- `record_booking_payment` works for companies of every country. It was refused outside Germany, although the API records
-  these payments for Polish, Austrian, Czech and Dutch companies too. Its description says first what it does, then what
-  happens to the booking in each country.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
