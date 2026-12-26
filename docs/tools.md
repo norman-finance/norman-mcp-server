@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 560 tools. Your AI client
+The hosted Norman MCP server offers 562 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -309,6 +309,7 @@ This page is generated from the server's tool list at each release.
 | `get_income_estimate` | Austria, Czechia and the Netherlands. Sole traders in Austria, Czechia and the Netherlands… | reads |
 | `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insur… |  |
 | `get_kleinunternehmer_limit` | Germany, Austria, Czechia and the Netherlands. Small-business limits: where a German or Au… | reads |
+| `get_swiss_vat_file` | Switzerland only. A one-hour link to the XML file (eCH-0217) of a Swiss VAT return, the MW… |  |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain word… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -533,6 +534,7 @@ This page is generated from the server's tool list at each release.
 | `calculate_czech_self_employed_tax` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
 | `calculate_czech_sro_or_trade_licence` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
 | `calculate_czech_tax_calendar` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
+| `calculate_czech_travel_allowance` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
 | `calculate_czech_vat_registration` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
 | `calculate_dutch_depreciation` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |
 | `calculate_dutch_director_pay` | Calculate a what-if estimate with Norman's public calculator; it reads no account. | reads |

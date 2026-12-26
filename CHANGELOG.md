@@ -5,6 +5,23 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Swiss companies: the VAT return (MWST-Abrechnung, effective method). `list_tax_reports` takes the type `MWST`,
+  `get_tax_report` shows it box by box, and the new `get_swiss_vat_file` gives the XML file (eCH-0217) the owner uploads in
+  the ePortal of the Federal Tax Administration. `mark_tax_report_filed_elsewhere` records the filing. Needs the API's
+  Swiss VAT return, and a paid plan for the file.
+- Swiss GmbH and AG: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
+  balance sheet) serve a company on the CH_KMU chart, with the Bilanz and the Erfolgsrechnung of the Code of
+  Obligations (Art. 959a and 959b OR). The company context says what a Swiss company has. Needs the API's Swiss ledger.
+- Invoices print on the company's own letterhead. `get_invoice_settings` lists the uploaded `letterheads`, and a
+  document design takes `letterhead` (one of them, or null) and `show`, a switch for each part that prints: logo and
+  name, sender line, business address, bank details, tax numbers, fold marks, page numbers, and the number, description
+  and VAT rate of a line. Uploading a letterhead and setting its space stays in the Norman app. Needs the API's
+  letterheads, and a paid plan.
+- `create_invoice`, `create_offer`, `create_recurring_invoice` and their updates take `subject` and `opening_text`. Both,
+  like `payment_terms` and `notes`, may hold `{contact_person}`, `{client_name}`, `{invoice_number}`, `{service_date}`,
+  `{invoice_due_date}` and `{full_name}`. `update_invoice_settings` saves all four as `default_texts`. `create_invoice`
+  and `create_recurring_invoice` now leave out payment terms and notes that were not given, so that a new invoice takes
+  the saved ones; before, they sent them empty.
 - A credit note or a cancellation says what it changes on the invoice it corrects, in `changeOfTheInvoice`: the total and
   each VAT rate with a plus or a minus, and whether it takes off the whole invoice. Its own amounts keep the opposite
   sign, because Norman stores what a correction takes off.
@@ -43,17 +60,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - `record_booking_payment` works for companies of every country. It was refused outside Germany, although the API records
   these payments for Polish, Austrian, Czech and Dutch companies too. Its description says first what it does, then what
   happens to the booking in each country.
-- `set_dpfo_answers`, `set_dppo_answers`, `set_insurance_statement_answers`, `set_vpb_answers`,
-  `set_inventory_count_lines`, `finalize_inventory_count` and `record_booking_payment` are marked as destructive: they
-  overwrite saved answers or lines, remove a count's adjustments, or take a booking over. An AI app may ask before it
-  calls them.
-- German payroll: `create_payroll_person` no longer takes `tax_id_nr`. The employer enters the Steuer-ID in the Norman
-  app, and the answer links to the person's page there. An employee is saved without it, but no month can be calculated
-  until it is recorded; `list_payroll_people` and `get_payroll_person` say so in `taxIdRecorded`. Needs the API's
-  employees without a Steuer-ID.
-- Czech s.r.o.: `set_dppo_answers` takes income taxed abroad and foreign profit shares (`foreign_income`), the research
-  and training deductions with what earlier years left of them (`research_costs`, `research_costs_before`,
-  `research_group`, `training_claim`, `claims`) and the tax credits (`disabled_staff`, `severely_disabled_staff`,
-  `stopped_executions`). The lines of `get_tax_report` and the EPO file follow them. Needs the API's DPPO reliefs.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

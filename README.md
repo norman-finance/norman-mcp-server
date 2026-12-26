@@ -41,7 +41,7 @@ returns from the country of the company you work with, not from the language you
 | **[Austria](#austria-uva-and-finanzonline)** | EAR for sole traders, EKR for a GmbH or FlexCo | UVA, ZM, U 1, E 1, K 1 | You, with Norman's file for FinanzOnline |
 | **[Czechia](#czechia-dph-and-epo)** | Tax records for an OSVČ, full books for an s.r.o. | DPH, kontrolní and souhrnné hlášení, DPFO, DPPO | You, with Norman's file for the EPO portal |
 | **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
-| **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | None yet; MWST is tracked in the books | You or your fiduciary |
+| **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | MWST | You, with Norman's file for the ePortal |
 
 ## What you can do
 
@@ -252,10 +252,12 @@ You enter them in Mijn Belastingdienst and tell Norman they are filed. No tool a
 ## Switzerland: MWST and QR-bill
 
 - **Books:** the KMU chart of accounts for a GmbH or AG, a shorter chart for an Einzelfirma or a partnership, both in CHF.
-- **VAT:** MWST at 8.1, 2.6 and 3.8% on bookings and invoices.
+- **VAT:** the MWST return by the effective method, box by box, at 8.1, 2.6 and 3.8%.
 - **Invoices:** in German, French, Italian or English, with the Swiss QR-bill when the invoice is in francs and paid into a Swiss account.
 
-Norman does not prepare Swiss tax returns yet. You or your fiduciary file them from the books.
+Norman creates the XML file. You upload it and send the return in the ePortal of the Federal Tax Administration, then tell
+Norman it is filed. It does not fit a company on the net tax rate method, and Norman prepares no income or profit tax
+return for Switzerland yet.
 [Norman for Switzerland](https://norman.finance/ch/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Interactive UI inside your AI assistant
