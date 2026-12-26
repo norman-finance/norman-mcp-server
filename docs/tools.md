@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 570 tools. Your AI client
+The hosted Norman MCP server offers 578 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -303,18 +303,20 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `correct_swiss_vat_return` | Switzerland only. Open a filed Swiss VAT return (MWST) again to correct it with today's bo… |  |
 | `explain_tax_report` | Polish companies only: what a Polish tax report's figure is made of. | reads |
 | `generate_finanzamt_preview` | Germany only. Generate a test Finanzamt preview for a tax report. |  |
 | `get_company_tax_statistics` | Get tax statistics for the company. | reads |
 | `get_dutch_return_overview` | Netherlands only. A one-hour link to an overview PDF of a Dutch return's figures: the BTW… |  |
 | `get_epo_file` | Czechia only. A one-hour link to the XML file of a Czech return for the EPO, the electroni… |  |
-| `get_filed_report_changes` | Germany only. What changed in a filed UStVA since it was sent to ELSTER. | reads |
+| `get_filed_report_changes` | Germany and Switzerland. What changed in a filed VAT return since: a German company's UStV… | reads |
 | `get_finanzonline_file` | Austria only. A one-hour link to the XML file of an Austrian return for the upload in Fina… |  |
 | `get_income_estimate` | Austria, Czechia and the Netherlands. Sole traders in Austria, Czechia and the Netherlands… | reads |
 | `get_insurance_statement_file` | Czechia only. Czech sole traders (OSVČ): a one-hour link to the XML file of a yearly insur… |  |
 | `get_ka1_file` | Austria only. A one-hour link to the Ka 1 (Kapitalertragsteuer-Anmeldung) of a distributio… |  |
-| `get_kleinunternehmer_limit` | Germany, Austria, Czechia and the Netherlands. Small-business limits: where a German or Au… | reads |
-| `get_swiss_vat_file` | Switzerland only. A one-hour link to the XML file (eCH-0217) of a Swiss VAT return, the MW… |  |
+| `get_kleinunternehmer_limit` | Germany, Austria, Czechia, the Netherlands and Switzerland. | reads |
+| `get_swiss_vat_file` | Switzerland only. A one-hour link to the XML file (eCH-0217) of a Swiss VAT return (MWST,… |  |
+| `get_swiss_year_end_package` | Switzerland only. A one-hour link to the year-end package of a Swiss sole trader as a PDF:… |  |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain word… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -338,6 +340,7 @@ This page is generated from the server's tool list at each release.
 | `set_ib_answers` | Netherlands only. Sole traders (eenmanszaak) and partnerships: store what the books cannot… |  |
 | `set_insurance_statement_answers` | Czechia only. Czech sole traders (OSVČ): store what the books cannot say about the year's… |  |
 | `set_k1_answers` | Austria only. GmbH and FlexCo: store what the books cannot say about the year's K1 (Körper… |  |
+| `set_swiss_year_end_answers` | Switzerland only. Store what the books cannot say about the year of a Swiss sole trader (F… |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO)… |  |
 | `set_vpb_answers` | Netherlands only. Companies (bv): store what the books cannot say about the year's VPB, th… |  |
 | `submit_tax_report` | Germany only. Submit a tax report to the Finanzamt. |  |
@@ -345,6 +348,35 @@ This page is generated from the server's tool list at each release.
 | `update_tax_setting` | Update a tax setting for the selected company. Read its country and supported settings fir… |  |
 | `update_vat_proportion` | Set the owner's choices about the Polish VAT deduction proportion (art. |  |
 | `validate_tax_number` | Germany only. Check a German tax number (Steuernummer) with the ELSTER validator. | reads |
+
+## Registrations
+
+| Tool | What it does | |
+| :-- | :-- | :-- |
+| `create_corporate_tax_registration` | Germany only. Start the corporate Fragebogen. 400 if an active one already exists (use get… |  |
+| `create_gewerbe_registration` | Germany only. Start a Gewerbeanmeldung. 400 if one already exists (use get_gewerbe_registr… |  |
+| `generate_gewerbe_document` | Germany only. Generate the pre-filled GewA 1 PDF. |  |
+| `get_bv_founding_papers` | Netherlands only. A one-hour link to a PDF for founding a Dutch bv, filled in. | reads |
+| `get_corporate_submission_link` | Germany only. The FINAL step: hand the user over to the Norman app to review and submit. | reads |
+| `get_corporate_tax_registration` | Germany only. Get the user's corporate tax registration (Fragebogen), if any. | reads |
+| `get_corporate_tax_registration_choices` | Germany only. Get the valid values for the corporate Fragebogen enum fields (value → label… | reads |
+| `get_eenmanszaak_registration_papers` | Netherlands only. A one-hour link to a PDF with which a person starts an eenmanszaak, fill… | reads |
+| `get_gewerbe_document_preview` | Germany only. Return the first page of the generated GewA 1 as an image for the user to re… | reads |
+| `get_gewerbe_registration` | Germany only. Get the user's Gewerbeanmeldung, if any. Call this FIRST. | reads |
+| `get_gewerbe_registration_choices` | Germany only. Get the valid values for the Gewerbeanmeldung enum fields (value → label). | reads |
+| `get_gewerbe_trade_office` | Germany only. Resolve the responsible trade office (Gewerbeamt) for the business address. | reads |
+| `get_osvc_registration_form` | Czechia only. A one-hour link to a PDF with which a person becomes self-employed (OSVČ) in… | reads |
+| `get_sro_founding_papers` | Czechia only. A one-hour link to a PDF for founding a Czech s.r.o., filled in. | reads |
+| `get_verf24_file` | Austria only. A one-hour link to the Verf 24 as a PDF, filled in: the questionnaire with w… | reads |
+| `set_corporate_people` | Germany only. Replace managing directors and shareholders with the complete supplied lists… |  |
+| `suggest_gewerbe_activity` | Germany only. Reformulate a rough trade activity into precise, Gewerbeamt-ready wording. | reads |
+| `update_corporate_company` | Germany only. Section 1 (company): name, seat, addresses, contact, activity and tax office… |  |
+| `update_corporate_financials` | Germany only. Section 5 (financials): capital, start of activity, fiscal year, expected pr… |  |
+| `update_corporate_registration_details` | Germany only. Section 2 (registration): notary date and Handelsregister state. |  |
+| `update_corporate_vat_and_bank` | Germany only. Section 6 (VAT & bank): revenue forecast, Kleinunternehmer choice, taxation… |  |
+| `update_gewerbe_basic` | Germany only. Section 1 (basics): when the trade starts and whether it's a head or branch… |  |
+| `update_gewerbe_business` | Germany only. Section 2 (business): legal form, name, Betriebsstätte address, activity, li… |  |
+| `update_gewerbe_owner` | Germany only. Section 3 (owner / authorized representative): personal data, address and ma… |  |
 
 ## Poland
 
@@ -592,30 +624,6 @@ This page is generated from the server's tool list at each release.
 | `update_incorporation_company` | Germany only. Section 1/5 — company basics. Any subset of fields; provided fields are vali… |  |
 | `update_incorporation_notary_preferences` | Germany only. Section 5/5 — notary preferences (city, online vs in person). |  |
 | `update_incorporation_shareholder` | Germany only. Update a shareholder (any subset of fields). Returns the full record. |  |
-
-## Registrations
-
-| Tool | What it does | |
-| :-- | :-- | :-- |
-| `create_corporate_tax_registration` | Germany only. Start the corporate Fragebogen. 400 if an active one already exists (use get… |  |
-| `create_gewerbe_registration` | Germany only. Start a Gewerbeanmeldung. 400 if one already exists (use get_gewerbe_registr… |  |
-| `generate_gewerbe_document` | Germany only. Generate the pre-filled GewA 1 PDF. |  |
-| `get_corporate_submission_link` | Germany only. The FINAL step: hand the user over to the Norman app to review and submit. | reads |
-| `get_corporate_tax_registration` | Germany only. Get the user's corporate tax registration (Fragebogen), if any. | reads |
-| `get_corporate_tax_registration_choices` | Germany only. Get the valid values for the corporate Fragebogen enum fields (value → label… | reads |
-| `get_gewerbe_document_preview` | Germany only. Return the first page of the generated GewA 1 as an image for the user to re… | reads |
-| `get_gewerbe_registration` | Germany only. Get the user's Gewerbeanmeldung, if any. Call this FIRST. | reads |
-| `get_gewerbe_registration_choices` | Germany only. Get the valid values for the Gewerbeanmeldung enum fields (value → label). | reads |
-| `get_gewerbe_trade_office` | Germany only. Resolve the responsible trade office (Gewerbeamt) for the business address. | reads |
-| `set_corporate_people` | Germany only. Replace managing directors and shareholders with the complete supplied lists… |  |
-| `suggest_gewerbe_activity` | Germany only. Reformulate a rough trade activity into precise, Gewerbeamt-ready wording. | reads |
-| `update_corporate_company` | Germany only. Section 1 (company): name, seat, addresses, contact, activity and tax office… |  |
-| `update_corporate_financials` | Germany only. Section 5 (financials): capital, start of activity, fiscal year, expected pr… |  |
-| `update_corporate_registration_details` | Germany only. Section 2 (registration): notary date and Handelsregister state. |  |
-| `update_corporate_vat_and_bank` | Germany only. Section 6 (VAT & bank): revenue forecast, Kleinunternehmer choice, taxation… |  |
-| `update_gewerbe_basic` | Germany only. Section 1 (basics): when the trade starts and whether it's a head or branch… |  |
-| `update_gewerbe_business` | Germany only. Section 2 (business): legal form, name, Betriebsstätte address, activity, li… |  |
-| `update_gewerbe_owner` | Germany only. Section 3 (owner / authorized representative): personal data, address and ma… |  |
 
 ## Tax advisors
 

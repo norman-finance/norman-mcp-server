@@ -5,6 +5,21 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Starting a business in Czechia and the Netherlands: four tools fill in the papers as a PDF and give a one-hour link.
+  `get_osvc_registration_form` has the uniform registration form (JRF) of an OSVČ and the consent of the seat's owner,
+  `get_sro_founding_papers` what a notary and the trade office need for an s.r.o. `get_eenmanszaak_registration_papers`
+  has the answers KVK asks for, `get_bv_founding_papers` the data for the notary of a bv, and both KVK's consent form
+  for the address and the registration as an employer. Norman founds and registers nothing: the person signs the papers
+  and hands them in. No tool asks for a rodné číslo or a BSN. Needs the API's Czech and Dutch founding papers.
+- Austrian sole traders: `get_verf24_file` gives a one-hour link to the Verf 24, the form with which a new business
+  registers with the Finanzamt, filled in as a PDF. The person signs and sends it. The social insurance number is
+  written into the PDF or entered in Norman, never in the chat. Needs the API's Austrian founding form.
+- Swiss companies: the net tax rate method, corrections and the annual reconciliation of the VAT return.
+  `update_tax_setting` takes `net_tax_rate` and `net_tax_activity`, and the return and its file then follow that rate.
+  The new `correct_swiss_vat_return` opens a filed MWST again, and `get_filed_report_changes` shows what changed since.
+  `list_tax_reports` takes the type `MWST_YEAR` (Jahresabstimmung), whose file `get_swiss_vat_file` gives too.
+  `get_kleinunternehmer_limit` reads the turnover of a Swiss business without VAT against 100,000 francs. Needs the
+  API's Swiss net tax rate.
 - An account whose set-up in Norman is not finished says so: the results of a company's own tools carry `accountSetup`
   with the link to finish it and what to tell the person, once in a conversation. For a Polish company the assistant asks
   for the NIP first and puts it at the end of the link. Only the owner of the company gets it, and it stops within half a
@@ -44,21 +59,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - `get_subscriptions` lists the business costs that repeat every month or year: the yearly total, and per subscription
   the last amount, the cost per year, when the next charge is expected and whether the price went up. Wages are left
   out. The page is in no menu of the web app: the tool returns its link. Needs the API's subscriptions report.
-- When the month's AI allowance is used up and a plan has more changes, the refusal links to the plans: `plansUrl`, and
-  the same address in the text. It is the company's plan page in Norman; ChatGPT and Codex get the public pricing page.
-- **Changed, may need an update on your side:** `start_workflow` and `schedule_workflow` are gone. Each workflow has its
-  own two tools now: `start_month_end_close`, `start_monthly_reconciliation`, `start_vat_readiness`,
-  `start_invoice_to_payment` and `start_client_document_requests`, and the same five with `schedule_`. Each takes only
-  what its workflow needs. An automation that calls one of the old names, for example in n8n, gets "unknown tool" until
-  it calls the new one. Schedules made before keep running. Workflows a company wrote itself (`list_workflows` still
-  shows them) and Norman's guided setups are started in the Norman app.
-- Polish payroll: `create_polish_payroll_person` and `update_polish_payroll_person` no longer take `pesel`. It is
-  entered in the Norman app; `peselRecorded` says whether it is there.
-- Czech sole traders: `set_insurance_statement_answers` no longer takes `months`, `side_reasons` and `sickness_insured`,
-  which ask about sick pay, maternity and disability. The owner answers them on the statement's page in Norman. A report
-  read by a tool withholds them: of a month only its kind remains.
-- The resource `taxes://list` withholds rodná čísla and birth dates of a Czech DPFO, as `list_tax_reports` does.
-- **Changed:** `connect_client_ksef` no longer takes a KSeF token. It returns the link to the page of the Norman app
-  where a Polish office enters its clients' tokens, so a token never passes through the chat.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

@@ -41,7 +41,7 @@ returns from the country of the company you work with, not from the language you
 | **[Austria](#austria-uva-and-finanzonline)** | EAR for sole traders, EKR for a GmbH or FlexCo | UVA, ZM, U 1, E 1, K 1 | You, with Norman's file for FinanzOnline |
 | **[Czechia](#czechia-dph-and-epo)** | Tax records for an OSVČ, full books for an s.r.o. | DPH, kontrolní and souhrnné hlášení, DPFO, DPPO | You, with Norman's file for the EPO portal |
 | **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
-| **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | MWST | You, with Norman's file for the ePortal |
+| **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | MWST, a sole trader's year-end package | You, with Norman's file for the ePortal and its PDF for the canton |
 
 ## What you can do
 
@@ -233,6 +233,7 @@ Norman builds each return as an XML file. You upload it in FinanzOnline and tell
 - **VAT:** přiznání k DPH, kontrolní hlášení and souhrnné hlášení.
 - **Year-end:** the DPFO and the yearly statements for the ČSSZ and the health insurer for an OSVČ; the annual close and the DPPO with the účetní závěrka for an s.r.o.
 - **Through the year:** an OSVČ's income tax and insurance on the profit so far, and the turnover against the VAT registration limits.
+- **Starting out:** the uniform registration form (JRF) for an OSVČ, and the papers for the notary and the trade office for an s.r.o.
 
 Norman builds the files. You send the returns through the EPO portal and the insurance statements to the
 ČSSZ and your insurer, then tell Norman they are filed. No tool asks for a rodné číslo.
@@ -244,6 +245,7 @@ Norman builds the files. You send the returns through the EPO portal and the ins
 - **VAT:** the btw-aangifte box by box and the opgaaf ICP.
 - **Year-end:** the business figures of the income tax return; for a bv the annual close, the VPB and the lines to publish at KVK.
 - **Through the year:** an eenmanszaak's income tax and Zvw on the profit so far, and the turnover against the KOR limit.
+- **Starting out:** the answers KVK asks for from an eenmanszaak, the data for the notary of a bv, and the registration as an employer.
 
 The Belastingdienst takes no file for these returns, so Norman gives you the figures and an overview PDF.
 You enter them in Mijn Belastingdienst and tell Norman they are filed. No tool asks for a BSN.
@@ -252,12 +254,15 @@ You enter them in Mijn Belastingdienst and tell Norman they are filed. No tool a
 ## Switzerland: MWST and QR-bill
 
 - **Books:** the KMU chart of accounts for a GmbH or AG, a shorter chart for an Einzelfirma or a partnership, both in CHF.
-- **VAT:** the MWST return by the effective method, box by box, at 8.1, 2.6 and 3.8%.
+- **VAT:** the MWST return, box by box, by the effective method at 8.1, 2.6 and 3.8% or by your net tax rate (Saldosteuersatz), its
+  correction, and the annual reconciliation (Jahresabstimmung).
+- **Year-end of an Einzelfirma:** the profit by what was paid, the assets and the debts for your income tax return, on the form
+  of the canton for Zurich and Zug and on form 15a of the federal tax elsewhere, with the statements to sign as a PDF.
 - **Invoices:** in German, French, Italian or English, with the Swiss QR-bill when the invoice is in francs and paid into a Swiss account.
 
-Norman creates the XML file. You upload it and send the return in the ePortal of the Federal Tax Administration, then tell
-Norman it is filed. It does not fit a company on the net tax rate method, and Norman prepares no income or profit tax
-return for Switzerland yet.
+Norman creates the XML file of the MWST. You upload it and send the return in the ePortal of the Federal Tax Administration,
+then tell Norman it is filed. The year-end figures you copy into the tax return of your canton and hand the signed package in
+there. Norman does not work out your income tax or AHV contributions, and prepares no profit tax return for a GmbH or AG yet.
 [Norman for Switzerland](https://norman.finance/ch/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Interactive UI inside your AI assistant
