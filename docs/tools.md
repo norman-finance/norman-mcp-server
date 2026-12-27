@@ -152,7 +152,7 @@ This page is generated from the server's tool list at each release.
 | `get_bill_approval` | One bill approval request: its steps and approvers, who it waits for now, the decisions wi… | reads |
 | `get_my_company` | What the signed-in person needs to send in invoices and receipts: the company's name, curr… | reads |
 | `get_payment_run` | One payment run: status, rail, executionDate, its bills (with paymentOrderId once sent), t… | reads |
-| `get_payment_run_bank_file` | Poland: a prepared payment run as one Elixir-O file for the user to import in their bank,… |  |
+| `get_payment_run_bank_file` | Poland and the United Kingdom: a prepared payment run as one file for the user to import i… |  |
 | `list_bill_approvals` | The company's bill approval requests, newest first (at most 100): who approved or rejected… | reads |
 | `list_bills` | Get a list of bills (incoming supplier invoices / Eingangsrechnungen). | reads |
 | `list_bills_to_pay` | The company's open bills, soonest due first (at most 500), with their ageing and, per curr… | reads |

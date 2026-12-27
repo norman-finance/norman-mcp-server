@@ -5,6 +5,15 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- A changed booking says that the ledger follows by itself. Norman posts a booking from its category in the background,
+  so the ledger read right after `update_transaction` can still show the old posting for a few minutes. The result now
+  carries a `ledger` note, and `create_manual_ledger_entry`, `list_ledger_journal` and `get_ledger_account` say the same:
+  change the booking, never correct its posting by hand, or it counts twice.
+- British companies: supplier bills by sort code and account number. `create_bill`, `update_bill`, `create_recurring_bill`,
+  `update_recurring_bill`, `create_vendor` and `update_vendor` take both numbers, and `scan_bill_document` reads them.
+  `get_payment_run_bank_file` makes the upload file for Bankline (NatWest, RBS, Ulster Bank), Metro Bank or Santander
+  Connect, or a payment list for every other bank. The bills stay open until the payments appear in the company's bank
+  transactions. Needs the API's British bill files, which stay off until the United Kingdom's row has them.
 - Starting a business in Czechia and the Netherlands: four tools fill in the papers as a PDF and give a one-hour link.
   `get_osvc_registration_form` has the uniform registration form (JRF) of an OSVČ and the consent of the seat's owner,
   `get_sro_founding_papers` what a notary and the trade office need for an s.r.o. `get_eenmanszaak_registration_papers`
@@ -49,15 +58,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   `{invoice_due_date}` and `{full_name}`. `update_invoice_settings` saves all four as `default_texts`. `create_invoice`
   and `create_recurring_invoice` now leave out payment terms and notes that were not given, so that a new invoice takes
   the saved ones; before, they sent them empty.
-- A credit note or a cancellation says what it changes on the invoice it corrects, in `changeOfTheInvoice`: the total and
-  each VAT rate with a plus or a minus, and whether it takes off the whole invoice. Its own amounts keep the opposite
-  sign, because Norman stores what a correction takes off.
-- German companies can keep a driving logbook (Fahrtenbuch) for their cars: `get_driving_logbook`, `save_logbook_car`,
-  `add_logbook_trip`, `correct_logbook_trip`, `remove_logbook_trip` and `get_driving_logbook_file`. Saved trips are
-  locked; a correction or removal stays visible with its date. The page is in no menu of the web app:
-  `get_driving_logbook` returns its link. Needs the API's driving logbook.
-- `get_subscriptions` lists the business costs that repeat every month or year: the yearly total, and per subscription
-  the last amount, the cost per year, when the next charge is expected and whether the price went up. Wages are left
-  out. The page is in no menu of the web app: the tool returns its link. Needs the API's subscriptions report.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
