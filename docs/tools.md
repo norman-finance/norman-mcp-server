@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 578 tools. Your AI client
+The hosted Norman MCP server offers 581 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -269,6 +269,7 @@ This page is generated from the server's tool list at each release.
 | `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_… | reads |
 | `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger (Austria: EKR, Czechia: CZ_… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal links. | reads |
+| `get_swiss_accounts_notes` | Switzerland only. What a Swiss GmbH or AG states in the notes (Anhang) of its annual accou… | reads |
 | `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. | reads |
 | `list_assets` | List the fixed-asset register: cost, account, useful life, takeover value and book value o… | reads |
 | `list_chart_of_accounts` | Search and page through the selected company's account master: its own accounts, active or… | reads |
@@ -280,6 +281,7 @@ This page is generated from the server's tool list at each release.
 | `prepare_accounting_cutover_accounts` | Germany only. Create or map the source accounts a cutover preview listed for review. |  |
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or e… |  |
+| `set_swiss_accounts_notes` | Switzerland only. Store what the books of a Swiss GmbH or AG cannot say for the notes (Anh… |  |
 | `switch_account_framework` | Germany only. Switch SKR framework with the same explicit confirmation used by the Norman… |  |
 | `update_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. |  |
 | `update_asset` | Edit an asset through the audited Asset service. |  |
@@ -316,7 +318,7 @@ This page is generated from the server's tool list at each release.
 | `get_ka1_file` | Austria only. A one-hour link to the Ka 1 (Kapitalertragsteuer-Anmeldung) of a distributio… |  |
 | `get_kleinunternehmer_limit` | Germany, Austria, Czechia, the Netherlands and Switzerland. | reads |
 | `get_swiss_vat_file` | Switzerland only. A one-hour link to the XML file (eCH-0217) of a Swiss VAT return (MWST,… |  |
-| `get_swiss_year_end_package` | Switzerland only. A one-hour link to the year-end package of a Swiss sole trader as a PDF:… |  |
+| `get_swiss_year_end_package` | Switzerland only. A one-hour link to the year-end package of a Swiss business as a PDF. |  |
 | `get_tax_office_letter` | Germany and Poland. One letter from the tax office with Norman's explanation in plain word… | reads |
 | `get_tax_offices` | Search German tax offices (Finanzämter) by name, town or postcode. | reads |
 | `get_tax_report` | Retrieve a specific tax report. | reads |
@@ -340,6 +342,7 @@ This page is generated from the server's tool list at each release.
 | `set_ib_answers` | Netherlands only. Sole traders (eenmanszaak) and partnerships: store what the books cannot… |  |
 | `set_insurance_statement_answers` | Czechia only. Czech sole traders (OSVČ): store what the books cannot say about the year's… |  |
 | `set_k1_answers` | Austria only. GmbH and FlexCo: store what the books cannot say about the year's K1 (Körper… |  |
+| `set_swiss_company_return_answers` | Switzerland only. Store what the books cannot say for the tax return of a Swiss GmbH or AG… |  |
 | `set_swiss_year_end_answers` | Switzerland only. Store what the books cannot say about the year of a Swiss sole trader (F… |  |
 | `set_tax_report_deadline_extension` | Germany only. German companies: record a deadline extension (Fristverlängerung, § 109 AO)… |  |
 | `set_vpb_answers` | Netherlands only. Companies (bv): store what the books cannot say about the year's VPB, th… |  |
