@@ -107,6 +107,10 @@ Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
 [Netherlands](https://norman.finance/nl/tools), or a
 [month-end review with made-up data](docs/month-end-demo/README.md).
 
+**[Five n8n workflows](docs/n8n/README.md)** compare German trade tax, split German and Polish
+VAT, and estimate Polish take-home income and employer costs. Import a JSON file and run
+the two fictional examples. No account is needed.
+
 Your company sets the accounting context. Use `list_companies` and `switch_company` to change it;
 `company://current` names its country, currency, legal form and chart of accounts.
 
