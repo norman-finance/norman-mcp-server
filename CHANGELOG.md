@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `create_invoice`, `update_invoice` and `create_offer` take `order_reference`: the order number the client issued. It is
+  printed on the PDF and sent in the e-invoice (EN 16931 BT-13), over Peppol and in KSeF. The invoice made from an offer
+  keeps it; a copied or recurring invoice starts without one. Needs the API's order number on invoices.
+- British companies: eight `calculate_uk_*` tools, in pounds and by tax year. The company context names the British chart,
+  VAT rates and numbers; the `tax-report` skill has the rules and deadlines at HMRC and Companies House.
+- The overview PDF of a Dutch return no longer names the Pro plan: the plan depends on the legal form. A refusal names
+  the plan and says when it comes with yearly billing only.
 - British limited companies: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
   balance sheet, cash book) open for a company on the chart GB_LTD, with the statements in the small companies' formats
   of the Companies Act 2006. The new `get_british_financial_years` lists the company's own financial years, and
@@ -22,11 +29,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   `get_payment_run_bank_file` makes the upload file for Bankline (NatWest, RBS, Ulster Bank), Metro Bank or Santander
   Connect, or a payment list for every other bank. The bills stay open until the payments appear in the company's bank
   transactions. Needs the API's British bill files, which stay off until the United Kingdom's row has them.
-- Starting a business in Czechia and the Netherlands: four tools fill in the papers as a PDF and give a one-hour link.
-  `get_osvc_registration_form` has the uniform registration form (JRF) of an OSVČ and the consent of the seat's owner,
-  `get_sro_founding_papers` what a notary and the trade office need for an s.r.o. `get_eenmanszaak_registration_papers`
-  has the answers KVK asks for, `get_bv_founding_papers` the data for the notary of a bv, and both KVK's consent form
-  for the address and the registration as an employer. Norman founds and registers nothing: the person signs the papers
-  and hands them in. No tool asks for a rodné číslo or a BSN. Needs the API's Czech and Dutch founding papers.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

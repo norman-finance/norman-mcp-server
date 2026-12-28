@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 585 tools. Your AI client
+The hosted Norman MCP server offers 593 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -568,43 +568,51 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
-| `calculate_austrian_depreciation` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_flat_rate_comparison` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_profit_allowance` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_self_employed_net_income` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_svs_contributions` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_tax_calendar` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_austrian_travel_allowance` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_depreciation` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_dividend_or_director_pay` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_flat_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_self_employed_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_sro_or_trade_licence` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_tax_calendar` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_travel_allowance` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_czech_vat_registration` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_depreciation` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_director_pay` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_hourly_rate` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_hours_test` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_kor_check` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_legal_form_comparison` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_self_employed_net_income` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_tax_calendar` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_dutch_vat` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_company_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_depreciation` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_income_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_self_employed_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_trade_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_german_vat` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_company_dividend` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_depreciation` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_employment_cost` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_jdg_annual_tax` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_sole_shareholder_zus` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_vat` | Calculate a what-if estimate with Norman's public calculator;… | reads |
-| `calculate_polish_zus_monthly` | Calculate a what-if estimate with Norman's public calculator;… | reads |
+| `calculate_austrian_depreciation` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_flat_rate_comparison` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_profit_allowance` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_self_employed_net_income` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_svs_contributions` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_tax_calendar` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_austrian_travel_allowance` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_depreciation` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_dividend_or_director_pay` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_flat_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_self_employed_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_sro_or_trade_licence` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_tax_calendar` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_travel_allowance` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_czech_vat_registration` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_depreciation` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_director_pay` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_hourly_rate` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_hours_test` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_kor_check` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_legal_form_comparison` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_self_employed_net_income` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_tax_calendar` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_dutch_vat` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_company_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_depreciation` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_income_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_self_employed_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_trade_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_german_vat` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_company_dividend` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_depreciation` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_employment_cost` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_jdg_annual_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_sole_shareholder_zus` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_vat` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_polish_zus_monthly` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_corporation_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_director_pay` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_dividend_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_legal_form_comparison` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_mtd_check` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_self_assessment_calendar` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_self_assessment_penalty` | What-if estimate by Norman's public calculator; it reads no… | reads |
+| `calculate_uk_sole_trader_tax` | What-if estimate by Norman's public calculator; it reads no… | reads |
 | `generate_polish_document` | Prepare a Polish document at the user's request. |  |
 | `get_polish_form` | Get a form's current version, required fields, limits,… | reads |
 | `list_polish_forms` | Find Polish forms, PIT/VAT/ZUS guides and generators for… | reads |
