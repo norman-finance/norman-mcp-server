@@ -20,6 +20,8 @@ Use the existing Norman tools to complete the request. Respond in the user's lan
 
 ## Public calculations
 
+For a request to calculate without signing in, offer the [public calculator guide](https://github.com/norman-finance/norman-mcp-server/blob/main/docs/calculators-and-forms.md). That separate service exposes `norman_pl_zus_monthly`, `norman_pl_vat` and `norman_de_vat` with an explicit country. Only use tools available in the current client. The steps below describe the connected Norman `calculate_*` tools.
+
 1. Resolve requested country, year and legal form. Use existing company context only when the request concerns that company; a hypothetical Polish scenario must not be replaced with the selected German company's jurisdiction. Never change company selection for public arithmetic.
 2. Pick the calculator tool for that country and topic. Follow its input schema and description; ask one concise question for missing required or conditional inputs, including user-confirmed tax regime, VAT rate or relief eligibility. A tool supports only the years its schema lists. Never substitute one for an unsupported year.
 3. Send only the tool's own fields: numbers, booleans, enums and the dates it asks for (YYYY-MM-DD), with nested numeric details when required. The tool knows its country. Amounts are major currency units. Do not send names, email, NIP/PESEL, BSN, UTR, National Insurance numbers, tax identifiers, account IDs, documents or the whole conversation. Do not classify a ryczałt rate or determine relief eligibility for the user.

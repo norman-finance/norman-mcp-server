@@ -73,13 +73,19 @@ The figures in the film are examples.
 
 ## Get started
 
+**[Free tax calculators via MCP](docs/calculators-and-forms.md)** work without a Norman login or API key.
+Try Polish ZUS or German and Polish VAT with fictional amounts. The guide includes prompts,
+sample results and a Docker import.
+
+**To work with your company's books, connect Norman Finance with OAuth.**
+
 1. [Create a Norman account](https://app.norman.finance/sign-up?utm_source=mcp_server), or use the one you have.
 2. Add Norman from your AI app's directory, or as a remote HTTP MCP server at `https://mcp.norman.finance/mcp`.
 3. Sign in to Norman when the app asks, then confirm the company you want to work with.
 
 Norman works with Claude, ChatGPT, Gemini CLI, Grok, Perplexity, Mistral Vibe, Microsoft
 Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
-[Setup for each of them](docs/connecting.md) · [Anleitung auf Deutsch](https://norman.finance/de/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask) · [Instrukcja po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#ask)
+[Setup for each of them](docs/connecting.md) · [Anleitung auf Deutsch](https://norman.finance/de/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#connect) · [Instrukcja po polsku](https://norman.finance/pl/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup#connect)
 
 **Claude Code**
 
@@ -101,7 +107,7 @@ Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
 }
 ```
 
-**No account yet?** Try the free calculators on Norman's website for
+You can also use Norman's web calculators for
 [Germany](https://norman.finance/de/en/tools), [Poland](https://norman.finance/pl/narzedzia),
 [Austria](https://norman.finance/at/rechner), [Czechia](https://norman.finance/cz/kalkulacky) and the
 [Netherlands](https://norman.finance/nl/tools), or a
@@ -400,6 +406,7 @@ limits are documented in the linked guides.
 | Guide | Contents |
 | :-- | :-- |
 | [Connect your AI client](docs/connecting.md) | Hosted OAuth and client installs |
+| [Free tax calculators](docs/calculators-and-forms.md) | ZUS and VAT examples without login |
 | [All tools](docs/tools.md) | Every tool the hosted server offers, by area |
 | [Polish accounting](docs/polish-accounting.md) | KPiR, full books, JPK, estimates, filing status and limits |
 | [Tool workflows](docs/tool-workflows.md) | Invoice settings, emails, uploads, company formation and DATEV details |

@@ -1,5 +1,7 @@
 # Connect Norman to your AI assistant
 
+For hypothetical ZUS or VAT estimates, [use the free calculators](calculators-and-forms.md) without a Norman login. The steps below connect your company.
+
 Before connecting, [create a free Norman account](https://app.norman.finance/sign-up?utm_source=mcp_server) if you don't have one yet. Log in with your Norman credentials via OAuth — your password never touches the AI.
 
 For a Polish business, use [Polish signup](https://app.norman.finance/sign-up?country=PL&lang=pl&utm_source=mcp_server).
