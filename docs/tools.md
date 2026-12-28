@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 581 tools. Your AI client
+The hosted Norman MCP server offers 585 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -87,6 +87,7 @@ This page is generated from the server's tool list at each release.
 | `create_delivery_note` | Make a delivery note (Lieferschein) from an issued invoice or an approved quote. |  |
 | `create_invoice` | Create a new invoice. Ask for additional information if needed, for example: - If the clie… |  |
 | `create_recurring_invoice` | Set up a recurring invoice: a template and a rule. Norman makes nothing in advance. |  |
+| `create_write_off_slip` | Germany only. Make the slip (Ausbuchungsbeleg) of a written-off invoice that has none: wri… |  |
 | `delete_invoice_draft` | Delete a draft of an invoice, quote, credit note or delivery note, or an issued credit not… |  |
 | `duplicate_invoice` | Copy an invoice or a quote into a new draft of the same kind. |  |
 | `end_recurring_invoice` | End a recurring invoice for good, including ongoing contract billing. |  |
@@ -261,6 +262,7 @@ This page is generated from the server's tool list at each release.
 | `get_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. | reads |
 | `get_annual_close_workbook` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. | reads |
 | `get_asset` | Get an asset including source transaction, useful life and annual depreciation. | reads |
+| `get_british_financial_years` | United Kingdom only. A British limited company's financial years up to today, the newest f… | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and the Kasse account. | reads |
 | `get_dutch_audit_file` | Netherlands only. The company's bookings of a period as an XML Auditfile Financieel (XAF)… |  |
 | `get_ebilanz_positions` | Germany only. List the E-Bilanz positions an account of this type may be assigned (GmbH/UG… | reads |
@@ -281,6 +283,7 @@ This page is generated from the server's tool list at each release.
 | `prepare_accounting_cutover_accounts` | Germany only. Create or map the source accounts a cutover preview listed for review. |  |
 | `preview_accounting_cutover` | Germany (DATEV) and Poland (sp. z o.o., PL_FULL opening balance). | reads |
 | `reverse_manual_ledger_entry` | Germany only. Correct a manual posting by Storno; the original entry is never deleted or e… |  |
+| `set_british_financial_year` | United Kingdom only. Set when a British limited company ends its financial year, and the d… |  |
 | `set_swiss_accounts_notes` | Switzerland only. Store what the books of a Swiss GmbH or AG cannot say for the notes (Anh… |  |
 | `switch_account_framework` | Germany only. Switch SKR framework with the same explicit confirmation used by the Norman… |  |
 | `update_annual_close_entry` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o. |  |
@@ -359,6 +362,7 @@ This page is generated from the server's tool list at each release.
 | `create_corporate_tax_registration` | Germany only. Start the corporate Fragebogen. 400 if an active one already exists (use get… |  |
 | `create_gewerbe_registration` | Germany only. Start a Gewerbeanmeldung. 400 if one already exists (use get_gewerbe_registr… |  |
 | `generate_gewerbe_document` | Germany only. Generate the pre-filled GewA 1 PDF. |  |
+| `get_austrian_founding_papers` | Austria only. A one-hour link to a PDF for founding an Austrian GmbH or FlexCo, filled in.… | reads |
 | `get_bv_founding_papers` | Netherlands only. A one-hour link to a PDF for founding a Dutch bv, filled in. | reads |
 | `get_corporate_submission_link` | Germany only. The FINAL step: hand the user over to the Norman app to review and submit. | reads |
 | `get_corporate_tax_registration` | Germany only. Get the user's corporate tax registration (Fragebogen), if any. | reads |

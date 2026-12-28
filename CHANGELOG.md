@@ -5,6 +5,14 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- British limited companies: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
+  balance sheet, cash book) open for a company on the chart GB_LTD, with the statements in the small companies' formats
+  of the Companies Act 2006. The new `get_british_financial_years` lists the company's own financial years, and
+  `set_british_financial_year` sets the month they end with and the day of the incorporation. Norman files nothing in the
+  United Kingdom. Needs the API's British company ledger.
+- Founding an Austrian GmbH or FlexCo: `get_austrian_founding_papers` gives a one-hour link to a filled-in PDF: the data
+  for the notary, the form NeuFö 2 that waives the court fees, or the questionnaire Verf 15 for the Finanzamt. Norman
+  founds nothing and sends nothing. It asks for no social insurance number. Needs the API's Austrian company founding.
 - A changed booking says that the ledger follows by itself. Norman posts a booking from its category in the background,
   so the ledger read right after `update_transaction` can still show the old posting for a few minutes. The result now
   carries a `ledger` note, and `create_manual_ledger_entry`, `list_ledger_journal` and `get_ledger_account` say the same:
@@ -48,15 +56,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - Swiss GmbH and AG: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
   balance sheet) serve a company on the CH_KMU chart, with the Bilanz and the Erfolgsrechnung of the Code of
   Obligations (Art. 959a and 959b OR). The company context says what a Swiss company has. Needs the API's Swiss ledger.
-- Invoices print on the company's own letterhead. `get_invoice_settings` lists the uploaded `letterheads`, and a
-  document design takes `letterhead` (one of them, or null) and `show`, a switch for each part that prints: logo and
-  name, sender line, business address, bank details, tax numbers, fold marks, page numbers, and the number, description
-  and VAT rate of a line. Uploading a letterhead and setting its space stays in the Norman app. Needs the API's
-  letterheads, and a paid plan.
-- `create_invoice`, `create_offer`, `create_recurring_invoice` and their updates take `subject` and `opening_text`. Both,
-  like `payment_terms` and `notes`, may hold `{contact_person}`, `{client_name}`, `{invoice_number}`, `{service_date}`,
-  `{invoice_due_date}` and `{full_name}`. `update_invoice_settings` saves all four as `default_texts`. `create_invoice`
-  and `create_recurring_invoice` now leave out payment terms and notes that were not given, so that a new invoice takes
-  the saved ones; before, they sent them empty.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

@@ -20,6 +20,7 @@ Help the office bring its clients in. Only the office's owner or a manager adds 
 
 ## Step 2: Set their taxes up
 - Ask what onboarding would ask the owner: `vat_status` (vat or exempt) and `vat_frequency`; a Polish JDG's `tax_regime` (progressive = skala, flat = liniowy, ryczalt) and `zus_relief`; a Polish sp. z o.o.'s CIT rate (`cit_small` 9%, `cit_standard` 19%)
+- A German sole trader's or partnership's ledger starts on 1 January of `bookkeeping_start`'s year, this year by default. Ask which year the office starts with, above all in January, when it still books the year before
 - A Polish client's books in Norman start in `bookkeeping_start`'s month, this month by default: earlier months stay with whoever kept them
 
 ## Step 3: Add them, with the office's yes

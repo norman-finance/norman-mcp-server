@@ -33,9 +33,10 @@ Help the user decide what happens to an invoice that stays unpaid. Norman sets t
   - `books: false`: the company never counted the unpaid invoice as income and owed no VAT on it (EÜR on Ist, Kleinunternehmer), so taxes do not change; Norman only closes the invoice
 - Name `writeOff.day` as the booking date. It is today, or the first open day when today is in a filed or closed period
 - The VAT belongs to the month in which the money was lost. When the client refused or became insolvent in an earlier month that is filed already, say that Norman does not reopen it: a corrected return for that month is a question for the tax advisor
-- Call `write_off_invoice` only after the user says yes. The client gets no email and sees nothing
+- Call `write_off_invoice` with the `reason` only after the user says yes. The client gets no email and sees nothing
 
 ## After a write-off
+- Norman makes a slip (Ausbuchungsbeleg) in German with the amounts and the reason, for the tax advisor. It is the document of the booking and goes into the DATEV export with it. Seconds after the write-off `get_invoice` names it as `writeOff.slip`; `get_attachment_preview` opens it. With `slip: null` some seconds after the write-off, or on an invoice written off before Norman made slips, `create_write_off_slip` makes it with the `reason`; the booking stays as it is. Never undo a write-off and write it off again for a slip: that can move the loss and its VAT to another month
 - A payment that comes in later is never matched on its own. When the user confirms it, link it with `link_transaction` or `record_invoice_payment`: Norman books it as income from a written-off receivable, with its VAT in the payment month
 - A payment dated before the write-off is no late payment, and Norman refuses it: `undo_invoice_write_off`, then link it
 - `undo_invoice_write_off` works while the month of the write-off is open; the invoice gets back the status it had
