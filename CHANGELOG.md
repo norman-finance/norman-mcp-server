@@ -5,6 +5,17 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `update_document_vat_statement` takes `half_proportion`: a car used also privately that serves both taxed and VAT-exempt
+  sales deducts the year's proportion of half the VAT. Needs the API's new share.
+- A change that takes longer than the server waits no longer answers "try again later". It says that Norman goes on with
+  it, that a look right after may still show the old state, and not to repeat it.
+- Austrian companies: `get_rzl_file` links to a period's bookings for the tax adviser's RZL. Needs the API's RZL export.
+- `list_invoice_email_templates`, `save_invoice_email_template` and `reset_invoice_email_template` take Czech, French,
+  Dutch and Swedish.
+- `record_invoice_payment` takes a part `amount` in every country, and `link_transaction` leaves an invoice open for the
+  rest of a part payment; a cancellation or credit note takes its refund. Needs the API's part payments in every country.
+- The new `get_receipts_inbox` returns the company's receipts address and, for its owner, the confirmation links Gmail
+  mailed there when a mailbox asked to forward to it. Needs the API's Gmail forwarding requests.
 - `create_invoice`, `update_invoice` and `create_offer` take `order_reference`: the order number the client issued. It is
   printed on the PDF and sent in the e-invoice (EN 16931 BT-13), over Peppol and in KSeF. The invoice made from an offer
   keeps it; a copied or recurring invoice starts without one. Needs the API's order number on invoices.
@@ -20,14 +31,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - Founding an Austrian GmbH or FlexCo: `get_austrian_founding_papers` gives a one-hour link to a filled-in PDF: the data
   for the notary, the form NeuFö 2 that waives the court fees, or the questionnaire Verf 15 for the Finanzamt. Norman
   founds nothing and sends nothing. It asks for no social insurance number. Needs the API's Austrian company founding.
-- A changed booking says that the ledger follows by itself. Norman posts a booking from its category in the background,
-  so the ledger read right after `update_transaction` can still show the old posting for a few minutes. The result now
-  carries a `ledger` note, and `create_manual_ledger_entry`, `list_ledger_journal` and `get_ledger_account` say the same:
-  change the booking, never correct its posting by hand, or it counts twice.
-- British companies: supplier bills by sort code and account number. `create_bill`, `update_bill`, `create_recurring_bill`,
-  `update_recurring_bill`, `create_vendor` and `update_vendor` take both numbers, and `scan_bill_document` reads them.
-  `get_payment_run_bank_file` makes the upload file for Bankline (NatWest, RBS, Ulster Bank), Metro Bank or Santander
-  Connect, or a payment list for every other bank. The bills stay open until the payments appear in the company's bank
-  transactions. Needs the API's British bill files, which stay off until the United Kingdom's row has them.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

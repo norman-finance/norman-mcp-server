@@ -1,7 +1,7 @@
 ---
 name: find-receipts
 description: Find and attach missing receipts for business transactions. Search Gmail, email, or other sources for invoices and receipts, then upload them to Norman. Use when the user asks about missing receipts, Belege, attaching documents, or finding invoices from emails.
-version: 1.0.6
+version: 1.0.7
 argument-hint: "[transaction description or vendor name]"
 metadata:
   openclaw:
@@ -37,6 +37,9 @@ Guide the user to find receipts from various sources:
   - Google: `from:payments-noreply@google.com`
   - Apple: `from:apple subject:receipt`
   - Amazon: `from:auto-confirm@amazon subject:Bestellung`
+
+**Automatic forwarding from Gmail:**
+- For invoices that keep arriving in Gmail, offer to forward them: `get_receipts_inbox` returns the company's receipts address. The user adds it in Gmail under Settings → Forwarding and POP/IMAP, calls the tool again for Google's confirmation link, opens the link themselves, and then adds a Gmail filter that forwards invoices only.
 
 **Other sources:**
 - Check vendor portals (suggest logging into the vendor's website to download invoices)

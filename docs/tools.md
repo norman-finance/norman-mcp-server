@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 593 tools. Your AI client
+The hosted Norman MCP server offers 595 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data.
 
@@ -236,6 +236,7 @@ This page is generated from the server's tool list at each release.
 | `delete_attachment` | Delete an attachment — e.g. an orphan receipt/invoice with no… |  |
 | `get_attachment_preview` | Download an attachment and return it as an inline image. | reads |
 | `get_file_upload_status` | Read this user's upload panel result, including per-document… | reads |
+| `get_receipts_inbox` | The company's receipts address and the Gmail mailboxes waiting… | reads |
 | `link_attachment_transaction` | Link a transaction to an attachment: the document becomes the… |  |
 | `list_attachments` | Search saved purchase invoices and receipts (not outgoing… | reads |
 | `request_datev_file_upload` | Germany only. Open an in-chat uploader for DATEV booking… |  |
@@ -271,6 +272,7 @@ This page is generated from the server's tool list at each release.
 | `get_ledger_balance_sheet` | Germany, and a company elsewhere whose chart keeps this ledger… | reads |
 | `get_ledger_profit_and_loss` | Germany, and a company elsewhere whose chart keeps this ledger… | reads |
 | `get_manual_ledger_entry` | Germany only. Get a manual posting and its immutable reversal… | reads |
+| `get_rzl_file` | Austria only. The company's bookings of a period as an import… |  |
 | `get_swiss_accounts_notes` | Switzerland only. What a Swiss GmbH or AG states in the notes… | reads |
 | `list_annual_closes` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech s.r.o.… | reads |
 | `list_assets` | List the fixed-asset register: cost, account, useful life,… | reads |
