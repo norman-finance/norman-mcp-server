@@ -5,6 +5,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `update_transaction` and `pay_booking` say how one payment covers several invoices: an open booking per invoice, each
+  paid by the payment with its amount. Lines of one booking share its date and its VAT return.
 - `update_document_vat_statement` takes `half_proportion`: a car used also privately that serves both taxed and VAT-exempt
   sales deducts the year's proportion of half the VAT. Needs the API's new share.
 - A change that takes longer than the server waits no longer answers "try again later". It says that Norman goes on with
@@ -28,8 +30,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   of the Companies Act 2006. The new `get_british_financial_years` lists the company's own financial years, and
   `set_british_financial_year` sets the month they end with and the day of the incorporation. Norman files nothing in the
   United Kingdom. Needs the API's British company ledger.
-- Founding an Austrian GmbH or FlexCo: `get_austrian_founding_papers` gives a one-hour link to a filled-in PDF: the data
-  for the notary, the form NeuFö 2 that waives the court fees, or the questionnaire Verf 15 for the Finanzamt. Norman
-  founds nothing and sends nothing. It asks for no social insurance number. Needs the API's Austrian company founding.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
