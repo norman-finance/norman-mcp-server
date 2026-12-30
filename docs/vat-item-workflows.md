@@ -23,7 +23,7 @@ Attach the invoice first. On its item select `DOMESTIC_INPUT_VAT`, the invoice's
 
 The documented value is the invoice's full EUR input VAT before the deductible business share. `professionalUsePart` is 0 through 1; the ledger and reports apply it once. Zero documented VAT and zero business share are valid and distinct from missing values. The server rejects fixed VAT for reverse charge, output VAT, foreign VAT, missing/foreign-company documents, and amounts exceeding the converted gross item amount.
 
-FX conversion preserves this EUR source value, including when workers run again. Source document/value changes affect audit and ledger fingerprints. Historical inherited hashes retain their previous format. Supporting VAT documents are included in document exports. DATEV exports exact EUR expense/VAT legs, with BU 40 on the expense leg to suppress automatic VAT and no automatic tax key on the explicit VAT leg. This follows DATEV's [automatic-account suppression convention](https://apps.datev.de/help-center/documents/0907051); acceptance in an actual DATEV installation remains a release check.
+FX conversion preserves this EUR source value. Supporting VAT documents are included in document exports. DATEV exports exact EUR expense/VAT legs, with BU 40 on the expense leg to suppress automatic VAT and no automatic tax key on the explicit VAT leg. This follows DATEV's [automatic-account suppression convention](https://apps.datev.de/help-center/documents/0907051); acceptance in an actual DATEV installation remains a release check.
 
 To return to automatic calculation explicitly send `vatAmountMode: AUTO`, `documentedVatAmountEur: null`, and `vatDocumentId: null`. When clearing the entire tax override also send `taxTreatment: null`. To delete a protected item, first clear its override and save, then remove it. A client that cannot preserve item identity receives a validation error instead of silently deleting tax details. Verified/locked financial data cannot be edited in place.
 
@@ -53,13 +53,7 @@ Draft UStVA and annual-VAT detail/list responses calculate current totals and li
 
 `create_transaction` / `update_transaction` item objects use snake_case: `public_id`, `tax_treatment`, `vat_amount_mode`, `documented_vat_amount_eur` (decimal string), `vat_document_id`, `professional_use_part`, and `metadata`. Read existing items before updating and pass the full list. Costs may use positive document orientation with negative discounts; the tool normalizes the whole list for expenses/refunds while keeping discount signs. `create_manual_ledger_entry` uses `tax_role` and `tax_correction_reason` with the same semantics as above.
 
-## Rollout and compatibility
-
-Deploy additive migrations 0196/0197 after the existing 0195 explicit-rate migration, compatible API and every currency/OCR/repair worker first, then the web/mobile/MCP clients. The manual-correction patch can ship independently. The documented-VAT API patch is stacked on item treatment. Once documented values exist, do not roll back to old workers that do not understand them. Disabling controls does not protect stored source values; use a compatible rollback or forward fix.
-
-Recalculate only the relevant company's draft reports after reviewing a scoped preview. Do not rewrite original/manual records, filed snapshots or locked periods. Existing ambiguous historical 0% split rows need review; the migration does not guess their treatment. Local regression and ERiC validation are distinct from deployment, customer-data verification and an actual DATEV import.
-
-### DATEV scope for nonstandard deductions
+## DATEV scope for nonstandard deductions
 
 Explicit German input-VAT items export their actual EUR ledger legs for both automatic and documented amounts, including partial deductions and open vendor accounts. Fully deductible RC items keep their normal keys; services without input deduction use the corresponding non-deductible key. Partial RC deduction and EU acquisitions without deduction are rejected by DATEV export with a clear error until their export representation is validated. They remain available in the ledger/GDPdU and VAT calculations. The export must never silently claim full input VAT for such an item.
 

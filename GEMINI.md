@@ -1,7 +1,7 @@
 # Norman Finance
 
 Use the Norman Finance MCP tools for bookkeeping, accounting, invoicing,
-documents, reports and tax workflows for European businesses. Authenticate with
+documents, reports and tax workflows for businesses in Europe and the United States. Authenticate with
 the user's Norman account when prompted; credentials must never be requested in
 chat.
 

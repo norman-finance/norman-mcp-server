@@ -38,13 +38,13 @@ Omit `document_design`, `font`, and `color_schema` to inherit saved branding. On
 
 Use `update_invoice` for an invoice or quote, `update_recurring_invoice` for a schedule, and `update_invoice_settings` for future document defaults. Their typed `changes` object accepts camelCase or snake_case field names. Unset fields stay unchanged; explicit `false`, `0`, empty strings and valid nulls keep their meaning. A partial document design keeps the document's other saved controls; changing its template starts from that template's defaults. Keep existing line IDs when editing lines. Rates use minor currency units; the API calculates totals. Only set `isToSend` when sending is intended.
 
-Use `cancel_invoice`, `create_credit_note` and `create_delivery_note` for documents derived from an existing invoice or an approved quote; each links back to its source, and a cancelled invoice is read-only afterwards. `duplicate_invoice` copies an invoice or quote into a fresh draft without a link. `delete_invoice_draft` deletes a draft in two calls: the first shows it, the second, with `confirmed` and the `version` from the first after the user's yes, deletes it and frees its number. A document changed or issued in between is shown again instead. The tool also deletes an issued credit note or cancellation invoice made by mistake, and its invoice is then as before; the API refuses one with a linked payment and one in a filed or closed period. Issued invoices are never deleted. API keys need `read_invoices` for template/settings reads and `write_invoices` for edits. Settings updates use the invoice-specific endpoint and cannot edit other company fields. Deploy the matching invoice API endpoints before deploying this MCP version.
+Use `cancel_invoice`, `create_credit_note` and `create_delivery_note` for documents derived from an existing invoice or an approved quote; each links back to its source, and a cancelled invoice is read-only afterwards. `duplicate_invoice` copies an invoice or quote into a fresh draft without a link. `delete_invoice_draft` deletes a draft in two calls: the first shows it, the second, with `confirmed` and the `version` from the first after the user's yes, deletes it and frees its number. A document changed or issued in between is shown again instead. The tool also deletes an issued credit note or cancellation invoice made by mistake, and its invoice is then as before; the API refuses one with a linked payment and one in a filed or closed period. Issued invoices are never deleted. API keys need `read_invoices` for template/settings reads and `write_invoices` for edits. Settings updates use the invoice-specific endpoint and cannot edit other company fields.
 
 ## Client emails and payment reminders
 
 `send_invoice` and `send_invoice_overdue_reminder` use the company's email template when `subject` and `body` are left out; `additional_emails` go out as CC, and the company's own copy follows its setting unless `is_send_to_company` is given. `list_invoice_emails` returns every email about a document with its delivery status and the reminder the rule sends next. A send that fails at once returns an error with the reason; otherwise `email.status` is `sent`, or `queued` while Norman retries. A dunning fee is shown in the reminder with the total and is paid by bank transfer: a reminder with a fee has no online payment button.
 
-Automatic reminders are off until `autoReminders` is true on the invoice (`create_invoice`, `create_recurring_invoice`, or `update_invoice`, also after the invoice was issued); `remindersPaused` stops them for one invoice and `skip_invoice_reminder` stops one planned reminder. `remindersActive` on an invoice says whether Norman reminds by itself right now. The company's rule and wording live in `get_invoice_email_settings` / `update_invoice_email_settings` and `list_invoice_email_templates` / `save_invoice_email_template` / `reset_invoice_email_template`. `settings_on_overdue` is kept for older integrations and sends nothing. These tools need the invoice email endpoints of the API to be live before this MCP version is deployed.
+Automatic reminders are off until `autoReminders` is true on the invoice (`create_invoice`, `create_recurring_invoice`, or `update_invoice`, also after the invoice was issued); `remindersPaused` stops them for one invoice and `skip_invoice_reminder` stops one planned reminder. `remindersActive` on an invoice says whether Norman reminds by itself right now. The company's rule and wording live in `get_invoice_email_settings` / `update_invoice_email_settings` and `list_invoice_email_templates` / `save_invoice_email_template` / `reset_invoice_email_template`. `settings_on_overdue` is kept for older integrations and sends nothing.
 
 ## Starting a German company
 
@@ -64,7 +64,7 @@ Found a German **GmbH or UG (haftungsbeschränkt)** end-to-end — Norman collec
 
 ## Mixed VAT and documented input tax
 
-See [the German VAT item workflow](vat-item-workflows.md) for item-level treatments, fixed documented EUR input VAT, refunds and manual VAT-only corrections. For Poland, see [VAT codes and document currencies](polish-accounting.md#existing-write-tools). Requires the corresponding API migrations and calculation updates.
+See [the German VAT item workflow](vat-item-workflows.md) for item-level treatments, fixed documented EUR input VAT, refunds and manual VAT-only corrections. For Poland, see [VAT codes and document currencies](polish-accounting.md#existing-write-tools).
 
 ## DATEV files and complete Ledger exports
 
@@ -109,9 +109,6 @@ The reader preserves tax keys and Generalumkehr markers. Its totals are source-r
 amounts grouped by currency, **not** tax-expanded account balances or open items.
 Structural checks do not certify tax correctness or acceptance by DATEV. Nothing
 in these tools emails an accountant or pushes an export to DATEV.
-
-The API release providing Ledger `responseFormat`/`validateOnly` and
-`/companies/{id}/accounting/datev/read/` must be deployed before this MCP release.
 
 ## Transport and upload limits
 

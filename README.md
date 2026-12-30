@@ -2,15 +2,15 @@
    <a href="https://norman.finance/?utm_source=mcp_server">
       <picture>
          <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banner-still.png" />
-         <img src="https://raw.githubusercontent.com/norman-finance/norman-mcp-server/media/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of six countries." />
+         <img src="https://raw.githubusercontent.com/norman-finance/norman-mcp-server/media/banner.webp" width="100%" alt="Norman MCP server. Your AI, your bookkeeping. A person holds up a long receipt, drawn in white dots on black; the dots turn into a receipt, then into a map of Central Europe." />
       </picture>
    </a>
 </p>
 
 # Norman MCP server
 
-Accounting, invoicing, payroll and taxes for entrepreneurs in Europe and their accountants,
-in the AI app you already use. Norman keeps the books, you ask and approve.
+Accounting, invoicing, payroll and taxes for entrepreneurs in Europe and the United States and
+their accountants, in the AI app you already use. Norman keeps the books, you ask and approve.
 
 **[Connect in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6981ec32565481919b1c5a1627b1e330)** ·
 **[Connect in Claude](https://claude.ai/directory/connectors/norman-finance)** ·
@@ -27,11 +27,13 @@ https://mcp.norman.finance/mcp
 ## Countries
 
 <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/countries-dark.png" />
-   <img src="assets/readme/countries-light.png" width="100%" alt="Map of Europe in dots with Germany, Poland, Austria, Czechia, the Netherlands and Switzerland filled in." />
+   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/readme/countries-dark.png" />
+   <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/countries-light.png" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/norman-finance/norman-mcp-server/media/globe-dark.webp" />
+   <img src="https://raw.githubusercontent.com/norman-finance/norman-mcp-server/media/globe-light.webp" width="100%" alt="A turning globe in dots with the United States, Germany, Poland, Austria, Czechia, the Netherlands, Switzerland and Sweden filled in." />
 </picture>
 
-One connection serves all six. Norman takes the chart of accounts, the VAT rates and the tax
+One connection serves all eight. Norman takes the chart of accounts, the VAT rates and the tax
 returns from the country of the company you work with, not from the language you write in.
 
 | | Books | Returns | Who files |
@@ -42,6 +44,8 @@ returns from the country of the company you work with, not from the language you
 | **[Czechia](#czechia-dph-and-epo)** | Tax records for an OSVČ, full books for an s.r.o. | DPH, kontrolní and souhrnné hlášení, DPFO, DPPO | You, with Norman's file for the EPO portal |
 | **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
 | **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | MWST, a sole trader's year-end package | You, with Norman's file for the ePortal and its PDF for the canton |
+| **[Sweden](#sweden-bas-accounts-and-moms)** | BAS accounts for an enskild firma, AB, HB or KB | None yet: the moms on your bookings | You or your accountant, with Skatteverket |
+| **[United States](#united-states-books-for-your-accountant)** | Double-entry books for a sole proprietor, LLC or corporation | Worksheets for the federal income tax return and the states' returns | You or your accountant, from Norman's worksheets |
 
 ## What you can do
 
@@ -109,8 +113,8 @@ Copilot Studio, Cursor, Replit, OpenClaw, n8n and other MCP clients.
 
 You can also use Norman's web calculators for
 [Germany](https://norman.finance/de/en/tools), [Poland](https://norman.finance/pl/narzedzia),
-[Austria](https://norman.finance/at/rechner), [Czechia](https://norman.finance/cz/kalkulacky) and the
-[Netherlands](https://norman.finance/nl/tools), or a
+[Austria](https://norman.finance/at/rechner), [Czechia](https://norman.finance/cz/kalkulacky), the
+[Netherlands](https://norman.finance/nl/tools) and [Sweden](https://norman.finance/se/en/tools), or a
 [month-end review with made-up data](docs/month-end-demo/README.md).
 
 **[Five n8n workflows](docs/n8n/README.md)** compare German trade tax, split German and Polish
@@ -171,10 +175,7 @@ and closing postings.
 - `get_datev_changes_since_handoff`: list the bookings added, changed or left out since the advisor's last file of each period.
 - `read_datev_file`: inspect an **EXTF/DTVF** file without importing postings into your books.
 - `preview_datev_batch_import` / `apply_datev_batch_import`: import the booking batches of an online
-  shop or ERP tool (pathway, JTL-Wawi and similar) into the GmbH/UG ledger, **OSS** sales included;
-  `set_datev_batch_vat_rates`, `list_datev_batch_imports` and `delete_datev_batch_import` complete it.
-- `request_datev_file_upload`: an in-chat panel for the batch files (CSV, TXT or ZIP). It books
-  nothing and hands each file to the two tools above.
+  shop or ERP tool (pathway, JTL-Wawi and similar), **OSS** sales included.
 
 Try: "Check the full GmbH Ledger export before I give it to my accountant."
 
@@ -274,6 +275,30 @@ Norman creates the XML file of the MWST. You upload it and send the return in th
 then tell Norman it is filed. The year-end figures you copy into the tax return of your canton and hand the signed package in
 there. Norman does not work out your income tax or AHV contributions, and prepares no profit tax return for a GmbH or AG yet.
 [Norman for Switzerland](https://norman.finance/ch/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
+## Sweden: BAS accounts and moms
+
+- **Books:** income and expenses on BAS accounts, one chart for an AB, one for an enskild firma, HB or KB, in SEK.
+- **Invoices:** in Swedish or English, with Org.nr, Momsreg.nr and 25, 12 or 6% VAT, reverse charge or the note of an exempt business.
+- **VAT:** the moms on what you sold and bought, by period.
+
+Norman prepares and files no Swedish return yet. You or your accountant file the momsdeklaration, the income tax
+return and an AB's årsredovisning.
+[Norman for Sweden](https://norman.finance/se/en/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
+
+## United States: books for your accountant
+
+- **Books:** a double-entry ledger in US dollars with the journal, income statement and balance sheet. Bank statements
+  come in as OFX, QFX, CSV or PDF.
+- **Invoices and estimates:** in dollars, with the sales tax rate you give and your account and routing number.
+- **Tax time:** the year on the lines of Schedule C, Form 1065, 1120-S or 1120, and the figures for the states' sales tax
+  and yearly returns, each as a PDF worksheet.
+- **Hand-over:** the books as Excel and PDF, the trial balance, the journal, and files for QuickBooks Online and Desktop.
+  Paid bookings can go to Xero by themselves.
+
+Norman files nothing in the United States, works out no tax and runs no American payroll. It does not know which sales tax
+rate applies. No tool asks for a Social Security number.
+[Norman for the United States](https://norman.finance/us/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Interactive UI inside your AI assistant
 
@@ -421,25 +446,14 @@ hosted Norman MCP server. Issues and skill suggestions are welcome; see
 <details>
 <summary>Links retained from earlier README versions</summary>
 
-<a id="invoice-appearance-and-updates"></a>
+<a id="invoice-appearance-and-updates"></a><a id="client-emails-and-payment-reminders"></a>
+<a id="mixed-vat-and-documented-input-tax"></a><a id="datev-files-and-complete-ledger-exports"></a>
 
-[Invoice appearance and updates](docs/tool-workflows.md#invoice-appearance-and-updates)
-
-<a id="client-emails-and-payment-reminders"></a>
-
-[Client emails and payment reminders](docs/tool-workflows.md#client-emails-and-payment-reminders)
-
-<a id="mixed-vat-and-documented-input-tax"></a>
-
-[Mixed VAT and documented input tax](docs/tool-workflows.md#mixed-vat-and-documented-input-tax)
+Invoice appearance, client emails, mixed VAT and DATEV files: [tool workflows](docs/tool-workflows.md)
 
 <a id="norman-inbox-and-mcp-events-development"></a>
 
 [Norman Inbox and MCP Events](#interactive-ui-inside-your-ai-assistant)
-
-<a id="datev-files-and-complete-ledger-exports"></a>
-
-[DATEV files and complete Ledger exports](docs/tool-workflows.md#datev-files-and-complete-ledger-exports)
 
 </details>
 

@@ -5,6 +5,23 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- Polish white list: the texts of `get_payment_run_bank_file` follow the law of 2027 (Dz.U. 2026 poz. 1371). Only an invoice
+  issued before 1 January 2027 loses the cost deduction when an account not on the list is paid more than 15,000 PLN; the
+  liability for the supplier's VAT stays. The bookkeeping bot's question `white_list` is described, with its new answer
+  `not_reported`. Needs the API's white list question for invoices of 2027.
+- American companies: `list_tax_reports` takes `US_INCOME`, `US_SALES_TAX` and `US_STATE_INCOME`; the new
+  `set_american_return_form` stores how an LLC is taxed and `get_american_return_worksheet` links to the PDF for the
+  accountant. The Ledger tools that read work on the charts US_SP and US_CO. Needs the API's American returns.
+- The new `get_american_books_file` links to the books of a period for the accountant, QuickBooks Online, QuickBooks
+  Desktop or another program, and `get_accounting_program_status` says what has not arrived in QuickBooks Online or Xero.
+- Invoice lines and products take a sales tax with decimals (8.25). A client takes its `state`, a company its `region`.
+- A country without VAT: `get_vat_next_report`, the VAT settings and the VAT workflow are refused with
+  `country_without_vat`, and the overviews and the invoice view speak of sales tax. No other country changes.
+- The reconciliation view shows each booking's own currency. It said euro for złoty, dollars and pounds.
+- `get_tax_report` knows the founding year of a German partnership. Needs the API's founding-year return.
+- Austrian companies: with the new `supplier_number` on an Austrian client, `get_einvoice_xml` returns the ebInterface 6.1
+  file for e-Rechnung.gv.at. `buyer_reference` takes the body's purchasing group, and the lines of an invoice take
+  `order_position`. The user uploads the file. Needs the API's Austrian government invoice.
 - `update_transaction` and `pay_booking` say how one payment covers several invoices: an open booking per invoice, each
   paid by the payment with its amount. Lines of one booking share its date and its VAT return.
 - `update_document_vat_statement` takes `half_proportion`: a car used also privately that serves both taxed and VAT-exempt
@@ -14,21 +31,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - Austrian companies: `get_rzl_file` links to a period's bookings for the tax adviser's RZL. Needs the API's RZL export.
 - `list_invoice_email_templates`, `save_invoice_email_template` and `reset_invoice_email_template` take Czech, French,
   Dutch and Swedish.
-- `record_invoice_payment` takes a part `amount` in every country, and `link_transaction` leaves an invoice open for the
-  rest of a part payment; a cancellation or credit note takes its refund. Needs the API's part payments in every country.
-- The new `get_receipts_inbox` returns the company's receipts address and, for its owner, the confirmation links Gmail
-  mailed there when a mailbox asked to forward to it. Needs the API's Gmail forwarding requests.
-- `create_invoice`, `update_invoice` and `create_offer` take `order_reference`: the order number the client issued. It is
-  printed on the PDF and sent in the e-invoice (EN 16931 BT-13), over Peppol and in KSeF. The invoice made from an offer
-  keeps it; a copied or recurring invoice starts without one. Needs the API's order number on invoices.
-- British companies: eight `calculate_uk_*` tools, in pounds and by tax year. The company context names the British chart,
-  VAT rates and numbers; the `tax-report` skill has the rules and deadlines at HMRC and Companies House.
-- The overview PDF of a Dutch return no longer names the Pro plan: the plan depends on the legal form. A refusal names
-  the plan and says when it comes with yearly billing only.
-- British limited companies: the Ledger tools that read (journal, account balances, account, open items, profit and loss,
-  balance sheet, cash book) open for a company on the chart GB_LTD, with the statements in the small companies' formats
-  of the Companies Act 2006. The new `get_british_financial_years` lists the company's own financial years, and
-  `set_british_financial_year` sets the month they end with and the day of the incorporation. Norman files nothing in the
-  United Kingdom. Needs the API's British company ledger.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
