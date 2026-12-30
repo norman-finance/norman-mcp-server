@@ -45,7 +45,7 @@ returns from the country of the company you work with, not from the language you
 | **[Netherlands](#netherlands-btw-and-annual-accounts)** | Eenmanszaak, partnership and bv | Btw, ICP, income tax (business part), VPB | You, with Norman's figures in Mijn Belastingdienst |
 | **[Switzerland](#switzerland-mwst-and-qr-bill)** | KMU chart for a GmbH or AG, a shorter one for an Einzelfirma, QR-bill | MWST, a sole trader's year-end package | You, with Norman's file for the ePortal and its PDF for the canton |
 | **[Sweden](#sweden-bas-accounts-and-moms)** | BAS accounts for an enskild firma, AB, HB or KB | None yet: the moms on your bookings | You or your accountant, with Skatteverket |
-| **[United States](#united-states-books-for-your-accountant)** | Double-entry books for a sole proprietor, LLC or corporation | Worksheets for the federal income tax return and the states' returns | You or your accountant, from Norman's worksheets |
+| **[United States](#united-states-books-for-your-accountant)** | Double-entry books for a sole proprietor, LLC or corporation | Worksheets for the federal income tax return, the states' returns and Forms 1099, an estimate of the federal tax | You or your accountant, from Norman's worksheets |
 
 ## What you can do
 
@@ -232,7 +232,7 @@ and [in English](https://norman.finance/pl/en/mcp?utm_source=github&utm_medium=r
 
 - **Books:** an Einnahmen-Ausgaben-Rechnung for sole traders, a ledger on the EKR chart for a GmbH or FlexCo.
 - **VAT:** the UVA (U 30), the ZM (U 13) and the annual U 1.
-- **Year-end:** the E 1 with E 1a for sole traders; the annual close and the K 1 for a GmbH or FlexCo.
+- **Year-end:** the E 1 with E 1a for sole traders; the annual close, the K 1 and the file for the Firmenbuch for a GmbH or FlexCo.
 - **Through the year:** a sole trader's income tax and SVS on the profit so far, and where a Kleinunternehmer stands against the limit.
 
 Norman builds each return as an XML file. You upload it in FinanzOnline and tell Norman it is filed.
@@ -293,11 +293,17 @@ return and an AB's årsredovisning.
 - **Invoices and estimates:** in dollars, with the sales tax rate you give and your account and routing number.
 - **Tax time:** the year on the lines of Schedule C, Form 1065, 1120-S or 1120, and the figures for the states' sales tax
   and yearly returns, each as a PDF worksheet.
+- **Assets and year-end:** depreciation by the federal tax rules, and for an LLC or a corporation the close of its
+  calendar year with a balance sheet and an income statement.
+- **Contractors and landlords:** whom you paid for work or rent in a year, who gets a Form 1099-NEC or 1099-MISC, and
+  whose Form W-9 is still missing.
+- **What to set aside:** an estimate of the federal tax on the profit so far, for a sole owner or a C corporation, with
+  the days of the four payments to the IRS. State taxes are not in it.
 - **Hand-over:** the books as Excel and PDF, the trial balance, the journal, and files for QuickBooks Online and Desktop.
   Paid bookings can go to Xero by themselves.
 
-Norman files nothing in the United States, works out no tax and runs no American payroll. It does not know which sales tax
-rate applies. No tool asks for a Social Security number.
+Norman files nothing in the United States and runs no American payroll. The tax figure is an estimate from your books, not
+tax advice. Norman does not know which sales tax rate applies. No tool asks for a Social Security number.
 [Norman for the United States](https://norman.finance/us/mcp?utm_source=github&utm_medium=referral&utm_campaign=mcp_setup)
 
 ## Interactive UI inside your AI assistant

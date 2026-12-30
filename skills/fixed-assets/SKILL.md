@@ -1,6 +1,6 @@
 ---
 name: fixed-assets
-description: Keep the fixed-asset register (Anlagenverzeichnis, ewidencja środków trwałych) in Norman - add an asset from its purchase, set its depreciation (AfA, amortyzacja), record a sale or a loss, and check the register. German and Polish companies. Use for "add an asset", "AfA", "Abschreibung", "GWG", "środek trwały", "amortyzacja", "I sold the car".
+description: Keep the fixed-asset register (Anlagenverzeichnis, ewidencja środków trwałych) in Norman - add an asset from its purchase, set its depreciation (AfA, amortyzacja), record a sale or a loss, and check the register. German, Polish and American companies. Use for "add an asset", "AfA", "Abschreibung", "GWG", "środek trwały", "amortyzacja", "depreciation", "I sold the car".
 version: 1.0.0
 disable-model-invocation: true
 argument-hint: "[asset or purchase]"
@@ -33,6 +33,10 @@ Germany:
 Poland:
 - `polish_tax` is required: the kind, `entryDate` (the day it was put to use, not the purchase day), the method (linear, low_value, new_assets, de_minimis), the annual rate, the VAT rate and how much of it is recovered, the KŚT group, and for a car its kind. The API works out the schedule and checks eligibility.
 - `scopeConfirmed` and `classificationConfirmed` are true only after the user confirmed them; never set them for the user.
+
+United States:
+- `american_tax` is required: the `kind`, and whether the whole cost counts in the first year (`first_year`). Ask the user for both; which answer is better is for them or their accountant. The years, the method and the account follow from it, so leave `useful_lifetime_months`, `amortization_method` and `ledger_account_code` out.
+- `list_assets` without `taxTerms` on a row: the asset does not say what it is and is not depreciated. Ask, then `update_asset`.
 
 ## 3. Change, sell, lose
 - `update_asset`. A sale or a loss: `status` sold or lost with `disposal_date`; the depreciation ends in that month. `status` active without a date clears a disposal date stored by mistake.

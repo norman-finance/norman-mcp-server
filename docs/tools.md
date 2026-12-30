@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 599 tools. Your AI client
+The hosted Norman MCP server offers 609 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data. A country code (DE, AT, CH, CZ, GB, NL, PL, US)
 names the only country a tool is for.
@@ -185,7 +185,7 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `categorize_transaction` | Detect category for a transaction using AI. | reads |
 | `change_transaction_verification` | Mark a booking reviewed (Geprüft), or set it back to review… |  |
-| `confirm_bank_statement_import` | Import the new rows of a reviewed PDF statement, after the… |  |
+| `confirm_bank_statement_import` | Import the new rows of a reviewed bank statement or CSV,… |  |
 | `create_transaction` | Create a new manual transaction. |  |
 | `delete_transaction` | Delete a transaction and its regenerable Ledger postings… |  |
 | `find_booking_payments` | German and Polish companies: what may pay an open booking,… | reads |
@@ -322,7 +322,8 @@ This page is generated from the server's tool list at each release.
 | `get_epo_file` | CZ: A one-hour link to the XML file of a Czech… |  |
 | `get_filed_report_changes` | Germany and Switzerland. What changed in a filed VAT return… | reads |
 | `get_finanzonline_file` | AT: A one-hour link to the XML file of an Austrian… |  |
-| `get_income_estimate` | Austria, Czechia and the Netherlands. | reads |
+| `get_firmenbuch_file` | AT: GmbH and FlexCo: the annual accounts of a… |  |
+| `get_income_estimate` | Austria, Czechia, the Netherlands and the United States. | reads |
 | `get_insurance_statement_file` | CZ: Czech sole traders (OSVČ): a one-hour link to… |  |
 | `get_ka1_file` | AT: A one-hour link to the Ka 1… |  |
 | `get_kleinunternehmer_limit` | Germany, Austria, Czechia, the Netherlands and Switzerland. | reads |
@@ -334,6 +335,7 @@ This page is generated from the server's tool list at each release.
 | `get_vat_entrepreneur` | DE: Whether the user's own German sole-trader… | reads |
 | `get_vat_next_report` | The next VAT return: its period, VAT amount and deadline. | reads |
 | `get_vat_proportion` | Polish VAT payers with both taxed and VAT-exempt (art. | reads |
+| `list_american_contractors` | US: Who an American business paid for work or rent… | reads |
 | `list_austrian_dividends` | AT: GmbH and FlexCo: the recorded profit… | reads |
 | `list_tax_office_letters` | Germany and Poland. Letters from the tax office: a German… | reads |
 | `list_tax_reports` | List existing tax reports, optionally scoped to a period and… | reads |
@@ -437,6 +439,7 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `add_new_hire_to_payroll` | DE: Add a new hire to payroll from the details… |  |
 | `add_polish_payout` | PL: Add a contract's payout to a draft month, e.g.… |  |
 | `approve_payroll_correction` | DE: Approve a prepared correction: the corrected… |  |
 | `approve_payroll_month` | DE: Approve a calculated payroll month: its… |  |
@@ -453,6 +456,7 @@ This page is generated from the server's tool list at each release.
 | `get_employer_payroll_setup` | DE: The employer data payroll needs, and what is… | reads |
 | `get_lohnbuchungsliste` | DE: The month's payroll postings… | reads |
 | `get_lohnkonto` | DE: A one-hour download link to the Lohnkonto PDF… | reads |
+| `get_my_payroll_details` | DE: The payroll details the signed-in person's… | reads |
 | `get_payroll_ledger_check` | DE: Brutto- and Nettoverprobung: whether the… | reads |
 | `get_payroll_month` | DE: The payroll of one month: status, people,… | reads |
 | `get_payroll_overview` | DE: Where the company stands with payroll… | reads |
@@ -472,6 +476,8 @@ This page is generated from the server's tool list at each release.
 | `get_polish_zus_registration_file` | PL: A one-hour link to the KEDU file registering a… | reads |
 | `get_social_insurance_contributions` | DE: Social insurance contributions of one month,… | reads |
 | `get_wage_tax_return` | DE: One Lohnsteuer-Anmeldung with its per-person… | reads |
+| `invite_new_hire` | DE: Ask a new hire to fill in their own payroll… |  |
+| `list_new_hires` | DE: The new hires asked to fill in their payroll… | reads |
 | `list_payroll_people` | DE: List the managing directors and employees on… | reads |
 | `list_polish_payroll_months` | PL: The payout lists: each work month's `period`,… | reads |
 | `list_polish_payroll_people` | PL: The people on the payroll, each with their… | reads |
@@ -495,17 +501,21 @@ This page is generated from the server's tool list at each release.
 | `record_work_schedule` | DE: Record the agreed weekly working hours of a… |  |
 | `remove_payroll_entry` | DE: Remove a one-off payment, a month's own wage… |  |
 | `remove_polish_payout` | PL: Take a payout off a draft month (nothing is… |  |
+| `reopen_new_hire_details` | DE: Hand a new hire's sent details back, so that… |  |
 | `reopen_polish_payroll_month` | PL: Turn an approved list back into a draft to… |  |
 | `save_contribution_plan` | DE: Save the Beitragsnachweis estimate of a month… |  |
 | `set_employment_end` | DE: Record the last day of a person's employment,… |  |
 | `set_employment_start` | DE: Correct the first day of a person's… |  |
 | `set_polish_year_opening` | PL: What a person's year held with this payer… |  |
+| `submit_my_payroll_details` | DE: Send the signed-in person's payroll details to… |  |
 | `submit_wage_tax_return` | DE: File the Lohnsteuer-Anmeldung with the tax… |  |
 | `update_employer_payroll_setup` | DE: Update the employer data payroll needs;… |  |
+| `update_my_payroll_details` | DE: Save answers into the signed-in person's own… |  |
 | `update_polish_payout` | PL: Record what a draft month changed for one… |  |
 | `update_polish_payroll_contract` | PL: Change a contract from now on; omitted fields… |  |
 | `update_polish_payroll_person` | PL: Change a person's data; omitted fields keep… |  |
 | `update_polish_payroll_setup` | PL: Change the payer's payroll settings; omitted… |  |
+| `withdraw_new_hire_request` | DE: Withdraw the request to a new hire who is not… |  |
 
 ## Workflows
 
