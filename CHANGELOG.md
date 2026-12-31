@@ -5,6 +5,10 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `answer_likely_duplicate`: a document that looks like a duplicate of another one is kept and not booked twice. The user
+  says whether it belongs to the same booking or is a purchase of its own. Needs the API's `duplicate` endpoint.
+- `change_transaction_verification` takes one booking, and its text now says where the user marks many at once: the
+  bookings page, filtered by period and status. Before, assistants told users that Norman cannot do that.
 - American companies: `list_american_contractors` names whom the business paid for work or rent in a calendar year and who
   gets a Form 1099. `list_tax_reports`, `get_american_return_worksheet` and `mark_tax_report_filed_elsewhere` take the
   year's list, `US_1099`. The owner enters what a Form W-9 says in Norman; Norman files no form. Needs the API's Forms
@@ -26,12 +30,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   onboarding.
 - Austrian companies: `get_firmenbuch_file` gives a Kleinstkapitalgesellschaft its annual accounts as a checked file for
   the Firmenbuch. The user uploads it. Needs the API's links to that file.
-- Polish white list: the texts of `get_payment_run_bank_file` follow the law of 2027 (Dz.U. 2026 poz. 1371). Only an invoice
-  issued before 1 January 2027 loses the cost deduction when an account not on the list is paid more than 15,000 PLN; the
-  liability for the supplier's VAT stays. The bookkeeping bot's question `white_list` is described, with its new answer
-  `not_reported`. Needs the API's white list question for invoices of 2027.
-- American companies: `list_tax_reports` takes `US_INCOME`, `US_SALES_TAX` and `US_STATE_INCOME`; the new
-  `set_american_return_form` stores how an LLC is taxed and `get_american_return_worksheet` links to the PDF for the
-  accountant. The Ledger tools that read work on the charts US_SP and US_CO. Needs the API's American returns.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

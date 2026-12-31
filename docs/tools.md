@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 609 tools. Your AI client
+The hosted Norman MCP server offers 610 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data. A country code (DE, AT, CH, CZ, GB, NL, PL, US)
 names the only country a tool is for.
@@ -233,6 +233,7 @@ This page is generated from the server's tool list at each release.
 
 | Tool | What it does | |
 | :-- | :-- | :-- |
+| `answer_likely_duplicate` | Answer a document that waits because it looks like a… |  |
 | `create_attachment` | Create a new attachment with a file. |  |
 | `delete_attachment` | Delete an attachment — e.g. an orphan receipt/invoice with… |  |
 | `get_attachment_preview` | Download an attachment and return it as an inline image. | reads |
