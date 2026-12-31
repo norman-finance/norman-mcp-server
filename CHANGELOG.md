@@ -7,6 +7,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 - `answer_likely_duplicate`: a document that looks like a duplicate of another one is kept and not booked twice. The user
   says whether it belongs to the same booking or is a purchase of its own. Needs the API's `duplicate` endpoint.
+- `search_transactions`: `source` also names `orphaned_bank`, the rows on no connected account. With an `iban` the bank
+  account was removed and its bookings stayed; without one a statement file or a service such as Stripe brought the row.
 - `change_transaction_verification` takes one booking, and its text now says where the user marks many at once: the
   bookings page, filtered by period and status. Before, assistants told users that Norman cannot do that.
 - American companies: `list_american_contractors` names whom the business paid for work or rent in a calendar year and who
