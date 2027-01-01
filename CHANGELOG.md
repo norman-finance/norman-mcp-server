@@ -12,6 +12,8 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 - `update_transaction` takes `category_for_all_items`: one category for every line of a split booking in one call. The
   lines keep their amounts, VAT rates and cost centers; a VAT-free category takes their VAT away. Before, an assistant
   had to send all lines again. Needs the API's `category_for_all_items`.
+- `pay_booking` and the reconciliation skill say how to book a sale that PayPal, Stripe or a card paid less its fee: the
+  sale in full and the fee as an expense. Before, assistants called the sale's euro value wrong.
 - `answer_likely_duplicate`: a document that looks like a duplicate of another one is kept and not booked twice. The user
   says whether it belongs to the same booking or is a purchase of its own. Needs the API's `duplicate` endpoint.
 - `search_transactions`: `source` also names `orphaned_bank`, the rows on no connected account. With an `iban` the bank
