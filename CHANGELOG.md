@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `get_invoice` finds a document by a number with slashes again (`FV/0012/10/2026`, usual in Poland). The check of ids
+  refused such a number before the search.
+- `get_cash_forecast` counts the VAT of finished periods for Swiss, Austrian, Czech and Dutch businesses, and the direct
+  federal tax of a Swiss GmbH or AG. Needs the API's forecast taxes of these countries.
+- `update_transaction` takes `category_for_all_items`: one category for every line of a split booking in one call. The
+  lines keep their amounts, VAT rates and cost centers; a VAT-free category takes their VAT away. Before, an assistant
+  had to send all lines again. Needs the API's `category_for_all_items`.
 - `answer_likely_duplicate`: a document that looks like a duplicate of another one is kept and not booked twice. The user
   says whether it belongs to the same booking or is a purchase of its own. Needs the API's `duplicate` endpoint.
 - `search_transactions`: `source` also names `orphaned_bank`, the rows on no connected account. With an `iban` the bank
@@ -23,14 +30,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   far, with the four payments to the IRS and their days, and takes the `year`. A company of a country without an estimate
   is refused with `country_without_income_estimate` (before: `austrian_czech_or_dutch_company_required`). Needs the API's
   American tax estimate.
-- German payroll: a new employee fills in their own details. `invite_new_hire` emails them, `list_new_hires` shows who has
-  sent what, `add_new_hire_to_payroll` adds them; `reopen_new_hire_details` and `withdraw_new_hire_request` take it back.
-  The Steuer-ID, birth data, address and bank account never come back through a tool, and nobody but the person sees their
-  answers before they send them.
-- The new employee does their part in their own Claude or ChatGPT: `get_my_payroll_details`, `update_my_payroll_details`
-  and `submit_my_payroll_details`. They enter the Steuer-ID, insurance number and IBAN in Norman. Needs the API's payroll
-  onboarding.
-- Austrian companies: `get_firmenbuch_file` gives a Kleinstkapitalgesellschaft its annual accounts as a checked file for
-  the Firmenbuch. The user uploads it. Needs the API's links to that file.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).

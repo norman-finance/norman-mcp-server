@@ -1,7 +1,7 @@
 ---
 name: categorize-transactions
 description: Review and categorize uncategorized bank transactions, match them with invoices, and verify bookkeeping entries. Use when the user wants to review transactions, categorize expenses, do bookkeeping, or reconcile their bank account.
-version: 1.3.0
+version: 1.4.0
 metadata:
   openclaw:
     emoji: "🏷"
@@ -52,6 +52,8 @@ A GmbH or UG can switch a liability account on for transactions in its chart of 
 3. **Assign the category**:
    - **Freelance**: Use `categorize_transaction` with the transaction details — it returns the AI-suggested freelance category.
    - **SME, or a JDG on its PL_KPIR chart**: Use `update_transaction` with `company_category_id` to assign the account. For a GmbH/UG, if the needed category isn't in `list_company_categories`, search the full SKR03/SKR04 catalog with `search_skr_by_code` (by number) or `suggest_skr_category` (by description, uses AI). Then `create_company_category` to add it.
+
+   - **A split booking**: when the user wants one category for the whole document, call `update_transaction` once with the category and `category_for_all_items` true. Amounts and VAT rates stay, but a VAT-free category takes the lines' VAT away, and lines that pay another booking keep their category. A finalized booking, or one in a locked year, is refused. To change one line only, send the complete `items`.
 
 4. **Same counterparty**: When the user corrects the category of one booking, call `find_same_counterparty_transactions` with that booking before you save its new category. Offer to change the `suggested` bookings too, and say how many reviewed ones stay as they are. Change the ones the user agrees to with `update_transaction`. If the new category asks for details (trip dates, VAT period, business share, asset lifetime), change only the one booking.
 
