@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 610 tools. Your AI client
+The hosted Norman MCP server offers 612 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data. A country code (DE, AT, CH, CZ, GB, NL, PL, US)
 names the only country a tool is for.
@@ -154,7 +154,7 @@ This page is generated from the server's tool list at each release.
 | `get_bill_approval` | One bill approval request: its steps and approvers, who it… | reads |
 | `get_my_company` | What the signed-in person needs to send in invoices and… | reads |
 | `get_payment_run` | One payment run: status, rail, executionDate, its bills… | reads |
-| `get_payment_run_bank_file` | Poland and the United Kingdom: a prepared payment run as one… |  |
+| `get_payment_run_bank_file` | Poland, the United Kingdom and Switzerland: a prepared… |  |
 | `list_bill_approvals` | The company's bill approval requests, newest first (at most… | reads |
 | `list_bills` | Get a list of bills (incoming supplier invoices /… | reads |
 | `list_bills_to_pay` | The company's open bills, soonest due first (at most 500),… | reads |
@@ -336,6 +336,7 @@ This page is generated from the server's tool list at each release.
 | `get_vat_entrepreneur` | DE: Whether the user's own German sole-trader… | reads |
 | `get_vat_next_report` | The next VAT return: its period, VAT amount and deadline. | reads |
 | `get_vat_proportion` | Polish VAT payers with both taxed and VAT-exempt (art. | reads |
+| `get_vat_return_payment` | DE: Read which bank payments pay a filed German… | reads |
 | `list_american_contractors` | US: Who an American business paid for work or rent… | reads |
 | `list_austrian_dividends` | AT: GmbH and FlexCo: the recorded profit… | reads |
 | `list_tax_office_letters` | Germany and Poland. Letters from the tax office: a German… | reads |
@@ -358,6 +359,7 @@ This page is generated from the server's tool list at each release.
 | `set_swiss_company_return_answers` | CH: Store what the books cannot say for the tax… |  |
 | `set_swiss_year_end_answers` | CH: Store what the books cannot say about the year… |  |
 | `set_tax_report_deadline_extension` | DE: German companies: record a deadline extension… |  |
+| `set_vat_return_payment` | DE: Say whether a bank payment pays a filed German… |  |
 | `set_vpb_answers` | NL: Companies (bv): store what the books cannot… |  |
 | `submit_tax_report` | DE: Submit a tax report to the Finanzamt. |  |
 | `suggest_tax_office` | Find the German Finanzamt responsible for a German address… | reads |

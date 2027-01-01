@@ -31,7 +31,7 @@ For each bill, gather what a careful approver looks at, and show it in a few lin
 - The supplier's history: `list_bills` for their earlier bills (amounts, invoice numbers, the IBAN they were paid to), `get_vendor` for the IBAN on file, `search_transactions` with the supplier's name for what the company paid them before.
 - Say plainly what stands out:
   - `payeeIsNew`: the IBAN is new for this supplier. A changed IBAN is how payment fraud usually looks: the user confirms it with the supplier by phone or a known channel before approving.
-  - `possibleDuplicateId`: another bill of this supplier has the same invoice number. Show both.
+  - `possibleDuplicateId`: another bill of this supplier has the same invoice number (Switzerland: or the same payment reference). Show both.
   - An amount far above the supplier's usual, a due date already past, a supplier never paid before.
 - Then ask: approve, reject (with a reason), or leave it for later.
 

@@ -1,7 +1,7 @@
 ---
 name: pay-bills
-description: 'Record supplier invoices (Eingangsrechnungen, faktury kosztowe) as bills in Norman and pay them. German, Polish and British companies: read a bill from its document, check the IBAN and possible duplicates, see what is due, end an aborted payment, mark a bill paid elsewhere or cancel one that will not be paid; pay several bills as one payment run, sent through the bank''s page (Germany) or as a file for the bank (Poland, United Kingdom), once the company''s approvers agreed. Use for "pay this invoice", "pay this week''s bills", "add a bill", "Rechnung bezahlen", "Sammelüberweisung", "zapłać fakturę", "paczka przelewów".'
-version: 1.4.0
+description: 'Record supplier invoices (Eingangsrechnungen, faktury kosztowe) as bills in Norman and pay them. German, Polish, British and Swiss companies: read a bill from its document, check the IBAN and possible duplicates, see what is due, end an aborted payment, mark a bill paid elsewhere or cancel one that will not be paid; pay several bills as one payment run, sent through the bank''s page (Germany) or as a file for the bank (Poland, United Kingdom, Switzerland), once the company''s approvers agreed. Use for "pay this invoice", "pay this week''s bills", "add a bill", "Rechnung bezahlen", "Sammelüberweisung", "zapłać fakturę", "paczka przelewów", "QR-Rechnung bezahlen".'
+version: 1.5.0
 disable-model-invocation: true
 argument-hint: "[supplier, invoice number or 'open bills']"
 metadata:
@@ -16,20 +16,21 @@ metadata:
 Help the user record what the company owes its suppliers, and pay it.
 
 ## 1. The company
-Call `get_company_details`. German, Polish and British companies record bills. A German company pays from Norman through its bank's page: one bill with `pay_bill`, several as a payment run (step 6). A Polish company gets a payment run as a file to import in its bank (step 6), or pays at its bank and records the payment (step 9). A British company gets a payment run as a file for its bank (step 6): it pays by sort code and account number.
+Call `get_company_details`. German, Polish, British and Swiss companies record bills. A German company pays from Norman through its bank's page: one bill with `pay_bill`, several as a payment run (step 6). A Polish company gets a payment run as a file to import in its bank (step 6), or pays at its bank and records the payment (step 9). A British company gets a payment run as a file for its bank (step 6): it pays by sort code and account number. A Swiss company gets a payment run as one file for any Swiss bank (step 6).
 
 A company on a paid plan may have an approval policy: a bill a rule covers is paid only once its approvers agreed. `get_approval_policy` shows it; deciding and setting it up is the `approve-bills` skill.
 
 ## 2. What is open
 - "What do we have to pay?": `list_bills_to_pay`, the open bills soonest due first with their ageing and, per currency, what is overdue and what falls due within 30 days. `readyForRun` says whether a bill can go in a payment run now, `notReadyBecause` why not.
 - `list_bills` (filter by `status`) lists the bills; `get_bill` reads one. When the user names a supplier or an invoice, look for it first: never record the same invoice twice.
-- `possibleDuplicateId` on a bill (and a line in `warnings`) names another bill of the same supplier with the same invoice number. Show both to the user before paying either; the one recorded twice is cancelled (step 9).
+- `possibleDuplicateId` on a bill (and a line in `warnings`) names another bill of the same supplier with the same invoice number (Switzerland: or the same payment reference). Show both to the user before paying either; the one recorded twice is cancelled (step 9).
 - `get_bill` also has `approval`: where the bill stands with the approval policy (`status`, `waitingFor`, `canDecide`), or null when no approval is involved.
 - An expense whose receipt is already in Norman (a German booking made from the receipt, payment type NOT_PAID) is no new bill: when its `payableByTransfer` is true, `prepare_booking_transfer` makes or finds the bill of that receipt, then `pay_bill`. In the web app it is "Jetzt bezahlen" next to "Zahlung erfassen" on the booking and next to "Als bezahlt markieren" on its document, and the bold "Jetzt bezahlen" link in the Ausgaben and Belege tables.
 
 ## 3. A new bill
 - From a document: the user uploads it with `request_file_upload`, or it is already in `list_attachments`. `scan_bill_document` with its `attachment_id` reads it and creates nothing.
 - Show what was read and let the user correct it. `vendorIbanValid` false: ask for the IBAN on the invoice instead of using it. A British company needs the supplier's sort code and account number, both or neither. A British IBAN fills them.
+- A Swiss bill (QR-Rechnung): `paymentCode` says how its QR code was read. `read`: supplier, IBAN, reference, amount and currency come from the code. `no_amount`: ask for the amount. `not_for_payment`, `several` or `invalid`: the IBAN is empty on purpose. Say why, create the bill with `vendor_iban` "", and never take the IBAN from the text or the saved vendor instead.
 - Then `create_bill` with the reviewed fields: the currency on the invoice (never the company's by default), the supplier's invoice number as `invoice_number`, the payment reference the invoice asks for as `reference`, the due date. Pass `vendor_id` from `list_vendors` when the supplier exists.
 - The answer's `warnings` name a possible duplicate: ask the user whether it is the same invoice before going on.
 - A German transfer given as plain details (recipient, IBAN, amount, reference, in a screenshot or a text) is paid as a bill too: create it from those details, then pay it.
@@ -52,7 +53,8 @@ A company on a paid plan may have an approval policy: a bill a rule covers is pa
 - Germany (and wherever Norman pays bills): on the user's word to send it, `list_payment_accounts` for the account, then `send_payment_run`. It returns a `webformUrl`: the user opens it and confirms all the transfers at their bank at once. Nothing is paid until they confirm.
 - Poland: `get_payment_run_bank_file`. Give the user the link at once: it works for 10 minutes, and the run is released with the file, so it is made once. They import the file in their bank and confirm the transfers there. `leftOut` bills are paid by hand.
 - United Kingdom: ask which bank the company pays from, then `get_payment_run_bank_file` with its `bank`. `other` is a payment list to copy from, not a file a bank imports: say so. A bill that is not in pounds with a sort code and account number is paid by hand. `bill_file_not_available`: Norman makes no such file for this company yet.
-- A British bill stays open after the file is made and is marked paid by itself when its payment appears in the bank transactions (a connected account or an uploaded statement). `inFileRun` true: ask the user to check their bank before it goes in another run.
+- Switzerland: show the user the run's `payerIban` and ask whether the bank should debit that account, then `get_payment_run_bank_file` with `payer_iban`. They upload the file (pain.001) in their e-banking and approve the payments there. A bill abroad or in another currency than francs or euros is paid by hand.
+- A British or Swiss bill stays open after the file is made and is marked paid by itself when its payment appears in the bank transactions (a connected account or an uploaded statement). `inFileRun` true: ask the user to check their bank before it goes in another run.
 - The Polish white list: a supplier it cannot confirm holds the file (`refusedBills` with a `white_list_` code). Ask the user to check the supplier's NIP and account first, and say what paying it anyway can cost (`get_payment_run_bank_file`). Set `pay_anyway` only when the user, in this conversation, explicitly says to pay those suppliers anyway; never on your own, never to get the file through.
 - A run prepared by mistake: `cancel_payment_run`; its bills stay open. `list_payment_runs` and `get_payment_run` show the runs and who prepared and released each.
 

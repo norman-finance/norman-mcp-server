@@ -1,7 +1,7 @@
 ---
 name: tax-report
 description: "Review and manage tax reports. German companies: VAT (UStVA, ZM, Umsatzsteuer), income tax prepayments and Finanzamt submissions via ELSTER. Polish companies: the JPK_V7 and VAT-UE, PIT or CIT advances, ZUS DRA, the annual PIT and the CIT-8, which Norman prepares and the owner files in the Norman app or outside it. Use when the user asks about taxes, Steuern, podatki, VAT, USt, JPK, Finanzamt, urząd skarbowy, or tax filing."
-version: 1.6.0
+version: 1.7.0
 disable-model-invocation: true
 argument-hint: "[period or tax type]"
 metadata:
@@ -37,6 +37,7 @@ Before you call a tool of this skill, read its description: it has the tool's ow
    - If it names `tax_liability_entry_date`, that is ELSTER's KSt 1 F check: the date unlimited tax liability began must equal the first day of the annual close's fiscal year. Quote its message and never pick a date: no tool changes either value, so the user corrects the date in the KSt wizard's first step or the close period in the Jahresabschluss, then previews again.
    - Only when the user explicitly confirms, call `submit_tax_report` to file with the Finanzamt via ELSTER. A refusal carries the API's `code` and `message`; quote the message. `subscription_required`: the message names the plan that files from Norman. A German Kleinunternehmer on Pro files with Klein, a yearly plan: the switch under Account → Subscription replaces the Pro subscription, and the filing opens once the switch is paid. `yearly_billing_required`: the plan is billed monthly, and annual returns need yearly billing. `tax_year_not_covered`: the paid year covers another tax year; the user adds this tax year in Norman.
    - Refusal `income_tax_filed_elsewhere`: the return was already filed from another of the user's companies. Only when the user then explicitly confirms that this one should replace it, submit again with `replace_filed_return` true. After `vat_return_filed_elsewhere`, never submit it again.
+   - Paid or not: Norman marks a filed UStVA as paid by itself when the bank feed has a payment to the Finanzamt with exactly its amount. When `hasPaymentSuggestion` is true, `get_vat_return_payment` shows the payment Norman is unsure about: show its amount and day, ask whether it is the one, and call `set_vat_return_payment` with the answer. `pays` false takes a wrong link away. No booking changes.
 
 5. **German partnerships (GbR, eGbR, PartG)**, `isPartnership` true in the company details: never offer one an income tax return of its own.
    - The Feststellungserklärung (`PARTNERSHIP_ASSESSMENT`) splits the year's profit over the partners. If its lineItems has `blockedBy`, quote each detail. `tax_number`, `tax_state` and the address are the partnership's own: save them with `update_company_details`. For `partners`, `get_partnership_profit_key` says on which day the shares do not hold.
