@@ -47,6 +47,8 @@ One short paragraph, in the owner's language:
   - `owner`: what was this payment to `name`? A private withdrawal, the managing director's salary, a loan to the director, expenses paid back, or a profit payout. Offer only the options the question lists.
   - `category`: the review suggests `target.name` instead of `was`, because `why`. Apply it or keep the booking.
   - `vat`: the review suggests `rate` % instead of `was` %, because `why`. Apply it or keep the booking.
+  - `meal`: what was the occasion and who was at the table, the owner included? Answer `noted` with both in `note`, in the owner's words. `private` only when listed.
+  - `gift`: how many people got it? One: `one`. More: `several` with `count`.
   - `unusual`: `why`. Keep it as booked, or the owner changes it in Norman.
   - `white_list` (Poland): on `date` more than 15,000 PLN went to an account that is not on the VAT white list for `nip`. Did the company report the payment to the tax office within 7 days (ZAW-NR)? With `not_deductible` in the options the invoice was issued before 1 January 2027: an unreported payment is no tax cost, and the answer books it so. With `not_reported` (`about` vat_liability) the cost stays either way: the company can be liable for the VAT the supplier does not pay, unless it reported the payment or used split payment.
 - Wait for the owner's answer, then call `answer_bookkeeping_question` with that option exactly as listed. Never choose for them, not even an obvious one.

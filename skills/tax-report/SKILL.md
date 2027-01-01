@@ -27,7 +27,7 @@ Before you call a tool of this skill, read its description: it has the tool's ow
 
 1. **Overview**: `list_tax_reports` has all tax reports and their statuses; `get_tax_report` reads one, with its period, amounts and submission status.
 
-2. **Next deadline**: `get_vat_next_report` for the next German or Polish VAT return, and `list_tax_reports` for everything else. A Dutch or Swiss company's due day is the report's `dateDue`.
+2. **Next deadline**: `get_vat_next_report` for the next German or Polish VAT return, and `list_tax_reports` for everything else. Leave out a German ZM marked `nothingToReport`: its period has no sales to businesses in other EU countries so far, and without them none is filed (§ 18a UStG). A Dutch or Swiss company's due day is the report's `dateDue`.
 
 3. **Why this number** (Polish companies): call `explain_tax_report` and answer from it, never from memory. Lead with the answer in two or three sentences, then the formula with the report's own figures as a short list, then the source rows behind the base and what was deducted or carried over. A PIT or CIT advance is year-to-date: compare this period's step with the previous one to say what changed. Say what is missing or blocking and where the owner changes it. If the user names another amount, the books changed since: explain the tool's `total`. For a German report, read its lines with `get_tax_report`.
 

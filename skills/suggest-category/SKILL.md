@@ -25,6 +25,7 @@ Call `get_company_details` and check the `isSme` and `keepsALedger` fields:
 ## Workflow
 
 1. **Determine the search approach** based on what the user provides:
+   - If they provide an **everyday word** ("Porto", "Zoll", "Domain"), first call `list_company_categories` with `search`: it returns the account the company already books it on.
    - If they provide an **account number or prefix** (digits like `42`, `4200`, `6300`), use `search_skr_by_code` for instant CSV-based results.
    - If they describe a **category by name or purpose** (e.g. "office rent", "Reisekosten", "software subscriptions"), use `suggest_skr_category` which leverages OpenAI to semantically match against the full catalog.
 
