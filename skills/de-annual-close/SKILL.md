@@ -40,7 +40,12 @@ Help a German GmbH or UG prepare its year in Norman. Facts only: Norman gives no
 - `get_ebilanz_positions` with the fiscal year, the account type and the code: the positions it may take, its automatic and its current assignment.
 - After the user picked the position: `update_chart_of_accounts_account` with `ebilanz_assignment`.
 
-## 6. Hand over
+## 6. Tax balance
+- `taxBalance` of the workbook is there when the tax balance sheet differs from the books: `taxNetIncome` is the result the corporate and trade tax returns start from, `rows` the differences.
+- A row with `automatic` was added by Norman. Self-created intangible assets (own software, SKR03 0043-0048, SKR04 0143-0148) stay in the books but not in the tax balance (§ 5 Abs. 2 EStG). Nothing to enter for them; software bought from someone else belongs on its own account (SKR03 0027, SKR04 0135).
+- Other differences are entered by the user under **Tax balance differences** in Norman's annual close.
+
+## 7. Hand over
 - Report the blocking validations left, the closing entries (accounts, amounts, VAT treatment), the year's profit or loss, and the accounts without a position.
 - Locking the year and sending the E-Bilanz happen in Norman's annual close. The corporate and trade tax returns: the `tax-report` skill.
 

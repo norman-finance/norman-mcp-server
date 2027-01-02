@@ -5,6 +5,13 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
 
 ## Unreleased
 
+- `get_annual_close_workbook` and the `de-annual-close` skill say what `taxBalance` is: the result corporate and trade
+  tax start from and the differences to the books, with the rows Norman adds itself for self-created intangible assets
+  (own software). Needs the API's automatic tax balance differences.
+- A document design's `show` has two more switches. `companyName` hides the business name under the logo, and `brand` is
+  then the logo alone; where the name would stand nowhere else, the sender line prints, except on a letterhead.
+  `clientContact` hides the client's email and phone on the page; the e-invoice data keeps the email, and the client's
+  VAT ID and customer number still print. Needs the API's two switches.
 - `list_tax_reports` marks an open German annual return (EÜR, income, trade and corporate tax) with `storedFigures`: the
   list holds the figures of the last nightly run, `get_tax_report` works them out from today's books.
   `trigger_datev_export` says why the export panel can count more bookings than a search of the same dates.
@@ -23,15 +30,5 @@ The full list of tools is in [docs/tools.md](docs/tools.md).
   refused such a number before the search.
 - `get_cash_forecast` counts the VAT of finished periods for Swiss, Austrian, Czech and Dutch businesses, and the direct
   federal tax of a Swiss GmbH or AG. Needs the API's forecast taxes of these countries.
-- Austrian and Dutch companies pay suppliers' bills by SEPA transfer: `list_payment_accounts`, `pay_bill`,
-  `cancel_bill_payment` and `send_payment_run` serve them like German ones. The first three refuse a company of another
-  country with `country_without_bill_payment` (before: `german_company_required`). Needs the API's bill pay for Austria
-  and the Netherlands.
-- Swiss companies: `scan_bill_document` reads the QR code of a supplier's bill and says in `paymentCode` how;
-  `get_payment_run_bank_file` makes a pain.001 file for e-banking and takes `payer_iban`, the account to debit. Norman
-  sends no payment. `get_bill` warns of a reference that does not fit the account. Needs the API's Swiss bill files.
-- `list_company_categories`: `search` also takes an everyday word in the owner's language, such as "Porto", and returns the
-  account the company books it on. `categorize_transaction` answers such a word the same way. Needs the API's everyday
-  words.
 
 Older changes are in the [history of this file](https://github.com/norman-finance/norman-mcp-server/commits/main/CHANGELOG.md).
