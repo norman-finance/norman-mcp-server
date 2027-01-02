@@ -1,6 +1,6 @@
 # Tools
 
-The hosted Norman MCP server offers 612 tools. Your AI client
+The hosted Norman MCP server offers 613 tools. Your AI client
 picks them by itself; you never need to call one by name. Tools marked
 **reads** only read your data. A country code (DE, AT, CH, CZ, GB, NL, PL, US)
 names the only country a tool is for.
@@ -267,6 +267,7 @@ This page is generated from the server's tool list at each release.
 | `get_annual_close` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech… | reads |
 | `get_annual_close_workbook` | Germany, an Austrian GmbH or FlexCo on the EKR, a Czech… | reads |
 | `get_asset` | Get an asset including source transaction, useful life and… | reads |
+| `get_banana_file` | CH: A Swiss company's bookings of a period as an… |  |
 | `get_british_financial_years` | GB: A British limited company's financial years up… | reads |
 | `get_cash_book` | Read the cash register derived from CASH transactions and… | reads |
 | `get_dutch_audit_file` | NL: The company's bookings of a period as an XML… |  |
