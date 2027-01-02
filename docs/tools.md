@@ -143,7 +143,7 @@ This page is generated from the server's tool list at each release.
 | :-- | :-- | :-- |
 | `approve_bill` | Record the signed-in person's approval of a bill at the step… |  |
 | `cancel_bill` | Cancel a bill that will not be paid (sent twice, withdrawn… |  |
-| `cancel_bill_payment` | DE: End a bill payment whose bank page (the finAPI… |  |
+| `cancel_bill_payment` | Germany, Austria and the Netherlands. |  |
 | `cancel_payment_run` | Cancel a prepared payment run; its bills stay open and can… |  |
 | `create_bill` | Record an incoming invoice/payable when the user asks to add… |  |
 | `create_recurring_bill` | Add a recurring bill: a supplier paid the same amount on a… |  |
@@ -160,11 +160,11 @@ This page is generated from the server's tool list at each release.
 | `list_bills_to_pay` | The company's open bills, soonest due first (at most 500),… | reads |
 | `list_my_approvals` | Bills that wait for the signed-in person's approval in the… | reads |
 | `list_my_submissions` | What the signed-in person sent in to be paid: invoices and… | reads |
-| `list_payment_accounts` | DE: Bank accounts a bill can be paid from by SEPA… | reads |
+| `list_payment_accounts` | Germany, Austria and the Netherlands. | reads |
 | `list_payment_runs` | The company's payment runs, newest first (at most 100):… | reads |
 | `list_recurring_bills` | The company's recurring bills (rent, leasing, subscriptions… | reads |
 | `mark_bill_paid` | Mark a bill as paid WITHOUT initiating a payment. |  |
-| `pay_bill` | DE: Initiate a SEPA payment for a bill. |  |
+| `pay_bill` | Germany, Austria and the Netherlands. |  |
 | `prepare_booking_transfer` | DE: The bill that pays an open German expense… |  |
 | `prepare_payment_run` | Prepare a payment run: several bills to pay together,… |  |
 | `reject_bill` | Record the signed-in person's rejection of a bill, with the… |  |

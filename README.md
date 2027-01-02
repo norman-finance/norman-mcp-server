@@ -365,7 +365,7 @@ shows this skill finding three invoices that were already on file.
 | `monthly-reconciliation` | Full monthly close: transactions, invoices, receipts, and taxes |
 | `run-workflow` | Start a Norman workflow, answer its questions, and schedule it to run by itself |
 | `company-incorporation` | Found a German GmbH/UG: data, documents, name check, and notary hand-off |
-| `pay-bills` | Record supplier invoices as bills, see what is due, pay once approved: one bill or a payment run (bank page in Germany, bank file in Poland, the UK and Switzerland) |
+| `pay-bills` | Record supplier invoices as bills, see what is due, pay once approved: one bill or a payment run (bank page in Germany, Austria and the Netherlands, bank file in Poland, the UK and Switzerland) |
 | `approve-bills` | Approve or reject the bills waiting for you after reading the document and the supplier's history; set who approves bills |
 | `recurring-bills` | Rent, leasing and subscriptions paid by transfer: Norman makes each bill before it is due; pause or end a series |
 | `submit-expenses` | Send your company an invoice or a receipt you paid yourself, set your payout IBAN, see where each stands |

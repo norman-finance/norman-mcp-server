@@ -5,15 +5,13 @@
     "email": "support@norman.finance"
   },
   "metadata": {
-    "description": "Accounting, invoicing, payroll and taxes in Norman for entrepreneurs and their accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
-    "version": "1.1.4"
+    "description": "Accounting, invoicing, payroll and taxes in Norman for entrepreneurs and their accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland."
   },
   "plugins": [
     {
       "name": "norman-finance",
       "source": "./",
       "description": "Accounting, invoicing, payroll and taxes in Norman for entrepreneurs and their accountants in Germany, Poland, Austria, Czechia, the Netherlands and Switzerland.",
-      "version": "1.1.4",
       "author": {
         "name": "Norman Finance"
       },
